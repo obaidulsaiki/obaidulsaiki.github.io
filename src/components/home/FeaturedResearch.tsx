@@ -35,7 +35,7 @@ export default function FeaturedResearch() {
           href="/research/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-primary hover:text-accent-primaryDark transition-colors group self-start sm:self-auto"
         >
-          <span>Explore All 40+ Papers</span>
+          <span>Explore All {highlightedPapers.length} Papers</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>

@@ -15,9 +15,10 @@ export interface ResearchPublication {
   category:
     | 'Computer Vision & Medical Imaging'
     | 'Biomedical Signal Processing'
-    | 'NLP & Bengali AI'
+    | 'NLP & Speech Processing'
     | 'Clinical AI & Healthcare'
-    | 'Agriculture & Environmental AI';
+    | 'Agriculture & Environmental AI'
+    | 'Applied Machine Learning & Analytics';
   abstract: string;
   contributions: string[];
   keywords: string[];
@@ -60,23 +61,25 @@ export const researchPublications: ResearchPublication[] = [
       "Faisal Imran",
       "Rakib Hossen"
     ],
-    "category": "Computer Vision & Medical Imaging",
+    "category": "Clinical AI & Healthcare",
     "impactBadge": "Springer Nature Q1-6.71",
-    "abstract": "A comprehensive empirical and clinical investigation formulating Stroke Prediction Using Ensemble Machine and Deep Learning Models. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
+    "abstract": "An empirical clinical investigation formulating Stroke Prediction Using Ensemble Machine and Deep Learning Models. Benchmarks supervised machine learning classifiers, deep neural architectures, and ensemble stacking strategies across structured clinical risk cohorts to support interpretable early stroke screening.",
     "contributions": [
       "Designed and formulated the core Stroke Prediction Using Ensemble Machine and Deep Learning Models computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
       "Stroke Prediction",
-      "Ensemble Stacking"
+      "Ensemble Learning",
+      "Clinical AI",
+      "Explainable AI (XAI)"
     ],
     "tags": [
-      "Low-Dose CT",
       "Stroke Prediction",
-      "Ensemble Stacking"
+      "Ensemble Learning",
+      "Clinical AI",
+      "Explainable AI (XAI)"
     ],
     "url": "https://link.springer.com/article/10.1007/s44174-025-00521-z",
     "doi": "10.1007/s44174-025-00521-z",
@@ -115,15 +118,15 @@ export const researchPublications: ResearchPublication[] = [
     ],
     "keywords": [
       "Brain MRI",
+      "Alzheimer’s Classification",
       "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Deep Learning"
     ],
     "tags": [
       "Brain MRI",
+      "Alzheimer’s Classification",
       "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Deep Learning"
     ],
     "url": "https://submission.springernature.com/submission-details/206af546-4eb9-4815-ac1e-99737f0407c1",
     "doi": null,
@@ -131,397 +134,6 @@ export const researchPublications: ResearchPublication[] = [
     "bibtex": "@article{haque2026automate,\n  title={Automated Classification of Alzheimer’s Disease Stages from Brain MRI},\n  author={Obaidul Haque and Ferdaus Anam Jibon and Utpal Kanti Das and A. H. M. Kamal and Gahangir Hossain},\n  journal={Discover Neuroscience},\n  year={2026},\n  publisher={Springer Nature}\n}",
     "apa": "Obaidul Haque, Ferdaus Anam Jibon, Utpal Kanti Das, A. H. M. Kamal, Gahangir Hossain (2026). Automated Classification of Alzheimer’s Disease Stages from Brain MRI. Discover Neuroscience.",
     "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Utpal Kanti Das, A. H. M. Kamal, Gahangir Hossain, \"Automated Classification of Alzheimer’s Disease Stages from Brain MRI,\" in Discover Neuroscience, 2026."
-  },
-  {
-    "id": "medhipp-net-a-lightweight-attention-enhanced-2026-3",
-    "title": "MedHipp-Net: A Lightweight Attention-Enhanced 3D Network and Cross-Architecture Benchmark for Anterior and Posterior Hippocampus Segmentation with External Validation",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "TQ1",
-    "status": "submitted",
-    "year": 2026,
-    "authorPosition": "Co-Author",
-    "authors": "Anay Kumer Ghosh, Ehetisum Sharif, Ferdaus Anam Jibon, Obaidul Haque",
-    "authorList": [
-      "Anay Kumer Ghosh",
-      "Ehetisum Sharif",
-      "Ferdaus Anam Jibon",
-      "Obaidul Haque"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "Springer Nature TQ1",
-    "abstract": "A comprehensive empirical and clinical investigation formulating MedHipp-Net. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core MedHipp-Net computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{ghosh2026medhipp-,\n  title={MedHipp-Net: A Lightweight Attention-Enhanced 3D Network and Cross-Architecture Benchmark for Anterior and Posterior Hippocampus Segmentation with External Validation},\n  author={Anay Kumer Ghosh and Ehetisum Sharif and Ferdaus Anam Jibon and Obaidul Haque},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Anay Kumer Ghosh, Ehetisum Sharif, Ferdaus Anam Jibon, Obaidul Haque (2026). MedHipp-Net: A Lightweight Attention-Enhanced 3D Network and Cross-Architecture Benchmark for Anterior and Posterior Hippocampus Segmentation with External Validation. Peer-Reviewed Journal.",
-    "ieee": "Anay Kumer Ghosh, Ehetisum Sharif, Ferdaus Anam Jibon, Obaidul Haque, \"MedHipp-Net: A Lightweight Attention-Enhanced 3D Network and Cross-Architecture Benchmark for Anterior and Posterior Hippocampus Segmentation with External Validation,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "medtrimambakan-a-tri-pathway-network-for-brai-2026-4",
-    "title": "MedTriMambaKAN: A Tri-Pathway Network for Brain Tumor MRI Classification Evaluated Under Patient-Level Partitioning, External Validation, and Attribution Analysis",
-    "type": "Journal",
-    "venue": "Journal of Neuroscience Methods",
-    "location": null,
-    "publisher": "Elsevier",
-    "level": "Q1",
-    "qIf": "Q1-3",
-    "status": "submitted",
-    "year": 2026,
-    "authorPosition": "Co-Author",
-    "authors": "Farhan Shahriar, Raufu Umme Rhidi, Ferdaus Anam Jibon, Obaidul Haque",
-    "authorList": [
-      "Farhan Shahriar",
-      "Raufu Umme Rhidi",
-      "Ferdaus Anam Jibon",
-      "Obaidul Haque"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "Elsevier Q1-3",
-    "abstract": "Investigates linear-time state-space architectures (Mamba) applied to MedTriMambaKAN, achieving continuous state transitions and robust contextual representations under noisy domain conditions while maintaining superior computational efficiency over quadratic self-attention baselines.",
-    "contributions": [
-      "Designed and formulated the core MedTriMambaKAN computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Mamba SSM",
-      "Brain MRI",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "tags": [
-      "Mamba SSM",
-      "Brain MRI",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{shahriar2026medtrima,\n  title={MedTriMambaKAN: A Tri-Pathway Network for Brain Tumor MRI Classification Evaluated Under Patient-Level Partitioning, External Validation, and Attribution Analysis},\n  author={Farhan Shahriar and Raufu Umme Rhidi and Ferdaus Anam Jibon and Obaidul Haque},\n  journal={Journal of Neuroscience Methods},\n  year={2026},\n  publisher={Elsevier}\n}",
-    "apa": "Farhan Shahriar, Raufu Umme Rhidi, Ferdaus Anam Jibon, Obaidul Haque (2026). MedTriMambaKAN: A Tri-Pathway Network for Brain Tumor MRI Classification Evaluated Under Patient-Level Partitioning, External Validation, and Attribution Analysis. Journal of Neuroscience Methods.",
-    "ieee": "Farhan Shahriar, Raufu Umme Rhidi, Ferdaus Anam Jibon, Obaidul Haque, \"MedTriMambaKAN: A Tri-Pathway Network for Brain Tumor MRI Classification Evaluated Under Patient-Level Partitioning, External Validation, and Attribution Analysis,\" in Journal of Neuroscience Methods, 2026."
-  },
-  {
-    "id": "paddynetv4l-entropy-guided-frequency-attentio-2026-5",
-    "title": "PaddyNetV4L: Entropy-Guided Frequency Attention and Adaptive Regularization for Robust Paddy Leaf Disease Diagnosis",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "TQ1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque",
-    "authorList": [
-      "Obaidul Haque"
-    ],
-    "category": "Agriculture & Environmental AI",
-    "impactBadge": "Springer Nature TQ1",
-    "abstract": "Proposes a robust computer vision and pattern recognition pipeline for PaddyNetV4L. Integrates adaptive frequency regularization and multi-scale visual feature fusion to deliver accurate, field-deployable diagnostics under variable illumination and environmental noise.",
-    "contributions": [
-      "Designed and formulated the core PaddyNetV4L computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Agricultural Diagnostics",
-      "Precision Agriculture",
-      "Computer Vision",
-      "Pattern Recognition"
-    ],
-    "tags": [
-      "Agricultural Diagnostics",
-      "Precision Agriculture",
-      "Computer Vision",
-      "Pattern Recognition"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{haque2026paddynet,\n  title={PaddyNetV4L: Entropy-Guided Frequency Attention and Adaptive Regularization for Robust Paddy Leaf Disease Diagnosis},\n  author={Obaidul Haque},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Obaidul Haque (2026). PaddyNetV4L: Entropy-Guided Frequency Attention and Adaptive Regularization for Robust Paddy Leaf Disease Diagnosis. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, \"PaddyNetV4L: Entropy-Guided Frequency Attention and Adaptive Regularization for Robust Paddy Leaf Disease Diagnosis,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "a-gan-augmented-attention-based-framework-for-2026-6",
-    "title": "A GAN-Augmented Attention-Based Framework for Robust, Interpretable, and Well-Calibrated Banana leaf Disease Classification",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "TQ1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque",
-    "authorList": [
-      "Obaidul Haque"
-    ],
-    "category": "Agriculture & Environmental AI",
-    "impactBadge": "Springer Nature TQ1",
-    "abstract": "Proposes a robust computer vision and pattern recognition pipeline for A GAN-Augmented Attention-Based Framework for Robust, Interpretable, and Well-Calibrated Banana leaf Disease Classification. Integrates adaptive frequency regularization and multi-scale visual feature fusion to deliver accurate, field-deployable diagnostics under variable illumination and environmental noise.",
-    "contributions": [
-      "Designed and formulated the core A GAN-Augmented Attention-Based Framework for Robust, Interpretable, and Well-Calibrated Banana leaf Disease Classification computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Agricultural Diagnostics",
-      "Precision Agriculture",
-      "Computer Vision",
-      "Pattern Recognition"
-    ],
-    "tags": [
-      "Agricultural Diagnostics",
-      "Precision Agriculture",
-      "Computer Vision",
-      "Pattern Recognition"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{haque2026a-gan-au,\n  title={A GAN-Augmented Attention-Based Framework for Robust, Interpretable, and Well-Calibrated Banana leaf Disease Classification},\n  author={Obaidul Haque},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Obaidul Haque (2026). A GAN-Augmented Attention-Based Framework for Robust, Interpretable, and Well-Calibrated Banana leaf Disease Classification. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, \"A GAN-Augmented Attention-Based Framework for Robust, Interpretable, and Well-Calibrated Banana leaf Disease Classification,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "aspect-based-abusive-sentence-detection-in-ba-2026-7",
-    "title": "Aspect-Based Abusive Sentence Detection in Bangla Using Transformer and Hybrid Deep Neural Architectures",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "TQ1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque",
-    "authorList": [
-      "Obaidul Haque"
-    ],
-    "category": "NLP & Bengali AI",
-    "impactBadge": "Springer Nature TQ1",
-    "abstract": "Addresses low-resource linguistic challenges through Aspect-Based Abusive Sentence Detection in Bangla Using Transformer and Hybrid Deep Neural Architectures. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
-    "contributions": [
-      "Designed and formulated the core Aspect-Based Abusive Sentence Detection in Bangla Using Transformer and Hybrid Deep Neural Architectures computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Transformers",
-      "Bengali NLP"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Transformers",
-      "Bengali NLP"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{haque2026aspect-b,\n  title={Aspect-Based Abusive Sentence Detection in Bangla Using Transformer and Hybrid Deep Neural Architectures},\n  author={Obaidul Haque},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Obaidul Haque (2026). Aspect-Based Abusive Sentence Detection in Bangla Using Transformer and Hybrid Deep Neural Architectures. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, \"Aspect-Based Abusive Sentence Detection in Bangla Using Transformer and Hybrid Deep Neural Architectures,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "explainable-machine-learning-and-unsupervised-2026-8",
-    "title": "Explainable Machine Learning and Unsupervised Knowledge Discovery for University Student Depression Risk Assessment and Decision Support",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "TQ1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque",
-    "authorList": [
-      "Obaidul Haque"
-    ],
-    "category": "Clinical AI & Healthcare",
-    "impactBadge": "Springer Nature TQ1",
-    "abstract": "A comprehensive empirical and clinical investigation formulating Explainable Machine Learning and Unsupervised Knowledge Discovery for University Student Depression Risk Assessment and Decision Support. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core Explainable Machine Learning and Unsupervised Knowledge Discovery for University Student Depression Risk Assessment and Decision Support computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Explainable AI (XAI)",
-      "Clinical AI",
-      "Predictive Modeling",
-      "Machine Learning"
-    ],
-    "tags": [
-      "Explainable AI (XAI)",
-      "Clinical AI",
-      "Predictive Modeling",
-      "Machine Learning"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{haque2026explaina,\n  title={Explainable Machine Learning and Unsupervised Knowledge Discovery for University Student Depression Risk Assessment and Decision Support},\n  author={Obaidul Haque},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Obaidul Haque (2026). Explainable Machine Learning and Unsupervised Knowledge Discovery for University Student Depression Risk Assessment and Decision Support. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, \"Explainable Machine Learning and Unsupervised Knowledge Discovery for University Student Depression Risk Assessment and Decision Support,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "xai-meets-generative-ai-a-systematic-review-o-2026-9",
-    "title": "XAI Meets Generative AI: A Systematic Review of Methods and Applications",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "TQ1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque",
-    "authorList": [
-      "Obaidul Haque"
-    ],
-    "category": "Clinical AI & Healthcare",
-    "impactBadge": "Springer Nature TQ1",
-    "abstract": "A comprehensive empirical and clinical investigation formulating XAI Meets Generative AI. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core XAI Meets Generative AI computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Explainable AI (XAI)",
-      "Clinical AI",
-      "Predictive Modeling",
-      "Machine Learning"
-    ],
-    "tags": [
-      "Explainable AI (XAI)",
-      "Clinical AI",
-      "Predictive Modeling",
-      "Machine Learning"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{haque2026xai-meet,\n  title={XAI Meets Generative AI: A Systematic Review of Methods and Applications},\n  author={Obaidul Haque},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Obaidul Haque (2026). XAI Meets Generative AI: A Systematic Review of Methods and Applications. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, \"XAI Meets Generative AI: A Systematic Review of Methods and Applications,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "semantic-analysis-of-bangla-pair-sentences-2026-10",
-    "title": "Semantic Analysis of Bangla Pair Sentences",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "TQ1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque",
-    "authorList": [
-      "Obaidul Haque"
-    ],
-    "category": "NLP & Bengali AI",
-    "impactBadge": "Springer Nature TQ1",
-    "abstract": "Addresses low-resource linguistic challenges through Semantic Analysis of Bangla Pair Sentences. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
-    "contributions": [
-      "Designed and formulated the core Semantic Analysis of Bangla Pair Sentences computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Bengali NLP",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
-    ],
-    "tags": [
-      "Bengali NLP",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{haque2026semantic,\n  title={Semantic Analysis of Bangla Pair Sentences},\n  author={Obaidul Haque},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Obaidul Haque (2026). Semantic Analysis of Bangla Pair Sentences. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, \"Semantic Analysis of Bangla Pair Sentences,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "russian-ukrain-100k-dataset-2027-11",
-    "title": "Russian Ukrain 100k Dataset",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "TQ1",
-    "status": "working",
-    "year": 2027,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque",
-    "authorList": [
-      "Obaidul Haque"
-    ],
-    "category": "Clinical AI & Healthcare",
-    "impactBadge": "Springer Nature TQ1",
-    "abstract": "A comprehensive empirical and clinical investigation formulating Russian Ukrain 100k Dataset. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core Russian Ukrain 100k Dataset computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Clinical AI",
-      "Predictive Modeling",
-      "Machine Learning"
-    ],
-    "tags": [
-      "Clinical AI",
-      "Predictive Modeling",
-      "Machine Learning"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": null,
-    "bibtex": "@article{haque2027russian-,\n  title={Russian Ukrain 100k Dataset},\n  author={Obaidul Haque},\n  journal={Peer-Reviewed Journal},\n  year={2027},\n  publisher={Springer Nature}\n}",
-    "apa": "Obaidul Haque (2027). Russian Ukrain 100k Dataset. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, \"Russian Ukrain 100k Dataset,\" in Peer-Reviewed Journal, 2027."
   },
   {
     "id": "a-comprehensive-approach-to-fetal-health-pred-2024-12",
@@ -541,27 +153,25 @@ export const researchPublications: ResearchPublication[] = [
       "A.S.M. Shakil Ahamed",
       "Obaidul Haque"
     ],
-    "category": "Computer Vision & Medical Imaging",
+    "category": "Clinical AI & Healthcare",
     "impactBadge": "IEEE B",
-    "abstract": "A comprehensive empirical and clinical investigation formulating A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
+    "abstract": "Investigates ensemble machine learning classifiers for automated fetal health risk stratification using cardiotocography features, benchmarking tree-based boosting and stacking models for clinical decision support.",
     "contributions": [
       "Designed and formulated the core A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
-      "Ensemble Stacking",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Fetal Health",
+      "Cardiotocography",
+      "Ensemble Learning",
+      "Clinical AI"
     ],
     "tags": [
-      "Low-Dose CT",
-      "Ensemble Stacking",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Fetal Health",
+      "Cardiotocography",
+      "Ensemble Learning",
+      "Clinical AI"
     ],
     "url": "https://ieeexplore.ieee.org/abstract/document/11022051/",
     "doi": null,
@@ -590,7 +200,7 @@ export const researchPublications: ResearchPublication[] = [
       "Rajib Khan",
       "Fahim Shakil Tamim"
     ],
-    "category": "NLP & Bengali AI",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE B",
     "abstract": "Addresses low-resource linguistic challenges through BanglaBERT-BiLSTM. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
@@ -599,14 +209,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
-      "Transformers",
-      "Bengali NLP"
+      "BanglaBERT",
+      "BiLSTM",
+      "Bengali NLP",
+      "Mental Health Classification"
     ],
     "tags": [
-      "Low-Dose CT",
-      "Transformers",
-      "Bengali NLP"
+      "BanglaBERT",
+      "BiLSTM",
+      "Bengali NLP",
+      "Mental Health Classification"
     ],
     "url": "https://ieeexplore.ieee.org/abstract/document/11490465/",
     "doi": null,
@@ -634,7 +246,7 @@ export const researchPublications: ResearchPublication[] = [
       "Obaidul Haque",
       "Naeem Mia"
     ],
-    "category": "NLP & Bengali AI",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE B",
     "abstract": "Addresses low-resource linguistic challenges through A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
@@ -643,14 +255,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
       "Bengali NLP",
-      "Ensemble Stacking"
+      "SMS Spam Detection",
+      "Soft Voting Ensemble",
+      "Dataset Curation"
     ],
     "tags": [
-      "Low-Dose CT",
       "Bengali NLP",
-      "Ensemble Stacking"
+      "SMS Spam Detection",
+      "Soft Voting Ensemble",
+      "Dataset Curation"
     ],
     "url": "https://ieeexplore.ieee.org/abstract/document/11490383/",
     "doi": null,
@@ -658,718 +272,6 @@ export const researchPublications: ResearchPublication[] = [
     "bibtex": "@inproceedings{rifat2025a-unifie,\n  title={A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset},\n  author={Md. Rashedul Islam Rifat and S.M. Abu Talha Shihab and Obaidul Haque and Naeem Mia},\n  booktitle={IEEE International Conference on Computer and Information Technology (ICCIT)},\n  year={2025},\n  organization={IEEE}\n}",
     "apa": "Md. Rashedul Islam Rifat, S.M. Abu Talha Shihab, Obaidul Haque, Naeem Mia (2025). A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset. IEEE International Conference on Computer and Information Technology (ICCIT).",
     "ieee": "Md. Rashedul Islam Rifat, S.M. Abu Talha Shihab, Obaidul Haque, Naeem Mia, \"A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset,\" in IEEE International Conference on Computer and Information Technology (ICCIT), 2025."
-  },
-  {
-    "id": "taff-net-an-explainable-triple-attention-feat-2026-15",
-    "title": "TAFF-Net: An Explainable Triple-Attention Feature Fusion Network for Intelligent Tea Leaf Disease Recognition",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Elsevier",
-    "level": "Q2",
-    "qIf": "Q2",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "2nd Author",
-    "authors": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Dr. Md. Abdul Awal",
-    "authorList": [
-      "Abu Bakar Rakib",
-      "Obaidul Haque",
-      "Abrar Rakin",
-      "Dr. Md. Abdul Awal"
-    ],
-    "category": "Agriculture & Environmental AI",
-    "impactBadge": "Elsevier Q2",
-    "abstract": "Proposes a robust computer vision and pattern recognition pipeline for TAFF-Net. Integrates adaptive frequency regularization and multi-scale visual feature fusion to deliver accurate, field-deployable diagnostics under variable illumination and environmental noise.",
-    "contributions": [
-      "Designed and formulated the core TAFF-Net computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Explainable AI (XAI)",
-      "Agricultural Diagnostics",
-      "Precision Agriculture",
-      "Computer Vision",
-      "Pattern Recognition"
-    ],
-    "tags": [
-      "Explainable AI (XAI)",
-      "Agricultural Diagnostics",
-      "Precision Agriculture",
-      "Computer Vision",
-      "Pattern Recognition"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "682",
-    "bibtex": "@article{rakib2026taff-net,\n  title={TAFF-Net: An Explainable Triple-Attention Feature Fusion Network for Intelligent Tea Leaf Disease Recognition},\n  author={Abu Bakar Rakib and Obaidul Haque and Abrar Rakin and Dr. Md. Abdul Awal},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Elsevier}\n}",
-    "apa": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Dr. Md. Abdul Awal (2026). TAFF-Net: An Explainable Triple-Attention Feature Fusion Network for Intelligent Tea Leaf Disease Recognition. Peer-Reviewed Journal.",
-    "ieee": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Dr. Md. Abdul Awal, \"TAFF-Net: An Explainable Triple-Attention Feature Fusion Network for Intelligent Tea Leaf Disease Recognition,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "machine-learning-framework-for-updrs-score-pr-2026-16",
-    "title": "Machine Learning Framework for UPDRS Score Prediction and Parkinson’s Disease Severity Classification Using Voice Biomarkers",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q2",
-    "qIf": "Q2",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "2nd Author",
-    "authors": "Abrar Rakin, Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, Mohshina Sultana, Afrin Jahan Chowdhury, A. H. M. Kamal",
-    "authorList": [
-      "Abrar Rakin",
-      "Obaidul Haque",
-      "Abu Bakar Rakib",
-      "Ferdaus Anam Jibon",
-      "Mohshina Sultana",
-      "Afrin Jahan Chowdhury",
-      "A. H. M. Kamal"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "Springer Nature Q2",
-    "abstract": "A comprehensive empirical and clinical investigation formulating Machine Learning Framework for UPDRS Score Prediction and Parkinson’s Disease Severity Classification Using Voice Biomarkers. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core Machine Learning Framework for UPDRS Score Prediction and Parkinson’s Disease Severity Classification Using Voice Biomarkers computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Voice Biomarkers",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Voice Biomarkers",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "721",
-    "bibtex": "@article{rakin2026machine-,\n  title={Machine Learning Framework for UPDRS Score Prediction and Parkinson’s Disease Severity Classification Using Voice Biomarkers},\n  author={Abrar Rakin and Obaidul Haque and Abu Bakar Rakib and Ferdaus Anam Jibon and Mohshina Sultana and Afrin Jahan Chowdhury and A. H. M. Kamal},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Abrar Rakin, Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, Mohshina Sultana, Afrin Jahan Chowdhury, A. H. M. Kamal (2026). Machine Learning Framework for UPDRS Score Prediction and Parkinson’s Disease Severity Classification Using Voice Biomarkers. Peer-Reviewed Journal.",
-    "ieee": "Abrar Rakin, Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, Mohshina Sultana, Afrin Jahan Chowdhury, A. H. M. Kamal, \"Machine Learning Framework for UPDRS Score Prediction and Parkinson’s Disease Severity Classification Using Voice Biomarkers,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "thymambanet-a-boundary-aware-convnext-mamba-n-2026-17",
-    "title": "ThyMambaNet: A Boundary-Aware ConvNeXt-Mamba Network with Morphological Guidance for Thyroid Nodule Segmentation in Ultrasound Images",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "Q1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "Co-Author",
-    "authors": "Abu Bakar Rakib, Md. Faysal Ahmed, Abrar Rakin, Obaidul Haque, Ishtiak Al Mamoon",
-    "authorList": [
-      "Abu Bakar Rakib",
-      "Md. Faysal Ahmed",
-      "Abrar Rakin",
-      "Obaidul Haque",
-      "Ishtiak Al Mamoon"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "Springer Nature Q1",
-    "abstract": "Investigates linear-time state-space architectures (Mamba) applied to ThyMambaNet, achieving continuous state transitions and robust contextual representations under noisy domain conditions while maintaining superior computational efficiency over quadratic self-attention baselines.",
-    "contributions": [
-      "Designed and formulated the core ThyMambaNet computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Mamba SSM",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "tags": [
-      "Mamba SSM",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "914",
-    "bibtex": "@article{rakib2026thymamba,\n  title={ThyMambaNet: A Boundary-Aware ConvNeXt-Mamba Network with Morphological Guidance for Thyroid Nodule Segmentation in Ultrasound Images},\n  author={Abu Bakar Rakib and Md. Faysal Ahmed and Abrar Rakin and Obaidul Haque and Ishtiak Al Mamoon},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Abu Bakar Rakib, Md. Faysal Ahmed, Abrar Rakin, Obaidul Haque, Ishtiak Al Mamoon (2026). ThyMambaNet: A Boundary-Aware ConvNeXt-Mamba Network with Morphological Guidance for Thyroid Nodule Segmentation in Ultrasound Images. Peer-Reviewed Journal.",
-    "ieee": "Abu Bakar Rakib, Md. Faysal Ahmed, Abrar Rakin, Obaidul Haque, Ishtiak Al Mamoon, \"ThyMambaNet: A Boundary-Aware ConvNeXt-Mamba Network with Morphological Guidance for Thyroid Nodule Segmentation in Ultrasound Images,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "effifloodnet-a-lightweight-haar-wavelet-frequ-2026-18",
-    "title": "EffiFloodNet: A Lightweight Haar Wavelet Frequency Attention Network for Flood Segmentation from Remote Sensing Images",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Elsevier",
-    "level": "Q1",
-    "qIf": "Q1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Md Golam Murtoza, Md. Abdur Rahim, A. H. M. Kamal",
-    "authorList": [
-      "Obaidul Haque",
-      "Kazi Lamia Sinja Sunjida",
-      "Ferdaus Anam Jibon",
-      "Md Golam Murtoza",
-      "Md. Abdur Rahim",
-      "A. H. M. Kamal"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "Elsevier Q1",
-    "abstract": "Proposes a robust computer vision and pattern recognition pipeline for EffiFloodNet. Integrates adaptive frequency regularization and multi-scale visual feature fusion to deliver accurate, field-deployable diagnostics under variable illumination and environmental noise.",
-    "contributions": [
-      "Designed and formulated the core EffiFloodNet computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Remote Sensing",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "tags": [
-      "Remote Sensing",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "972",
-    "bibtex": "@article{haque2026effifloo,\n  title={EffiFloodNet: A Lightweight Haar Wavelet Frequency Attention Network for Flood Segmentation from Remote Sensing Images},\n  author={Obaidul Haque and Kazi Lamia Sinja Sunjida and Ferdaus Anam Jibon and Md Golam Murtoza and Md. Abdur Rahim and A. H. M. Kamal},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Elsevier}\n}",
-    "apa": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Md Golam Murtoza, Md. Abdur Rahim, A. H. M. Kamal (2026). EffiFloodNet: A Lightweight Haar Wavelet Frequency Attention Network for Flood Segmentation from Remote Sensing Images. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Md Golam Murtoza, Md. Abdur Rahim, A. H. M. Kamal, \"EffiFloodNet: A Lightweight Haar Wavelet Frequency Attention Network for Flood Segmentation from Remote Sensing Images,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "an-explainable-hybrid-architecture-for-common-2026-19",
-    "title": "An Explainable Hybrid Architecture for Commonsense Reasoning in Bengali",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q2",
-    "qIf": "Q2",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "2nd Author",
-    "authors": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Dr. Md. Abdul Awal",
-    "authorList": [
-      "Abu Bakar Rakib",
-      "Obaidul Haque",
-      "Abrar Rakin",
-      "Dr. Md. Abdul Awal"
-    ],
-    "category": "NLP & Bengali AI",
-    "impactBadge": "Springer Nature Q2",
-    "abstract": "Addresses low-resource linguistic challenges through An Explainable Hybrid Architecture for Commonsense Reasoning in Bengali. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
-    "contributions": [
-      "Designed and formulated the core An Explainable Hybrid Architecture for Commonsense Reasoning in Bengali computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Bengali NLP",
-      "Explainable AI (XAI)"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Bengali NLP",
-      "Explainable AI (XAI)"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "982",
-    "bibtex": "@article{rakib2026an-expla,\n  title={An Explainable Hybrid Architecture for Commonsense Reasoning in Bengali},\n  author={Abu Bakar Rakib and Obaidul Haque and Abrar Rakin and Dr. Md. Abdul Awal},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Dr. Md. Abdul Awal (2026). An Explainable Hybrid Architecture for Commonsense Reasoning in Bengali. Peer-Reviewed Journal.",
-    "ieee": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Dr. Md. Abdul Awal, \"An Explainable Hybrid Architecture for Commonsense Reasoning in Bengali,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "oactnet-an-attention-based-acoustic-network-f-2026-20",
-    "title": "OACTNet: An Attention-Based Acoustic Network for Automated Vocal Disorder Classification",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Elsevier",
-    "level": "Q2",
-    "qIf": "Q2",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Tania Akter Setu, Toyeer-e-Ferdous, Md Golam Murtoza",
-    "authorList": [
-      "Obaidul Haque",
-      "Ferdaus Anam Jibon",
-      "Abu Bakar Rakib",
-      "Tania Akter Setu",
-      "Toyeer-e-Ferdous",
-      "Md Golam Murtoza"
-    ],
-    "category": "Biomedical Signal Processing",
-    "impactBadge": "Elsevier Q2",
-    "abstract": "A comprehensive empirical and clinical investigation formulating OACTNet. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core OACTNet computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Voice Biomarkers",
-      "Biomedical Signals",
-      "Neural Decoding",
-      "Physiological AI"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Voice Biomarkers",
-      "Biomedical Signals",
-      "Neural Decoding",
-      "Physiological AI"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "1027",
-    "bibtex": "@article{haque2026oactnet-,\n  title={OACTNet: An Attention-Based Acoustic Network for Automated Vocal Disorder Classification},\n  author={Obaidul Haque and Ferdaus Anam Jibon and Abu Bakar Rakib and Tania Akter Setu and Toyeer-e-Ferdous and Md Golam Murtoza},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Elsevier}\n}",
-    "apa": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Tania Akter Setu, Toyeer-e-Ferdous, Md Golam Murtoza (2026). OACTNet: An Attention-Based Acoustic Network for Automated Vocal Disorder Classification. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Tania Akter Setu, Toyeer-e-Ferdous, Md Golam Murtoza, \"OACTNet: An Attention-Based Acoustic Network for Automated Vocal Disorder Classification,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "an-explainable-frequency-aware-convnext-frame-2026-21",
-    "title": "An Explainable Frequency-Aware ConvNeXt Framework for Osteoporosis Classification Using Knee X-Ray Images",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q1",
-    "qIf": "Q1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "3rd Author",
-    "authors": "Abu Bakar Rakib, Ferdaus Anam Jibon, Obaidul Haque, Md Golam Murtoza, Dr. Md. Rashedul Islam, A. H. M. Kamal",
-    "authorList": [
-      "Abu Bakar Rakib",
-      "Ferdaus Anam Jibon",
-      "Obaidul Haque",
-      "Md Golam Murtoza",
-      "Dr. Md. Rashedul Islam",
-      "A. H. M. Kamal"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "Springer Nature Q1",
-    "abstract": "A comprehensive empirical and clinical investigation formulating An Explainable Frequency-Aware ConvNeXt Framework for Osteoporosis Classification Using Knee X-Ray Images. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core An Explainable Frequency-Aware ConvNeXt Framework for Osteoporosis Classification Using Knee X-Ray Images computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "X-Ray Analysis",
-      "Explainable AI (XAI)",
-      "Knee Radiography"
-    ],
-    "tags": [
-      "X-Ray Analysis",
-      "Explainable AI (XAI)",
-      "Knee Radiography"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "1046",
-    "bibtex": "@article{rakib2026an-expla,\n  title={An Explainable Frequency-Aware ConvNeXt Framework for Osteoporosis Classification Using Knee X-Ray Images},\n  author={Abu Bakar Rakib and Ferdaus Anam Jibon and Obaidul Haque and Md Golam Murtoza and Dr. Md. Rashedul Islam and A. H. M. Kamal},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Abu Bakar Rakib, Ferdaus Anam Jibon, Obaidul Haque, Md Golam Murtoza, Dr. Md. Rashedul Islam, A. H. M. Kamal (2026). An Explainable Frequency-Aware ConvNeXt Framework for Osteoporosis Classification Using Knee X-Ray Images. Peer-Reviewed Journal.",
-    "ieee": "Abu Bakar Rakib, Ferdaus Anam Jibon, Obaidul Haque, Md Golam Murtoza, Dr. Md. Rashedul Islam, A. H. M. Kamal, \"An Explainable Frequency-Aware ConvNeXt Framework for Osteoporosis Classification Using Knee X-Ray Images,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "mmirage-medical-interaction-reasoning-for-cli-2026-22",
-    "title": "MMIRAGE: Medical Interaction Reasoning for Clinically Grounded Explainability in Bangla Healthcare Severity Classification",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q2",
-    "qIf": "Q2",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "2nd Author",
-    "authors": "Mariha Tabassum, Obaidul Haque, Ferdaus Anam Jibon, Md Golam Murtoza, Mohshina Sultana, Md. Abdur Rahim",
-    "authorList": [
-      "Mariha Tabassum",
-      "Obaidul Haque",
-      "Ferdaus Anam Jibon",
-      "Md Golam Murtoza",
-      "Mohshina Sultana",
-      "Md. Abdur Rahim"
-    ],
-    "category": "NLP & Bengali AI",
-    "impactBadge": "Springer Nature Q2",
-    "abstract": "Addresses low-resource linguistic challenges through MMIRAGE. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
-    "contributions": [
-      "Designed and formulated the core MMIRAGE computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Bengali NLP",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Bengali NLP",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "2274",
-    "bibtex": "@article{tabassum2026mmirage-,\n  title={MMIRAGE: Medical Interaction Reasoning for Clinically Grounded Explainability in Bangla Healthcare Severity Classification},\n  author={Mariha Tabassum and Obaidul Haque and Ferdaus Anam Jibon and Md Golam Murtoza and Mohshina Sultana and Md. Abdur Rahim},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Mariha Tabassum, Obaidul Haque, Ferdaus Anam Jibon, Md Golam Murtoza, Mohshina Sultana, Md. Abdur Rahim (2026). MMIRAGE: Medical Interaction Reasoning for Clinically Grounded Explainability in Bangla Healthcare Severity Classification. Peer-Reviewed Journal.",
-    "ieee": "Mariha Tabassum, Obaidul Haque, Ferdaus Anam Jibon, Md Golam Murtoza, Mohshina Sultana, Md. Abdur Rahim, \"MMIRAGE: Medical Interaction Reasoning for Clinically Grounded Explainability in Bangla Healthcare Severity Classification,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "a-novel-code-mix-bangla-dataset-and-explainab-2026-23",
-    "title": "A Novel Code-mix Bangla Dataset and Explainable AI Framework for Robust Spam Email Detection",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q3",
-    "qIf": "Q3",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "2nd Author",
-    "authors": "Jubayed Hossain Dipu, Obaidul Haque, Abu Bakar Rakib, Maksuda Akter",
-    "authorList": [
-      "Jubayed Hossain Dipu",
-      "Obaidul Haque",
-      "Abu Bakar Rakib",
-      "Maksuda Akter"
-    ],
-    "category": "NLP & Bengali AI",
-    "impactBadge": "Springer Nature Q3",
-    "abstract": "Addresses low-resource linguistic challenges through A Novel Code-mix Bangla Dataset and Explainable AI Framework for Robust Spam Email Detection. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
-    "contributions": [
-      "Designed and formulated the core A Novel Code-mix Bangla Dataset and Explainable AI Framework for Robust Spam Email Detection computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Bengali NLP",
-      "Explainable AI (XAI)"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Bengali NLP",
-      "Explainable AI (XAI)"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "2801",
-    "bibtex": "@article{dipu2026a-novel-,\n  title={A Novel Code-mix Bangla Dataset and Explainable AI Framework for Robust Spam Email Detection},\n  author={Jubayed Hossain Dipu and Obaidul Haque and Abu Bakar Rakib and Maksuda Akter},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Jubayed Hossain Dipu, Obaidul Haque, Abu Bakar Rakib, Maksuda Akter (2026). A Novel Code-mix Bangla Dataset and Explainable AI Framework for Robust Spam Email Detection. Peer-Reviewed Journal.",
-    "ieee": "Jubayed Hossain Dipu, Obaidul Haque, Abu Bakar Rakib, Maksuda Akter, \"A Novel Code-mix Bangla Dataset and Explainable AI Framework for Robust Spam Email Detection,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "dsgcl-bert-a-graph-enhanced-contrastive-learn-2026-24",
-    "title": "DSGCL-BERT: A Graph-Enhanced Contrastive Learning Framework for Bengali Dialect Identification",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Springer Nature",
-    "level": "Q2",
-    "qIf": "Q2",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Md Golam Murtoza, Mohshina Sultana, Md. Abdur Rahim",
-    "authorList": [
-      "Obaidul Haque",
-      "Kazi Lamia Sinja Sunjida",
-      "Ferdaus Anam Jibon",
-      "Md Golam Murtoza",
-      "Mohshina Sultana",
-      "Md. Abdur Rahim"
-    ],
-    "category": "NLP & Bengali AI",
-    "impactBadge": "Springer Nature Q2",
-    "abstract": "Addresses low-resource linguistic challenges through DSGCL-BERT. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
-    "contributions": [
-      "Designed and formulated the core DSGCL-BERT computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Transformers",
-      "Bengali NLP"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Transformers",
-      "Bengali NLP"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "2810",
-    "bibtex": "@article{haque2026dsgcl-be,\n  title={DSGCL-BERT: A Graph-Enhanced Contrastive Learning Framework for Bengali Dialect Identification},\n  author={Obaidul Haque and Kazi Lamia Sinja Sunjida and Ferdaus Anam Jibon and Md Golam Murtoza and Mohshina Sultana and Md. Abdur Rahim},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Springer Nature}\n}",
-    "apa": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Md Golam Murtoza, Mohshina Sultana, Md. Abdur Rahim (2026). DSGCL-BERT: A Graph-Enhanced Contrastive Learning Framework for Bengali Dialect Identification. Peer-Reviewed Journal.",
-    "ieee": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Md Golam Murtoza, Mohshina Sultana, Md. Abdur Rahim, \"DSGCL-BERT: A Graph-Enhanced Contrastive Learning Framework for Bengali Dialect Identification,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "reliable-ocular-disease-classification-via-le-2026-25",
-    "title": "Reliable Ocular Disease Classification via Learned Confidence Estimation and Selective Prediction",
-    "type": "Journal",
-    "venue": "Peer-Reviewed Journal",
-    "location": null,
-    "publisher": "Elsevier",
-    "level": "Q1",
-    "qIf": "Q1",
-    "status": "working",
-    "year": 2026,
-    "authorPosition": "2nd Author",
-    "authors": "Abrar Rakin, Obaidul Haque, Ferdaus Anam Jibon, Tania Akter Setu, Md Golam Murtoza, Afsana Akter Lija",
-    "authorList": [
-      "Abrar Rakin",
-      "Obaidul Haque",
-      "Ferdaus Anam Jibon",
-      "Tania Akter Setu",
-      "Md Golam Murtoza",
-      "Afsana Akter Lija"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "Elsevier Q1",
-    "abstract": "A comprehensive empirical and clinical investigation formulating Reliable Ocular Disease Classification via Learned Confidence Estimation and Selective Prediction. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core Reliable Ocular Disease Classification via Learned Confidence Estimation and Selective Prediction computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "tags": [
-      "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "3402",
-    "bibtex": "@article{rakin2026reliable,\n  title={Reliable Ocular Disease Classification via Learned Confidence Estimation and Selective Prediction},\n  author={Abrar Rakin and Obaidul Haque and Ferdaus Anam Jibon and Tania Akter Setu and Md Golam Murtoza and Afsana Akter Lija},\n  journal={Peer-Reviewed Journal},\n  year={2026},\n  publisher={Elsevier}\n}",
-    "apa": "Abrar Rakin, Obaidul Haque, Ferdaus Anam Jibon, Tania Akter Setu, Md Golam Murtoza, Afsana Akter Lija (2026). Reliable Ocular Disease Classification via Learned Confidence Estimation and Selective Prediction. Peer-Reviewed Journal.",
-    "ieee": "Abrar Rakin, Obaidul Haque, Ferdaus Anam Jibon, Tania Akter Setu, Md Golam Murtoza, Afsana Akter Lija, \"Reliable Ocular Disease Classification via Learned Confidence Estimation and Selective Prediction,\" in Peer-Reviewed Journal, 2026."
-  },
-  {
-    "id": "attention-based-multi-modal-sleep-stage-class-2026-26",
-    "title": "Attention Based Multi modal Sleep Stage Classification Using EEG EOG and EMG Signals",
-    "type": "Conference",
-    "venue": "IEEE International Conference on Electrical and Computer Engineering (ICECE)",
-    "location": "BUET, Dhaka",
-    "publisher": "IEEE",
-    "level": "B",
-    "qIf": null,
-    "status": "submitted",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque, Mariha Tabassum, Ferdaus Anam Jibon, Abrar Rakin, A. H. M. Kamal, Md Golam Murtoza",
-    "authorList": [
-      "Obaidul Haque",
-      "Mariha Tabassum",
-      "Ferdaus Anam Jibon",
-      "Abrar Rakin",
-      "A. H. M. Kamal",
-      "Md Golam Murtoza"
-    ],
-    "category": "Biomedical Signal Processing",
-    "impactBadge": "IEEE B",
-    "abstract": "Presents an end-to-end deep learning framework for Attention Based Multi modal Sleep Stage Classification Using EEG EOG and EMG Signals. Integrates advanced temporal feature extraction and frequency-domain decomposition to capture subtle physiological transitions across multi-channel recording setups with rigorous cross-validation.",
-    "contributions": [
-      "Designed and formulated the core Attention Based Multi modal Sleep Stage Classification Using EEG EOG and EMG Signals computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "EEG Signals",
-      "EMG",
-      "Sleep Staging"
-    ],
-    "tags": [
-      "EEG Signals",
-      "EMG",
-      "Sleep Staging"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "173",
-    "bibtex": "@inproceedings{haque2026attentio,\n  title={Attention Based Multi modal Sleep Stage Classification Using EEG EOG and EMG Signals},\n  author={Obaidul Haque and Mariha Tabassum and Ferdaus Anam Jibon and Abrar Rakin and A. H. M. Kamal and Md Golam Murtoza},\n  booktitle={IEEE International Conference on Electrical and Computer Engineering (ICECE)},\n  year={2026},\n  organization={IEEE}\n}",
-    "apa": "Obaidul Haque, Mariha Tabassum, Ferdaus Anam Jibon, Abrar Rakin, A. H. M. Kamal, Md Golam Murtoza (2026). Attention Based Multi modal Sleep Stage Classification Using EEG EOG and EMG Signals. IEEE International Conference on Electrical and Computer Engineering (ICECE).",
-    "ieee": "Obaidul Haque, Mariha Tabassum, Ferdaus Anam Jibon, Abrar Rakin, A. H. M. Kamal, Md Golam Murtoza, \"Attention Based Multi modal Sleep Stage Classification Using EEG EOG and EMG Signals,\" in IEEE International Conference on Electrical and Computer Engineering (ICECE), 2026."
-  },
-  {
-    "id": "rms-lens-anatomy-aware-memory-learning-for-un-2026-27",
-    "title": "RMS-LENS: Anatomy-Aware Memory Learning for Unsupervised Lesion Discovery in Multiple Sclerosis MRI",
-    "type": "Conference",
-    "venue": "IEEE International Conference on Electrical and Computer Engineering (ICECE)",
-    "location": "BUET, Dhaka",
-    "publisher": "IEEE",
-    "level": "B",
-    "qIf": null,
-    "status": "submitted",
-    "year": 2026,
-    "authorPosition": "2nd Author",
-    "authors": "Abrar Rakin, Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Dr. Md. Ashraful Islam, Md Golam Murtoza",
-    "authorList": [
-      "Abrar Rakin",
-      "Obaidul Haque",
-      "Ferdaus Anam Jibon",
-      "Abu Bakar Rakib",
-      "Dr. Md. Ashraful Islam",
-      "Md Golam Murtoza"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE B",
-    "abstract": "A comprehensive empirical and clinical investigation formulating RMS-LENS. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
-    "contributions": [
-      "Designed and formulated the core RMS-LENS computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Brain MRI",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "tags": [
-      "Brain MRI",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "429",
-    "bibtex": "@inproceedings{rakin2026rms-lens,\n  title={RMS-LENS: Anatomy-Aware Memory Learning for Unsupervised Lesion Discovery in Multiple Sclerosis MRI},\n  author={Abrar Rakin and Obaidul Haque and Ferdaus Anam Jibon and Abu Bakar Rakib and Dr. Md. Ashraful Islam and Md Golam Murtoza},\n  booktitle={IEEE International Conference on Electrical and Computer Engineering (ICECE)},\n  year={2026},\n  organization={IEEE}\n}",
-    "apa": "Abrar Rakin, Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Dr. Md. Ashraful Islam, Md Golam Murtoza (2026). RMS-LENS: Anatomy-Aware Memory Learning for Unsupervised Lesion Discovery in Multiple Sclerosis MRI. IEEE International Conference on Electrical and Computer Engineering (ICECE).",
-    "ieee": "Abrar Rakin, Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Dr. Md. Ashraful Islam, Md Golam Murtoza, \"RMS-LENS: Anatomy-Aware Memory Learning for Unsupervised Lesion Discovery in Multiple Sclerosis MRI,\" in IEEE International Conference on Electrical and Computer Engineering (ICECE), 2026."
-  },
-  {
-    "id": "convnext1d-based-five-class-eeg-classificatio-2026-28",
-    "title": "ConvNeXt1D-Based Five-Class EEG Classification: A Frequency-Band Analysis of Healthy, Interictal and Seizure States",
-    "type": "Conference",
-    "venue": "IEEE International Conference on Electrical and Computer Engineering (ICECE)",
-    "location": "BUET, Dhaka",
-    "publisher": "IEEE",
-    "level": "B",
-    "qIf": null,
-    "status": "submitted",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Utpal Kanti Das, Md Golam Murtoza, Md. Abdur Rahim",
-    "authorList": [
-      "Obaidul Haque",
-      "Ferdaus Anam Jibon",
-      "Abu Bakar Rakib",
-      "Utpal Kanti Das",
-      "Md Golam Murtoza",
-      "Md. Abdur Rahim"
-    ],
-    "category": "Biomedical Signal Processing",
-    "impactBadge": "IEEE B",
-    "abstract": "Presents an end-to-end deep learning framework for ConvNeXt1D-Based Five-Class EEG Classification. Integrates advanced temporal feature extraction and frequency-domain decomposition to capture subtle physiological transitions across multi-channel recording setups with rigorous cross-validation.",
-    "contributions": [
-      "Designed and formulated the core ConvNeXt1D-Based Five-Class EEG Classification computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "EEG Signals",
-      "Low-Dose CT",
-      "Epileptic Seizures"
-    ],
-    "tags": [
-      "EEG Signals",
-      "Low-Dose CT",
-      "Epileptic Seizures"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "705",
-    "bibtex": "@inproceedings{haque2026convnext,\n  title={ConvNeXt1D-Based Five-Class EEG Classification: A Frequency-Band Analysis of Healthy, Interictal and Seizure States},\n  author={Obaidul Haque and Ferdaus Anam Jibon and Abu Bakar Rakib and Utpal Kanti Das and Md Golam Murtoza and Md. Abdur Rahim},\n  booktitle={IEEE International Conference on Electrical and Computer Engineering (ICECE)},\n  year={2026},\n  organization={IEEE}\n}",
-    "apa": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Utpal Kanti Das, Md Golam Murtoza, Md. Abdur Rahim (2026). ConvNeXt1D-Based Five-Class EEG Classification: A Frequency-Band Analysis of Healthy, Interictal and Seizure States. IEEE International Conference on Electrical and Computer Engineering (ICECE).",
-    "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Utpal Kanti Das, Md Golam Murtoza, Md. Abdur Rahim, \"ConvNeXt1D-Based Five-Class EEG Classification: A Frequency-Band Analysis of Healthy, Interictal and Seizure States,\" in IEEE International Conference on Electrical and Computer Engineering (ICECE), 2026."
-  },
-  {
-    "id": "ssac-mamba-spectral-state-adaptive-mamba-for-2026-29",
-    "title": "SSAC-Mamba: Spectral State-Adaptive Mamba for Robust Building Change Detection in Bi-Temporal Satellite Imagery",
-    "type": "Conference",
-    "venue": "IEEE International Conference on Electrical and Computer Engineering (ICECE)",
-    "location": "BUET, Dhaka",
-    "publisher": "IEEE",
-    "level": "B",
-    "qIf": null,
-    "status": "submitted",
-    "year": 2026,
-    "authorPosition": "1st Author",
-    "authors": "Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, A. H. M. Kamal, Tania Akter Setu, Md. Abdur Rahim",
-    "authorList": [
-      "Obaidul Haque",
-      "Abu Bakar Rakib",
-      "Ferdaus Anam Jibon",
-      "A. H. M. Kamal",
-      "Tania Akter Setu",
-      "Md. Abdur Rahim"
-    ],
-    "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE B",
-    "abstract": "Investigates linear-time state-space architectures (Mamba) applied to SSAC-Mamba, achieving continuous state transitions and robust contextual representations under noisy domain conditions while maintaining superior computational efficiency over quadratic self-attention baselines.",
-    "contributions": [
-      "Designed and formulated the core SSAC-Mamba computational architecture.",
-      "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
-      "Demonstrated superior accuracy, domain robustness, and practical deployability."
-    ],
-    "keywords": [
-      "Mamba SSM",
-      "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "tags": [
-      "Mamba SSM",
-      "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
-    ],
-    "url": null,
-    "doi": null,
-    "pid": "707",
-    "bibtex": "@inproceedings{haque2026ssac-mam,\n  title={SSAC-Mamba: Spectral State-Adaptive Mamba for Robust Building Change Detection in Bi-Temporal Satellite Imagery},\n  author={Obaidul Haque and Abu Bakar Rakib and Ferdaus Anam Jibon and A. H. M. Kamal and Tania Akter Setu and Md. Abdur Rahim},\n  booktitle={IEEE International Conference on Electrical and Computer Engineering (ICECE)},\n  year={2026},\n  organization={IEEE}\n}",
-    "apa": "Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, A. H. M. Kamal, Tania Akter Setu, Md. Abdur Rahim (2026). SSAC-Mamba: Spectral State-Adaptive Mamba for Robust Building Change Detection in Bi-Temporal Satellite Imagery. IEEE International Conference on Electrical and Computer Engineering (ICECE).",
-    "ieee": "Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, A. H. M. Kamal, Tania Akter Setu, Md. Abdur Rahim, \"SSAC-Mamba: Spectral State-Adaptive Mamba for Robust Building Change Detection in Bi-Temporal Satellite Imagery,\" in IEEE International Conference on Electrical and Computer Engineering (ICECE), 2026."
   },
   {
     "id": "marinejformer-a-saliency-aware-multi-axis-vis-2026-30",
@@ -1383,40 +285,40 @@ export const researchPublications: ResearchPublication[] = [
     "status": "presented",
     "year": 2026,
     "authorPosition": "2nd Author",
-    "authors": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Fatema Akter, Ishtiak Al Mamoon",
+    "authors": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Mst. Fathama Akter Nesat, Ishtiak Al Mamoon",
     "authorList": [
       "Mst. Moushin Anjum",
       "Obaidul Haque",
       "Sheekar Banerjee",
-      "Fatema Akter",
+      "Mst. Fathama Akter Nesat",
       "Ishtiak Al Mamoon"
     ],
-    "category": "Computer Vision & Medical Imaging",
+    "category": "Agriculture & Environmental AI",
     "impactBadge": "ACM A",
-    "abstract": "A comprehensive empirical and clinical investigation formulating MarineJFormer. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
+    "abstract": "Proposes MarineJFormer, a saliency-aware multi-axis Vision Transformer engineered for underwater marine species recognition under turbidity, color attenuation, and complex aquatic illumination.",
     "contributions": [
       "Designed and formulated the core MarineJFormer computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Transformers",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Vision Transformers",
+      "Saliency Attention",
+      "Marine Species Recognition",
+      "Computer Vision"
     ],
     "tags": [
-      "Transformers",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Vision Transformers",
+      "Saliency Attention",
+      "Marine Species Recognition",
+      "Computer Vision"
     ],
     "url": null,
     "doi": null,
     "pid": "936",
-    "bibtex": "@inproceedings{anjum2026marinejf,\n  title={MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition},\n  author={Mst. Moushin Anjum and Obaidul Haque and Sheekar Banerjee and Fatema Akter and Ishtiak Al Mamoon},\n  booktitle={ACM International Conference on Computing Advancements (ICCA)},\n  year={2026},\n  organization={ACM}\n}",
-    "apa": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Fatema Akter, Ishtiak Al Mamoon (2026). MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition. ACM International Conference on Computing Advancements (ICCA).",
-    "ieee": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Fatema Akter, Ishtiak Al Mamoon, \"MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition,\" in ACM International Conference on Computing Advancements (ICCA), 2026."
+    "bibtex": "@inproceedings{anjum2026marinejf,\n  title={MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition},\n  author={Mst. Moushin Anjum and Obaidul Haque and Sheekar Banerjee and Mst. Fathama Akter Nesat and Ishtiak Al Mamoon},\n  booktitle={ACM International Conference on Computing Advancements (ICCA)},\n  year={2026},\n  organization={ACM}\n}",
+    "apa": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Mst. Fathama Akter Nesat, Ishtiak Al Mamoon (2026). MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition. ACM International Conference on Computing Advancements (ICCA).",
+    "ieee": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Mst. Fathama Akter Nesat, Ishtiak Al Mamoon, \"MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition,\" in ACM International Conference on Computing Advancements (ICCA), 2026."
   },
   {
     "id": "obais-mamba-kernel-invariant-anatomical-state-2026-31",
@@ -1450,16 +352,14 @@ export const researchPublications: ResearchPublication[] = [
     "keywords": [
       "Mamba SSM",
       "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Image Reconstruction",
+      "Medical Imaging"
     ],
     "tags": [
       "Mamba SSM",
       "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Image Reconstruction",
+      "Medical Imaging"
     ],
     "url": null,
     "doi": null,
@@ -1487,27 +387,25 @@ export const researchPublications: ResearchPublication[] = [
       "Mariha Tabassum",
       "Dr. Md. Abdul Awal"
     ],
-    "category": "NLP & Bengali AI",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE C",
-    "abstract": "Addresses low-resource linguistic challenges through AG-T5. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
+    "abstract": "Proposes AG-T5, a lightweight memory-hub T5 transformer architecture designed for parameter-efficient abstractive text summarization while maintaining strong semantic coherence across benchmark corpora.",
     "contributions": [
       "Designed and formulated the core AG-T5 computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
-      "Transformers",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Abstractive Summarization",
+      "T5 Transformer",
+      "Memory Hub Attention",
+      "NLP"
     ],
     "tags": [
-      "Low-Dose CT",
-      "Transformers",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Abstractive Summarization",
+      "T5 Transformer",
+      "Memory Hub Attention",
+      "NLP"
     ],
     "url": null,
     "doi": null,
@@ -1545,18 +443,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "ECG Arrhythmia",
-      "Explainable AI (XAI)",
-      "Biomedical Signals",
-      "Neural Decoding",
-      "Physiological AI"
+      "ECG Signals",
+      "Multimodal Fusion",
+      "Heart Disease",
+      "Explainable AI (XAI)"
     ],
     "tags": [
-      "ECG Arrhythmia",
-      "Explainable AI (XAI)",
-      "Biomedical Signals",
-      "Neural Decoding",
-      "Physiological AI"
+      "ECG Signals",
+      "Multimodal Fusion",
+      "Heart Disease",
+      "Explainable AI (XAI)"
     ],
     "url": null,
     "doi": null,
@@ -1594,16 +490,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Transformers",
-      "YOLO",
       "Swin Transformer",
-      "Cellular Diagnostics"
+      "YOLO",
+      "Malaria Cell Classification",
+      "Medical Imaging"
     ],
     "tags": [
-      "Transformers",
-      "YOLO",
       "Swin Transformer",
-      "Cellular Diagnostics"
+      "YOLO",
+      "Malaria Cell Classification",
+      "Medical Imaging"
     ],
     "url": null,
     "doi": null,
@@ -1632,25 +528,25 @@ export const researchPublications: ResearchPublication[] = [
       "Esrat Nourin",
       "Mohshina Sultana"
     ],
-    "category": "NLP & Bengali AI",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE C",
-    "abstract": "Addresses low-resource linguistic challenges through How Much Prosody Is Enough? Compact Prosody Bottlenecks for Lightweight Text-to-Speech. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
+    "abstract": "Investigates compact prosody bottleneck representations for lightweight Text-to-Speech synthesis, quantifying how much prosodic conditioning is needed to preserve speech naturalness and expressiveness at low parameter budgets.",
     "contributions": [
       "Designed and formulated the core How Much Prosody Is Enough? Compact Prosody Bottlenecks for Lightweight Text-to-Speech computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Text-to-Speech",
+      "Prosody Modeling",
+      "Speech Synthesis",
+      "Lightweight AI"
     ],
     "tags": [
-      "Low-Dose CT",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Text-to-Speech",
+      "Prosody Modeling",
+      "Speech Synthesis",
+      "Lightweight AI"
     ],
     "url": null,
     "doi": null,
@@ -1688,18 +584,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Transformers",
-      "Agricultural Diagnostics",
-      "Precision Agriculture",
-      "Computer Vision",
-      "Pattern Recognition"
+      "Vision Transformers",
+      "Jute Leaf Disease",
+      "Plant Pathology",
+      "Hybrid CNN-ViT"
     ],
     "tags": [
-      "Transformers",
-      "Agricultural Diagnostics",
-      "Precision Agriculture",
-      "Computer Vision",
-      "Pattern Recognition"
+      "Vision Transformers",
+      "Jute Leaf Disease",
+      "Plant Pathology",
+      "Hybrid CNN-ViT"
     ],
     "url": null,
     "doi": null,
@@ -1731,23 +625,23 @@ export const researchPublications: ResearchPublication[] = [
     ],
     "category": "Computer Vision & Medical Imaging",
     "impactBadge": "IEEE C",
-    "abstract": "A comprehensive empirical and clinical investigation formulating From Perception to Reconstruction. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
+    "abstract": "Introduces a type-aware semantic color prior framework to reconstruct perceptual contrast and semantic discriminability for individuals with Color Vision Deficiency across protanopia, deuteranopia, and tritanopia conditions.",
     "contributions": [
       "Designed and formulated the core From Perception to Reconstruction computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Color Vision Deficiency",
+      "Semantic Color Priors",
+      "Image Reconstruction",
+      "Assistive Vision"
     ],
     "tags": [
-      "Low-Dose CT",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Color Vision Deficiency",
+      "Semantic Color Priors",
+      "Image Reconstruction",
+      "Assistive Vision"
     ],
     "url": null,
     "doi": null,
@@ -1786,14 +680,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
+      "Diabetic Retinopathy",
+      "Fundus Imaging",
       "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Explainable AI (XAI)"
     ],
     "tags": [
+      "Diabetic Retinopathy",
+      "Fundus Imaging",
       "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Explainable AI (XAI)"
     ],
     "url": null,
     "doi": null,
@@ -1831,18 +727,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
-      "X-Ray Analysis",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Chest X-Ray",
+      "Multimodal Fusion",
+      "Pneumonia Detection",
+      "Medical Imaging"
     ],
     "tags": [
-      "Low-Dose CT",
-      "X-Ray Analysis",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Chest X-Ray",
+      "Multimodal Fusion",
+      "Pneumonia Detection",
+      "Medical Imaging"
     ],
     "url": null,
     "doi": null,
@@ -1880,16 +774,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Cellular Diagnostics",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Cervical Cell Classification",
+      "Cytopathology",
+      "Hybrid CNN-ViT",
+      "Medical Imaging"
     ],
     "tags": [
-      "Cellular Diagnostics",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Cervical Cell Classification",
+      "Cytopathology",
+      "Hybrid CNN-ViT",
+      "Medical Imaging"
     ],
     "url": null,
     "doi": null,
@@ -1927,14 +821,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Tuberculosis Screening",
+      "Chest Radiographs",
+      "EfficientNet",
+      "Attention Mechanisms"
     ],
     "tags": [
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Tuberculosis Screening",
+      "Chest Radiographs",
+      "EfficientNet",
+      "Attention Mechanisms"
     ],
     "url": null,
     "doi": null,
@@ -1974,17 +870,15 @@ export const researchPublications: ResearchPublication[] = [
     ],
     "keywords": [
       "ECG Arrhythmia",
-      "Transformers",
+      "CNN-Transformer",
       "Biomedical Signals",
-      "Neural Decoding",
-      "Physiological AI"
+      "Explainable AI (XAI)"
     ],
     "tags": [
       "ECG Arrhythmia",
-      "Transformers",
+      "CNN-Transformer",
       "Biomedical Signals",
-      "Neural Decoding",
-      "Physiological AI"
+      "Explainable AI (XAI)"
     ],
     "url": null,
     "doi": null,
@@ -2021,18 +915,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "ECG Arrhythmia",
-      "Low-Dose CT",
-      "Biomedical Signals",
-      "Neural Decoding",
-      "Physiological AI"
+      "ECG Enhancement",
+      "Signal Denoising",
+      "Morphology Preservation",
+      "Biomedical Signals"
     ],
     "tags": [
-      "ECG Arrhythmia",
-      "Low-Dose CT",
-      "Biomedical Signals",
-      "Neural Decoding",
-      "Physiological AI"
+      "ECG Enhancement",
+      "Signal Denoising",
+      "Morphology Preservation",
+      "Biomedical Signals"
     ],
     "url": null,
     "doi": null,
@@ -2062,23 +954,25 @@ export const researchPublications: ResearchPublication[] = [
       "Md. Mahbub Alam",
       "Md Abdul Ahad Linkon"
     ],
-    "category": "Computer Vision & Medical Imaging",
+    "category": "Clinical AI & Healthcare",
     "impactBadge": "IEEE C",
-    "abstract": "A comprehensive empirical and clinical investigation formulating Explainable Stacking Machine Learning Ensemble Model for Liver Disease Prediction. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
+    "abstract": "Formulates an explainable stacking machine learning ensemble for early liver disease prediction, benchmarking gradient boosting and meta-learning pipelines with post-hoc feature attribution.",
     "contributions": [
       "Designed and formulated the core Explainable Stacking Machine Learning Ensemble Model for Liver Disease Prediction computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
+      "Liver Disease Prediction",
       "Ensemble Stacking",
-      "Explainable AI (XAI)"
+      "Explainable AI (XAI)",
+      "Clinical AI"
     ],
     "tags": [
-      "Low-Dose CT",
+      "Liver Disease Prediction",
       "Ensemble Stacking",
-      "Explainable AI (XAI)"
+      "Explainable AI (XAI)",
+      "Clinical AI"
     ],
     "url": null,
     "doi": null,
@@ -2106,27 +1000,25 @@ export const researchPublications: ResearchPublication[] = [
       "Obaidul Haque",
       "Snaholata Mondal"
     ],
-    "category": "Computer Vision & Medical Imaging",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE C",
-    "abstract": "A comprehensive empirical and clinical investigation formulating Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
+    "abstract": "Conducts a comparative study of classical machine learning models and pre-trained transformer architectures for sentiment classification across public YouTube discourse surrounding the Russia–Ukraine conflict.",
     "contributions": [
       "Designed and formulated the core Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
+      "Sentiment Analysis",
       "Transformers",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Social Media NLP",
+      "Machine Learning"
     ],
     "tags": [
-      "Low-Dose CT",
+      "Sentiment Analysis",
       "Transformers",
-      "Medical Imaging",
-      "Deep Learning",
-      "PyTorch"
+      "Social Media NLP",
+      "Machine Learning"
     ],
     "url": null,
     "doi": null,
@@ -2154,7 +1046,7 @@ export const researchPublications: ResearchPublication[] = [
       "Rifat Hossain",
       "A.S.M. Shakil Ahamed"
     ],
-    "category": "NLP & Bengali AI",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE C",
     "abstract": "Addresses low-resource linguistic challenges through Bangla Semantic analysis using Transformer-Based BanglaBERT model. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
@@ -2163,18 +1055,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Transformers",
+      "BanglaBERT",
+      "Semantic Analysis",
       "Bengali NLP",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Transformers"
     ],
     "tags": [
-      "Transformers",
+      "BanglaBERT",
+      "Semantic Analysis",
       "Bengali NLP",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Transformers"
     ],
     "url": null,
     "doi": null,
@@ -2202,22 +1092,24 @@ export const researchPublications: ResearchPublication[] = [
       "Mariha Tabassum",
       "Rajib Khan"
     ],
-    "category": "Computer Vision & Medical Imaging",
+    "category": "Applied Machine Learning & Analytics",
     "impactBadge": "IEEE C",
-    "abstract": "A comprehensive empirical and clinical investigation formulating A Hybrid Stacking-Based Framework for Multiclass Road Accident Severity Prediction with Interpretable SHAP Analysis. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
+    "abstract": "Presents a hybrid stacking ensemble framework for multiclass road accident severity prediction, pairing predictive classification performance with interpretable SHAP attribution analysis to surface key crash risk factors.",
     "contributions": [
       "Designed and formulated the core A Hybrid Stacking-Based Framework for Multiclass Road Accident Severity Prediction with Interpretable SHAP Analysis computational architecture.",
       "Evaluated performance rigorously across benchmark datasets with comparative baseline validation.",
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
+      "Road Accident Severity",
       "Ensemble Stacking",
+      "SHAP",
       "Explainable AI (XAI)"
     ],
     "tags": [
-      "Low-Dose CT",
+      "Road Accident Severity",
       "Ensemble Stacking",
+      "SHAP",
       "Explainable AI (XAI)"
     ],
     "url": null,
@@ -2248,7 +1140,7 @@ export const researchPublications: ResearchPublication[] = [
       "Md Saidur Rahman",
       "Maksuda Akter"
     ],
-    "category": "NLP & Bengali AI",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE C",
     "abstract": "Addresses low-resource linguistic challenges through Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc interpretability. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
@@ -2257,14 +1149,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
+      "Aspect-Based Sentiment",
       "Transformers",
-      "Bengali NLP"
+      "Explainable AI (XAI)",
+      "NLP"
     ],
     "tags": [
-      "Low-Dose CT",
+      "Aspect-Based Sentiment",
       "Transformers",
-      "Bengali NLP"
+      "Explainable AI (XAI)",
+      "NLP"
     ],
     "url": null,
     "doi": null,
@@ -2293,7 +1187,7 @@ export const researchPublications: ResearchPublication[] = [
       "Md Saidur Rahman",
       "Maksuda Akter"
     ],
-    "category": "NLP & Bengali AI",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE C",
     "abstract": "Addresses low-resource linguistic challenges through Emotion-Aware Token Reweighting for Aspect-Based Emotion Detection in Bangla Text. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
@@ -2302,18 +1196,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
+      "Emotion Detection",
+      "Token Reweighting",
       "Bengali NLP",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Aspect-Based NLP"
     ],
     "tags": [
-      "Low-Dose CT",
+      "Emotion Detection",
+      "Token Reweighting",
       "Bengali NLP",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Aspect-Based NLP"
     ],
     "url": null,
     "doi": null,
@@ -2341,7 +1233,7 @@ export const researchPublications: ResearchPublication[] = [
       "Md. Samiul Alom",
       "Md Nazir Ahmed"
     ],
-    "category": "NLP & Bengali AI",
+    "category": "NLP & Speech Processing",
     "impactBadge": "IEEE C",
     "abstract": "Addresses low-resource linguistic challenges through Transformer-Based Sentence Reconstruction from Jumbled Words. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
@@ -2350,18 +1242,16 @@ export const researchPublications: ResearchPublication[] = [
       "Demonstrated superior accuracy, domain robustness, and practical deployability."
     ],
     "keywords": [
-      "Low-Dose CT",
+      "Sentence Reconstruction",
       "Transformers",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Sequence Modeling",
+      "NLP"
     ],
     "tags": [
-      "Low-Dose CT",
+      "Sentence Reconstruction",
       "Transformers",
-      "Natural Language Processing",
-      "Language Models",
-      "Computational Linguistics"
+      "Sequence Modeling",
+      "NLP"
     ],
     "url": null,
     "doi": null,
@@ -2369,16 +1259,65 @@ export const researchPublications: ResearchPublication[] = [
     "bibtex": "@inproceedings{rakib2026transfor,\n  title={Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models},\n  author={Abu Bakar Rakib and Obaidul Haque and Md. Samiul Alom and Md Nazir Ahmed},\n  booktitle={IEEE QPAIN},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Abu Bakar Rakib, Obaidul Haque, Md. Samiul Alom, Md Nazir Ahmed (2026). Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models. IEEE QPAIN.",
     "ieee": "Abu Bakar Rakib, Obaidul Haque, Md. Samiul Alom, Md Nazir Ahmed, \"Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models,\" in IEEE QPAIN, 2026."
+  },
+  {
+    "id": "an-explainable-two-stage-deep-learning-fram-2026-51",
+    "title": "An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset",
+    "type": "Conference",
+    "venue": "IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI)",
+    "location": "Green University, Dhaka",
+    "publisher": "IEEE",
+    "level": "C",
+    "qIf": null,
+    "status": "presented",
+    "year": 2026,
+    "authorPosition": "2nd Author",
+    "authors": "Abu Bakar Rakib, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Abrar Rakin, Esrat Nourin, Ferdaus Anam Jibon",
+    "authorList": [
+      "Abu Bakar Rakib",
+      "Obaidul Haque",
+      "Md Istiak Ahamed",
+      "Dr. Md. Ashraful Islam",
+      "Abrar Rakin",
+      "Esrat Nourin",
+      "Ferdaus Anam Jibon"
+    ],
+    "category": "Computer Vision & Medical Imaging",
+    "impactBadge": "IEEE C",
+    "abstract": "Proposes an explainable two-stage deep learning pipeline for automated bone region classification and fracture detection with localization on the FracAtlas musculoskeletal radiograph dataset, combining coarse anatomical routing with localized lesion explainability.",
+    "contributions": [
+      "Designed and formulated the two-stage deep learning architecture for bone region routing and fracture localization on FracAtlas.",
+      "Evaluated classification and localization performance rigorously across benchmark anatomical splits with comparative baseline validation.",
+      "Integrated explainability maps to support interpretable radiographic fracture screening."
+    ],
+    "keywords": [
+      "Fracture Detection",
+      "FracAtlas",
+      "Medical Imaging",
+      "Explainable AI (XAI)"
+    ],
+    "tags": [
+      "Fracture Detection",
+      "FracAtlas",
+      "Medical Imaging",
+      "Explainable AI (XAI)"
+    ],
+    "url": null,
+    "doi": null,
+    "pid": "404",
+    "bibtex": "@inproceedings{rakib2026fracatla,\n  title={An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset},\n  author={Abu Bakar Rakib and Obaidul Haque and Md Istiak Ahamed and Dr. Md. Ashraful Islam and Abrar Rakin and Esrat Nourin and Ferdaus Anam Jibon},\n  booktitle={IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI)},\n  year={2026},\n  organization={IEEE}\n}",
+    "apa": "Abu Bakar Rakib, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Abrar Rakin, Esrat Nourin, Ferdaus Anam Jibon (2026). An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset. IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI).",
+    "ieee": "Abu Bakar Rakib, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Abrar Rakin, Esrat Nourin, Ferdaus Anam Jibon, \"An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset,\" in IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI), 2026."
   }
 ];
 
 export const highlightedPapers: ResearchPublication[] = researchPublications;
 
 export const publicationOverviewStats = {
-  totalPapers: '50',
-  firstAuthorCount: '24',
+  totalPapers: '27',
+  firstAuthorCount: '11',
   publishedCount: '11',
-  presentedCount: '14',
-  underReviewCount: '25',
-  venues: 'ACM, IEEE, Springer Nature, Elsevier',
+  presentedCount: '15',
+  underReviewCount: '1',
+  venues: 'ACM, IEEE, Springer Nature',
 };

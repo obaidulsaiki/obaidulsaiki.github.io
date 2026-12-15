@@ -444,7 +444,7 @@ obaidulsaiki.github.io/
 │   │   ├── experience/page.tsx # Full Stack AI Developer & Frontend roles
 │   │   ├── extracurricular/page.tsx # Competitive programming & leadership
 │   │   ├── hobby/page.tsx      # Acoustic soundscapes, street photography, chess
-│   │   ├── research/page.tsx   # 40+ papers, DOI links, publication filters
+│   │   ├── research/page.tsx   # 27 papers, DOI links, publication filters
 │   │   ├── layout.tsx          # Root HTML layout with Navbar & Footer
 │   │   ├── not-found.tsx       # 404 custom error page
 │   │   └── page.tsx            # Home page (Hero, About Me, Spotlight, Skills)
@@ -478,7 +478,7 @@ obaidulsaiki.github.io/
 │       ├── extracurricular.ts   # Codeforces/LeetCode metrics, leadership roles
 │       ├── hobbies.ts           # Acoustic tracks, street photography galleries
 │       ├── profile.ts           # Core profile data, bio, stats, and socials
-│       ├── research.ts          # 40+ publications, DOI links, publication stats
+│       ├── research.ts          # 27 publications, DOI links, publication stats
 │       ├── skills.ts            # Detailed skill taxonomy, brand colors, icons
 │       ├── travelData.ts        # Travel scorecard, division summaries, borders
 │       └── worldCountries.ts    # 240 countries vector geometries, 10m Maldives

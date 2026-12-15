@@ -34,16 +34,13 @@ export default function ResearchFilterToolbar({
 }: Props) {
   const statusPipeline = [
     { id: 'all', label: 'All Statuses' },
-    { id: 'working', label: 'Working' },
-    { id: 'submitted', label: 'Submitted' },
     { id: 'under review', label: 'Under Review' },
-    { id: 'accepted', label: 'Accepted' },
     { id: 'presented', label: 'Presented' },
     { id: 'published', label: 'Published' },
   ];
 
-  const publishers = ['all', 'IEEE', 'ACM', 'Springer Nature', 'Elsevier'];
-  const levels = ['all', 'Q1', 'Q2', 'Q3', 'A', 'B', 'C'];
+  const publishers = ['all', 'IEEE', 'ACM', 'Springer Nature'];
+  const levels = ['all', 'Q1', 'Q2', 'A', 'B', 'C'];
 
   const isFiltered =
     filters.searchQuery.trim() !== '' ||
@@ -79,7 +76,7 @@ export default function ResearchFilterToolbar({
 
       {/* Narrative Subtitle */}
       <p className="text-xs sm:text-sm text-ink-muted text-center max-w-2xl mx-auto leading-relaxed">
-        Complete multi-institutional ledger of 50 publications spanning Medical Vision Transformers, State-Space Models (Mamba), Biomedical Signal Decoding, and low-resource Bengali NLP architectures.
+        Verified multi-institutional ledger of {totalCount} peer-reviewed and under-review publications spanning Medical Imaging, Clinical AI, Biomedical Signal Decoding, and NLP architectures.
       </p>
 
       {/* 2. Interactive Filter Command Center */}
@@ -118,7 +115,7 @@ export default function ResearchFilterToolbar({
           {/* Quick Suggestion Chips */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[10px] font-mono text-ink-subtle scrollbar-none">
             <span className="shrink-0 font-bold text-ink-muted">Quick filters:</span>
-            {['Mamba', 'EEG', 'Stroke', 'Ferdaus Jibon', 'Rakib', 'Q1', 'ICCIT', 'Bangla'].map((quick) => (
+            {['Mamba', 'ECG', 'Stroke', 'Ferdaus Jibon', 'Rakib', 'Q1', 'ICCIT', 'Bangla'].map((quick) => (
               <button
                 key={quick}
                 type="button"
@@ -143,7 +140,7 @@ export default function ResearchFilterToolbar({
               <span>Status Lifecycle Pipeline</span>
             </span>
             <span className="text-ink-subtle text-[10px] hidden sm:inline">
-              Working → Submitted → Under Review → Accepted → Presented → Published
+              Under Review → Presented → Published
             </span>
           </div>
 

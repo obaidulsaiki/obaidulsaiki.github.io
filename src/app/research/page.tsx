@@ -194,7 +194,7 @@ export default function ResearchPage() {
           <p className="text-2xl sm:text-3xl font-extrabold text-ink-primary">
             {publicationOverviewStats.totalPapers}
           </p>
-          <p className="text-[11px] font-mono text-ink-muted">ACM · IEEE · Springer · Elsevier</p>
+          <p className="text-[11px] font-mono text-ink-muted">ACM · IEEE · Springer Nature</p>
         </div>
 
         <div className="space-y-1">
@@ -225,12 +225,12 @@ export default function ResearchPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-accent-primary">
             <Layers className="w-4 h-4" />
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider">Under Review / Submitted</span>
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider">Under Review</span>
           </div>
           <p className="text-2xl sm:text-3xl font-extrabold text-ink-primary">
             {publicationOverviewStats.underReviewCount}
           </p>
-          <p className="text-[11px] font-mono text-ink-muted">Top Tier Journals &amp; Conferences</p>
+          <p className="text-[11px] font-mono text-ink-muted">Discover Neuroscience (Q2)</p>
         </div>
       </div>
 

@@ -105,8 +105,7 @@ export default function PublicationCard({ paper, index, onAuthorClick }: Props) 
   return (
     <motion.article
       initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.3) }}
       className="group relative overflow-hidden rounded-2xl bg-surface/50 border border-surface-border hover:border-accent-primary/60 hover:bg-surface/80 transition-all duration-300 shadow-soft-sm hover:shadow-soft-md transform-gpu p-4 sm:p-5 flex flex-col justify-between space-y-3"
     >

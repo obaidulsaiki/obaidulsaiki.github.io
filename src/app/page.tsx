@@ -22,7 +22,7 @@ export default function HomePage() {
     },
     {
       title: 'Research & Publications',
-      desc: '40+ scientific papers across ACM, IEEE, and Springer Nature in Medical Imaging, NLP, and Bio-Signals.',
+      desc: '27 published, presented, and under-review papers across ACM, IEEE, and Springer Nature in Medical Imaging, NLP, and Bio-Signals.',
       href: '/research/',
       icon: Microscope,
     },
