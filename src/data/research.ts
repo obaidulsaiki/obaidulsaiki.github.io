@@ -10,6 +10,7 @@ export interface ResearchPublication {
   status: 'working' | 'submitted' | 'under review' | 'accepted' | 'presented' | 'published';
   year: number;
   authorPosition: '1st Author' | '2nd Author' | '3rd Author' | 'Co-Author';
+  contributionShare?: '60%+' | 'Supporting';
   authors: string;
   authorList: string[];
   category:
@@ -86,7 +87,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": null,
     "bibtex": "@article{alom2025stroke-p,\n  title={Stroke Prediction Using Ensemble Machine and Deep Learning Models},\n  author={Md. Samiul Alom and Rajib Kumar Halder and Obaidul Haque and Saikat Kumar Gain and Md. Alamin Talukder and Fahim Shakil Tamim and Nusrat Jahan and Tamanna Tabassum and Fatema Akter and Faisal Imran and Rakib Hossen},\n  journal={Biomedical Materials and Devices (BMD)},\n  year={2025},\n  publisher={Springer Nature}\n}",
     "apa": "Md. Samiul Alom, Rajib Kumar Halder, Obaidul Haque, Saikat Kumar Gain, Md. Alamin Talukder, Fahim Shakil Tamim, Nusrat Jahan, Tamanna Tabassum, Fatema Akter, Faisal Imran, Rakib Hossen (2025). Stroke Prediction Using Ensemble Machine and Deep Learning Models. Biomedical Materials and Devices (BMD).",
-    "ieee": "Md. Samiul Alom, Rajib Kumar Halder, Obaidul Haque, Saikat Kumar Gain, Md. Alamin Talukder, Fahim Shakil Tamim, Nusrat Jahan, Tamanna Tabassum, Fatema Akter, Faisal Imran, Rakib Hossen, \"Stroke Prediction Using Ensemble Machine and Deep Learning Models,\" in Biomedical Materials and Devices (BMD), 2025."
+    "ieee": "Md. Samiul Alom, Rajib Kumar Halder, Obaidul Haque, Saikat Kumar Gain, Md. Alamin Talukder, Fahim Shakil Tamim, Nusrat Jahan, Tamanna Tabassum, Fatema Akter, Faisal Imran, Rakib Hossen, \"Stroke Prediction Using Ensemble Machine and Deep Learning Models,\" in Biomedical Materials and Devices (BMD), 2025.",
+    "contributionShare": "Supporting"
   },
   {
     "id": "automated-classification-of-alzheimers-diseas-2026-2",
@@ -133,7 +135,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": null,
     "bibtex": "@article{haque2026automate,\n  title={Automated Classification of Alzheimer’s Disease Stages from Brain MRI},\n  author={Obaidul Haque and Ferdaus Anam Jibon and Utpal Kanti Das and A. H. M. Kamal and Gahangir Hossain},\n  journal={Discover Neuroscience},\n  year={2026},\n  publisher={Springer Nature}\n}",
     "apa": "Obaidul Haque, Ferdaus Anam Jibon, Utpal Kanti Das, A. H. M. Kamal, Gahangir Hossain (2026). Automated Classification of Alzheimer’s Disease Stages from Brain MRI. Discover Neuroscience.",
-    "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Utpal Kanti Das, A. H. M. Kamal, Gahangir Hossain, \"Automated Classification of Alzheimer’s Disease Stages from Brain MRI,\" in Discover Neuroscience, 2026."
+    "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Utpal Kanti Das, A. H. M. Kamal, Gahangir Hossain, \"Automated Classification of Alzheimer’s Disease Stages from Brain MRI,\" in Discover Neuroscience, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "a-comprehensive-approach-to-fetal-health-pred-2024-12",
@@ -178,7 +181,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "473",
     "bibtex": "@inproceedings{alom2024a-compre,\n  title={A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models},\n  author={Md. Samiul Alom and A.S.M. Shakil Ahamed and Obaidul Haque},\n  booktitle={IEEE International Conference on Computer and Information Technology (ICCIT)},\n  year={2024},\n  organization={IEEE}\n}",
     "apa": "Md. Samiul Alom, A.S.M. Shakil Ahamed, Obaidul Haque (2024). A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models. IEEE International Conference on Computer and Information Technology (ICCIT).",
-    "ieee": "Md. Samiul Alom, A.S.M. Shakil Ahamed, Obaidul Haque, \"A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models,\" in IEEE International Conference on Computer and Information Technology (ICCIT), 2024."
+    "ieee": "Md. Samiul Alom, A.S.M. Shakil Ahamed, Obaidul Haque, \"A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models,\" in IEEE International Conference on Computer and Information Technology (ICCIT), 2024.",
+    "contributionShare": "Supporting"
   },
   {
     "id": "banglabert-bilstm-a-novel-hybrid-architecture-2025-13",
@@ -225,7 +229,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "1590",
     "bibtex": "@inproceedings{haque2025banglabe,\n  title={BanglaBERT-BiLSTM: A Novel Hybrid Architecture for Multiclass Mental Health Classification in Bengali Social Media Text},\n  author={Obaidul Haque and Ashraful Hossain and Mariha Tabassum and Rajib Khan and Fahim Shakil Tamim},\n  booktitle={IEEE International Conference on Computer and Information Technology (ICCIT)},\n  year={2025},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Ashraful Hossain, Mariha Tabassum, Rajib Khan, Fahim Shakil Tamim (2025). BanglaBERT-BiLSTM: A Novel Hybrid Architecture for Multiclass Mental Health Classification in Bengali Social Media Text. IEEE International Conference on Computer and Information Technology (ICCIT).",
-    "ieee": "Obaidul Haque, Ashraful Hossain, Mariha Tabassum, Rajib Khan, Fahim Shakil Tamim, \"BanglaBERT-BiLSTM: A Novel Hybrid Architecture for Multiclass Mental Health Classification in Bengali Social Media Text,\" in IEEE International Conference on Computer and Information Technology (ICCIT), 2025."
+    "ieee": "Obaidul Haque, Ashraful Hossain, Mariha Tabassum, Rajib Khan, Fahim Shakil Tamim, \"BanglaBERT-BiLSTM: A Novel Hybrid Architecture for Multiclass Mental Health Classification in Bengali Social Media Text,\" in IEEE International Conference on Computer and Information Technology (ICCIT), 2025.",
+    "contributionShare": "60%+"
   },
   {
     "id": "a-unified-soft-voting-ensemble-model-for-bang-2025-14",
@@ -271,7 +276,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "373",
     "bibtex": "@inproceedings{rifat2025a-unifie,\n  title={A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset},\n  author={Md. Rashedul Islam Rifat and S.M. Abu Talha Shihab and Obaidul Haque and Naeem Mia},\n  booktitle={IEEE International Conference on Computer and Information Technology (ICCIT)},\n  year={2025},\n  organization={IEEE}\n}",
     "apa": "Md. Rashedul Islam Rifat, S.M. Abu Talha Shihab, Obaidul Haque, Naeem Mia (2025). A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset. IEEE International Conference on Computer and Information Technology (ICCIT).",
-    "ieee": "Md. Rashedul Islam Rifat, S.M. Abu Talha Shihab, Obaidul Haque, Naeem Mia, \"A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset,\" in IEEE International Conference on Computer and Information Technology (ICCIT), 2025."
+    "ieee": "Md. Rashedul Islam Rifat, S.M. Abu Talha Shihab, Obaidul Haque, Naeem Mia, \"A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset,\" in IEEE International Conference on Computer and Information Technology (ICCIT), 2025.",
+    "contributionShare": "60%+"
   },
   {
     "id": "marinejformer-a-saliency-aware-multi-axis-vis-2026-30",
@@ -318,7 +324,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "936",
     "bibtex": "@inproceedings{anjum2026marinejf,\n  title={MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition},\n  author={Mst. Moushin Anjum and Obaidul Haque and Sheekar Banerjee and Mst. Fathama Akter Nesat and Ishtiak Al Mamoon},\n  booktitle={ACM International Conference on Computing Advancements (ICCA)},\n  year={2026},\n  organization={ACM}\n}",
     "apa": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Mst. Fathama Akter Nesat, Ishtiak Al Mamoon (2026). MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition. ACM International Conference on Computing Advancements (ICCA).",
-    "ieee": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Mst. Fathama Akter Nesat, Ishtiak Al Mamoon, \"MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition,\" in ACM International Conference on Computing Advancements (ICCA), 2026."
+    "ieee": "Mst. Moushin Anjum, Obaidul Haque, Sheekar Banerjee, Mst. Fathama Akter Nesat, Ishtiak Al Mamoon, \"MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition,\" in ACM International Conference on Computing Advancements (ICCA), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "obais-mamba-kernel-invariant-anatomical-state-2026-31",
@@ -366,7 +373,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "938",
     "bibtex": "@inproceedings{haque2026obais-ma,\n  title={OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction},\n  author={Obaidul Haque and Abu Bakar Rakib and Ferdaus Anam Jibon and Tania Akter Setu and Afrin Jahan Chowdhury and Abrar Rakin},\n  booktitle={ACM International Conference on Computing Advancements (ICCA)},\n  year={2026},\n  organization={ACM}\n}",
     "apa": "Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, Tania Akter Setu, Afrin Jahan Chowdhury, Abrar Rakin (2026). OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction. ACM International Conference on Computing Advancements (ICCA).",
-    "ieee": "Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, Tania Akter Setu, Afrin Jahan Chowdhury, Abrar Rakin, \"OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction,\" in ACM International Conference on Computing Advancements (ICCA), 2026."
+    "ieee": "Obaidul Haque, Abu Bakar Rakib, Ferdaus Anam Jibon, Tania Akter Setu, Afrin Jahan Chowdhury, Abrar Rakin, \"OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction,\" in ACM International Conference on Computing Advancements (ICCA), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "ag-t5-a-lightweight-memory-hub-transformer-fo-2026-32",
@@ -412,7 +420,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "635",
     "bibtex": "@inproceedings{haque2026ag-t5-a-,\n  title={AG-T5: A Lightweight Memory Hub Transformer for Efficient Abstractive Summarization},\n  author={Obaidul Haque and Abrar Rakin and Mariha Tabassum and Dr. Md. Abdul Awal},\n  booktitle={IEEE Conference on Advances in Computing and Communications (COMPASS)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Abrar Rakin, Mariha Tabassum, Dr. Md. Abdul Awal (2026). AG-T5: A Lightweight Memory Hub Transformer for Efficient Abstractive Summarization. IEEE Conference on Advances in Computing and Communications (COMPASS).",
-    "ieee": "Obaidul Haque, Abrar Rakin, Mariha Tabassum, Dr. Md. Abdul Awal, \"AG-T5: A Lightweight Memory Hub Transformer for Efficient Abstractive Summarization,\" in IEEE Conference on Advances in Computing and Communications (COMPASS), 2026."
+    "ieee": "Obaidul Haque, Abrar Rakin, Mariha Tabassum, Dr. Md. Abdul Awal, \"AG-T5: A Lightweight Memory Hub Transformer for Efficient Abstractive Summarization,\" in IEEE Conference on Advances in Computing and Communications (COMPASS), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "explainable-multimodal-fusion-of-ecg-signals-2026-33",
@@ -459,7 +468,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "652",
     "bibtex": "@inproceedings{rakib2026explaina,\n  title={Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification},\n  author={Abu Bakar Rakib and Ferdaus Anam Jibon and Obaidul Haque and Afsana Akter Lija and Dr. Md. Ashraful Islam},\n  booktitle={IEEE Conference on Advances in Computing and Communications (COMPASS)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Abu Bakar Rakib, Ferdaus Anam Jibon, Obaidul Haque, Afsana Akter Lija, Dr. Md. Ashraful Islam (2026). Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification. IEEE Conference on Advances in Computing and Communications (COMPASS).",
-    "ieee": "Abu Bakar Rakib, Ferdaus Anam Jibon, Obaidul Haque, Afsana Akter Lija, Dr. Md. Ashraful Islam, \"Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification,\" in IEEE Conference on Advances in Computing and Communications (COMPASS), 2026."
+    "ieee": "Abu Bakar Rakib, Ferdaus Anam Jibon, Obaidul Haque, Afsana Akter Lija, Dr. Md. Ashraful Islam, \"Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification,\" in IEEE Conference on Advances in Computing and Communications (COMPASS), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "efficientmswin-a-yolo-guided-multi-scale-swin-2026-34",
@@ -506,7 +516,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "521",
     "bibtex": "@inproceedings{haque2026efficien,\n  title={EfficientMSwin: A YOLO-Guided Multi-Scale Swin Transformer for Fine-Grained Malaria Cell Stage Classification},\n  author={Obaidul Haque and Mariha Tabassum and Ferdaus Anam Jibon and Tania Akter Setu and Shah Mostofa Tariquzzaman},\n  booktitle={IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Mariha Tabassum, Ferdaus Anam Jibon, Tania Akter Setu, Shah Mostofa Tariquzzaman (2026). EfficientMSwin: A YOLO-Guided Multi-Scale Swin Transformer for Fine-Grained Malaria Cell Stage Classification. IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT).",
-    "ieee": "Obaidul Haque, Mariha Tabassum, Ferdaus Anam Jibon, Tania Akter Setu, Shah Mostofa Tariquzzaman, \"EfficientMSwin: A YOLO-Guided Multi-Scale Swin Transformer for Fine-Grained Malaria Cell Stage Classification,\" in IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT), 2026."
+    "ieee": "Obaidul Haque, Mariha Tabassum, Ferdaus Anam Jibon, Tania Akter Setu, Shah Mostofa Tariquzzaman, \"EfficientMSwin: A YOLO-Guided Multi-Scale Swin Transformer for Fine-Grained Malaria Cell Stage Classification,\" in IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "how-much-prosody-is-enough-compact-prosody-bo-2026-35",
@@ -553,7 +564,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "545",
     "bibtex": "@inproceedings{haque2026how-much,\n  title={How Much Prosody Is Enough? Compact Prosody Bottlenecks for Lightweight Text-to-Speech},\n  author={Obaidul Haque and Abrar Rakin and Ferdaus Anam Jibon and Esrat Nourin and Mohshina Sultana},\n  booktitle={IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Abrar Rakin, Ferdaus Anam Jibon, Esrat Nourin, Mohshina Sultana (2026). How Much Prosody Is Enough? Compact Prosody Bottlenecks for Lightweight Text-to-Speech. IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT).",
-    "ieee": "Obaidul Haque, Abrar Rakin, Ferdaus Anam Jibon, Esrat Nourin, Mohshina Sultana, \"How Much Prosody Is Enough? Compact Prosody Bottlenecks for Lightweight Text-to-Speech,\" in IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT), 2026."
+    "ieee": "Obaidul Haque, Abrar Rakin, Ferdaus Anam Jibon, Esrat Nourin, Mohshina Sultana, \"How Much Prosody Is Enough? Compact Prosody Bottlenecks for Lightweight Text-to-Speech,\" in IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "vit-dominant-gated-efficient-hybrid-network-f-2026-36",
@@ -600,7 +612,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "545",
     "bibtex": "@inproceedings{rakib2026vit-domi,\n  title={ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification},\n  author={Abu Bakar Rakib and Obaidul Haque and Ferdaus Anam Jibon and Dr. Md. Ashraful Islam and Md. Mahamudul Hasan Rahad},\n  booktitle={IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Abu Bakar Rakib, Obaidul Haque, Ferdaus Anam Jibon, Dr. Md. Ashraful Islam, Md. Mahamudul Hasan Rahad (2026). ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification. IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT).",
-    "ieee": "Abu Bakar Rakib, Obaidul Haque, Ferdaus Anam Jibon, Dr. Md. Ashraful Islam, Md. Mahamudul Hasan Rahad, \"ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification,\" in IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT), 2026."
+    "ieee": "Abu Bakar Rakib, Obaidul Haque, Ferdaus Anam Jibon, Dr. Md. Ashraful Islam, Md. Mahamudul Hasan Rahad, \"ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification,\" in IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "from-perception-to-reconstruction-type-aware-2026-37",
@@ -648,7 +661,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "521",
     "bibtex": "@inproceedings{rakib2026from-per,\n  title={From Perception to Reconstruction: Type-Aware Semantic Color Priors for Color Vision Deficiency},\n  author={Abu Bakar Rakib and Obaidul Haque and Abrar Rakin and Ferdaus Anam Jibon and Rafat Ara and Esrat Nourin},\n  booktitle={IEEE RAAICON},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Ferdaus Anam Jibon, Rafat Ara, Esrat Nourin (2026). From Perception to Reconstruction: Type-Aware Semantic Color Priors for Color Vision Deficiency. IEEE RAAICON.",
-    "ieee": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Ferdaus Anam Jibon, Rafat Ara, Esrat Nourin, \"From Perception to Reconstruction: Type-Aware Semantic Color Priors for Color Vision Deficiency,\" in IEEE RAAICON, 2026."
+    "ieee": "Abu Bakar Rakib, Obaidul Haque, Abrar Rakin, Ferdaus Anam Jibon, Rafat Ara, Esrat Nourin, \"From Perception to Reconstruction: Type-Aware Semantic Color Priors for Color Vision Deficiency,\" in IEEE RAAICON, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "gad-net-an-interpretable-deep-learning-framew-2026-38",
@@ -696,7 +710,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "545",
     "bibtex": "@inproceedings{rakin2026gad-net-,\n  title={GAD-Net: An Interpretable Deep Learning Framework for Automated Diabetic Retinopathy Screening in Smart Healthcare},\n  author={Abrar Rakin and Obaidul Haque and Md Istiak Ahamed and Dr. Md. Ashraful Islam and Ferdaus Anam Jibon and Abu Bakar Rakib},\n  booktitle={IEEE RAAICON},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Abrar Rakin, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Ferdaus Anam Jibon, Abu Bakar Rakib (2026). GAD-Net: An Interpretable Deep Learning Framework for Automated Diabetic Retinopathy Screening in Smart Healthcare. IEEE RAAICON.",
-    "ieee": "Abrar Rakin, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Ferdaus Anam Jibon, Abu Bakar Rakib, \"GAD-Net: An Interpretable Deep Learning Framework for Automated Diabetic Retinopathy Screening in Smart Healthcare,\" in IEEE RAAICON, 2026."
+    "ieee": "Abrar Rakin, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Ferdaus Anam Jibon, Abu Bakar Rakib, \"GAD-Net: An Interpretable Deep Learning Framework for Automated Diabetic Retinopathy Screening in Smart Healthcare,\" in IEEE RAAICON, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "adaptive-multimodal-fusion-of-chest-x-ray-ima-2026-39",
@@ -743,7 +758,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "620",
     "bibtex": "@inproceedings{haque2026adaptive,\n  title={Adaptive Multimodal Fusion of Chest X-ray Images and Structured Radiology Reports for Pneumonia Classification},\n  author={Obaidul Haque and Ferdaus Anam Jibon and Mariha Tabassum and Esrat Nourin and Dr. Md. Ashraful Islam},\n  booktitle={IEEE BECITHCON},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Ferdaus Anam Jibon, Mariha Tabassum, Esrat Nourin, Dr. Md. Ashraful Islam (2026). Adaptive Multimodal Fusion of Chest X-ray Images and Structured Radiology Reports for Pneumonia Classification. IEEE BECITHCON.",
-    "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Mariha Tabassum, Esrat Nourin, Dr. Md. Ashraful Islam, \"Adaptive Multimodal Fusion of Chest X-ray Images and Structured Radiology Reports for Pneumonia Classification,\" in IEEE BECITHCON, 2026."
+    "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Mariha Tabassum, Esrat Nourin, Dr. Md. Ashraful Islam, \"Adaptive Multimodal Fusion of Chest X-ray Images and Structured Radiology Reports for Pneumonia Classification,\" in IEEE BECITHCON, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "a-morphology-aware-hybrid-framework-for-cervi-2026-40",
@@ -790,7 +806,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "622",
     "bibtex": "@inproceedings{haque2026a-morpho,\n  title={A Morphology-Aware Hybrid Framework for Cervical Cell Classification},\n  author={Obaidul Haque and Kazi Lamia Sinja Sunjida and Ferdaus Anam Jibon and Sonia Afroz and Afsana Akter Lija},\n  booktitle={IEEE BECITHCON},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Sonia Afroz, Afsana Akter Lija (2026). A Morphology-Aware Hybrid Framework for Cervical Cell Classification. IEEE BECITHCON.",
-    "ieee": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Sonia Afroz, Afsana Akter Lija, \"A Morphology-Aware Hybrid Framework for Cervical Cell Classification,\" in IEEE BECITHCON, 2026."
+    "ieee": "Obaidul Haque, Kazi Lamia Sinja Sunjida, Ferdaus Anam Jibon, Sonia Afroz, Afsana Akter Lija, \"A Morphology-Aware Hybrid Framework for Cervical Cell Classification,\" in IEEE BECITHCON, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "attention-enhanced-efficientnet-b3-for-automa-2026-41",
@@ -837,7 +854,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "633",
     "bibtex": "@inproceedings{haque2026attentio,\n  title={Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs},\n  author={Obaidul Haque and Abrar Rakin and Anay Kumer Ghosh and Abu Bakar Rakib and Snaholata Mondal},\n  booktitle={IEEE BECITHCON},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Abrar Rakin, Anay Kumer Ghosh, Abu Bakar Rakib, Snaholata Mondal (2026). Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs. IEEE BECITHCON.",
-    "ieee": "Obaidul Haque, Abrar Rakin, Anay Kumer Ghosh, Abu Bakar Rakib, Snaholata Mondal, \"Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs,\" in IEEE BECITHCON, 2026."
+    "ieee": "Obaidul Haque, Abrar Rakin, Anay Kumer Ghosh, Abu Bakar Rakib, Snaholata Mondal, \"Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs,\" in IEEE BECITHCON, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "an-interpretable-dual-lead-cnn-transformer-hy-2026-42",
@@ -885,7 +903,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "404",
     "bibtex": "@inproceedings{haque2026an-inter,\n  title={An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability},\n  author={Obaidul Haque and Ferdaus Anam Jibon and Abu Bakar Rakib and Md. Abdur Rahim and Rafat Ara and Mariha Tabassum},\n  booktitle={IEEE SPICSCON},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Md. Abdur Rahim, Rafat Ara, Mariha Tabassum (2026). An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability. IEEE SPICSCON.",
-    "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Md. Abdur Rahim, Rafat Ara, Mariha Tabassum, \"An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability,\" in IEEE SPICSCON, 2026."
+    "ieee": "Obaidul Haque, Ferdaus Anam Jibon, Abu Bakar Rakib, Md. Abdur Rahim, Rafat Ara, Mariha Tabassum, \"An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability,\" in IEEE SPICSCON, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "a-region-aware-adaptive-ecg-enhancement-frame-2026-43",
@@ -931,7 +950,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "409",
     "bibtex": "@inproceedings{tabassum2026a-region,\n  title={A Region-aware Adaptive ECG Enhancement Framework for Robust Morphology-preserving Signal Reconstruction},\n  author={Mariha Tabassum and Obaidul Haque and Ferdaus Anam Jibon and Md. Abdur Rahim},\n  booktitle={IEEE SPICSCON},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Mariha Tabassum, Obaidul Haque, Ferdaus Anam Jibon, Md. Abdur Rahim (2026). A Region-aware Adaptive ECG Enhancement Framework for Robust Morphology-preserving Signal Reconstruction. IEEE SPICSCON.",
-    "ieee": "Mariha Tabassum, Obaidul Haque, Ferdaus Anam Jibon, Md. Abdur Rahim, \"A Region-aware Adaptive ECG Enhancement Framework for Robust Morphology-preserving Signal Reconstruction,\" in IEEE SPICSCON, 2026."
+    "ieee": "Mariha Tabassum, Obaidul Haque, Ferdaus Anam Jibon, Md. Abdur Rahim, \"A Region-aware Adaptive ECG Enhancement Framework for Robust Morphology-preserving Signal Reconstruction,\" in IEEE SPICSCON, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "explainable-stacking-machine-learning-ensembl-2026-44",
@@ -979,7 +999,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "344",
     "bibtex": "@inproceedings{haque2026explaina,\n  title={Explainable Stacking Machine Learning Ensemble Model for Liver Disease Prediction},\n  author={Obaidul Haque and Md. Samiul Alom and Ferdaus Anam Jibon and Saikat Kumar Gain and Md. Mahbub Alam and Md Abdul Ahad Linkon},\n  booktitle={IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Obaidul Haque, Md. Samiul Alom, Ferdaus Anam Jibon, Saikat Kumar Gain, Md. Mahbub Alam, Md Abdul Ahad Linkon (2026). Explainable Stacking Machine Learning Ensemble Model for Liver Disease Prediction. IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE).",
-    "ieee": "Obaidul Haque, Md. Samiul Alom, Ferdaus Anam Jibon, Saikat Kumar Gain, Md. Mahbub Alam, Md Abdul Ahad Linkon, \"Explainable Stacking Machine Learning Ensemble Model for Liver Disease Prediction,\" in IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE), 2026."
+    "ieee": "Obaidul Haque, Md. Samiul Alom, Ferdaus Anam Jibon, Saikat Kumar Gain, Md. Mahbub Alam, Md Abdul Ahad Linkon, \"Explainable Stacking Machine Learning Ensemble Model for Liver Disease Prediction,\" in IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "sentiment-analysis-of-youtube-comments-on-the-2026-45",
@@ -1025,7 +1046,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "939",
     "bibtex": "@inproceedings{rakib2026sentimen,\n  title={Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict: A Comparative Study of Machine Learning and Transformer-Based Approaches},\n  author={Abu Bakar Rakib and Md. Mahbub Alam and Obaidul Haque and Snaholata Mondal},\n  booktitle={IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Abu Bakar Rakib, Md. Mahbub Alam, Obaidul Haque, Snaholata Mondal (2026). Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict: A Comparative Study of Machine Learning and Transformer-Based Approaches. IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE).",
-    "ieee": "Abu Bakar Rakib, Md. Mahbub Alam, Obaidul Haque, Snaholata Mondal, \"Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict: A Comparative Study of Machine Learning and Transformer-Based Approaches,\" in IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE), 2026."
+    "ieee": "Abu Bakar Rakib, Md. Mahbub Alam, Obaidul Haque, Snaholata Mondal, \"Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict: A Comparative Study of Machine Learning and Transformer-Based Approaches,\" in IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "bangla-semantic-analysis-using-transformer-ba-2026-46",
@@ -1071,7 +1093,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "996",
     "bibtex": "@inproceedings{gain2026bangla-s,\n  title={Bangla Semantic analysis using Transformer-Based BanglaBERT model},\n  author={Saikat Kumar Gain and Obaidul Haque and Rifat Hossain and A.S.M. Shakil Ahamed},\n  booktitle={IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Saikat Kumar Gain, Obaidul Haque, Rifat Hossain, A.S.M. Shakil Ahamed (2026). Bangla Semantic analysis using Transformer-Based BanglaBERT model. IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE).",
-    "ieee": "Saikat Kumar Gain, Obaidul Haque, Rifat Hossain, A.S.M. Shakil Ahamed, \"Bangla Semantic analysis using Transformer-Based BanglaBERT model,\" in IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE), 2026."
+    "ieee": "Saikat Kumar Gain, Obaidul Haque, Rifat Hossain, A.S.M. Shakil Ahamed, \"Bangla Semantic analysis using Transformer-Based BanglaBERT model,\" in IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE), 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "a-hybrid-stacking-based-framework-for-multicl-2026-47",
@@ -1117,7 +1140,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "4648",
     "bibtex": "@inproceedings{akter2026a-hybrid,\n  title={A Hybrid Stacking-Based Framework for Multiclass Road Accident Severity Prediction with Interpretable SHAP Analysis},\n  author={Maksuda Akter and Obaidul Haque and Mariha Tabassum and Rajib Khan},\n  booktitle={IEEE QPAIN},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Maksuda Akter, Obaidul Haque, Mariha Tabassum, Rajib Khan (2026). A Hybrid Stacking-Based Framework for Multiclass Road Accident Severity Prediction with Interpretable SHAP Analysis. IEEE QPAIN.",
-    "ieee": "Maksuda Akter, Obaidul Haque, Mariha Tabassum, Rajib Khan, \"A Hybrid Stacking-Based Framework for Multiclass Road Accident Severity Prediction with Interpretable SHAP Analysis,\" in IEEE QPAIN, 2026."
+    "ieee": "Maksuda Akter, Obaidul Haque, Mariha Tabassum, Rajib Khan, \"A Hybrid Stacking-Based Framework for Multiclass Road Accident Severity Prediction with Interpretable SHAP Analysis,\" in IEEE QPAIN, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "aspect-based-sentiment-analysis-of-bangladesh-2026-48",
@@ -1165,7 +1189,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "4696",
     "bibtex": "@inproceedings{khan2026aspect-b,\n  title={Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc interpretability},\n  author={Rajib Khan and Abu Bakar Rakib and Obaidul Haque and Mariha Tabassum and Md Saidur Rahman and Maksuda Akter},\n  booktitle={IEEE QPAIN},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Rajib Khan, Abu Bakar Rakib, Obaidul Haque, Mariha Tabassum, Md Saidur Rahman, Maksuda Akter (2026). Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc interpretability. IEEE QPAIN.",
-    "ieee": "Rajib Khan, Abu Bakar Rakib, Obaidul Haque, Mariha Tabassum, Md Saidur Rahman, Maksuda Akter, \"Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc interpretability,\" in IEEE QPAIN, 2026."
+    "ieee": "Rajib Khan, Abu Bakar Rakib, Obaidul Haque, Mariha Tabassum, Md Saidur Rahman, Maksuda Akter, \"Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc interpretability,\" in IEEE QPAIN, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "emotion-aware-token-reweighting-for-aspect-ba-2026-49",
@@ -1212,7 +1237,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "4671",
     "bibtex": "@inproceedings{tabassum2026emotion-,\n  title={Emotion-Aware Token Reweighting for Aspect-Based Emotion Detection in Bangla Text},\n  author={Mariha Tabassum and Obaidul Haque and Rajib Khan and Md Saidur Rahman and Maksuda Akter},\n  booktitle={IEEE QPAIN},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Mariha Tabassum, Obaidul Haque, Rajib Khan, Md Saidur Rahman, Maksuda Akter (2026). Emotion-Aware Token Reweighting for Aspect-Based Emotion Detection in Bangla Text. IEEE QPAIN.",
-    "ieee": "Mariha Tabassum, Obaidul Haque, Rajib Khan, Md Saidur Rahman, Maksuda Akter, \"Emotion-Aware Token Reweighting for Aspect-Based Emotion Detection in Bangla Text,\" in IEEE QPAIN, 2026."
+    "ieee": "Mariha Tabassum, Obaidul Haque, Rajib Khan, Md Saidur Rahman, Maksuda Akter, \"Emotion-Aware Token Reweighting for Aspect-Based Emotion Detection in Bangla Text,\" in IEEE QPAIN, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "transformer-based-sentence-reconstruction-fro-2026-50",
@@ -1258,7 +1284,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "1220",
     "bibtex": "@inproceedings{rakib2026transfor,\n  title={Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models},\n  author={Abu Bakar Rakib and Obaidul Haque and Md. Samiul Alom and Md Nazir Ahmed},\n  booktitle={IEEE QPAIN},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Abu Bakar Rakib, Obaidul Haque, Md. Samiul Alom, Md Nazir Ahmed (2026). Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models. IEEE QPAIN.",
-    "ieee": "Abu Bakar Rakib, Obaidul Haque, Md. Samiul Alom, Md Nazir Ahmed, \"Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models,\" in IEEE QPAIN, 2026."
+    "ieee": "Abu Bakar Rakib, Obaidul Haque, Md. Samiul Alom, Md Nazir Ahmed, \"Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models,\" in IEEE QPAIN, 2026.",
+    "contributionShare": "60%+"
   },
   {
     "id": "an-explainable-two-stage-deep-learning-fram-2026-51",
@@ -1307,7 +1334,8 @@ export const researchPublications: ResearchPublication[] = [
     "pid": "404",
     "bibtex": "@inproceedings{rakib2026fracatla,\n  title={An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset},\n  author={Abu Bakar Rakib and Obaidul Haque and Md Istiak Ahamed and Dr. Md. Ashraful Islam and Abrar Rakin and Esrat Nourin and Ferdaus Anam Jibon},\n  booktitle={IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI)},\n  year={2026},\n  organization={IEEE}\n}",
     "apa": "Abu Bakar Rakib, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Abrar Rakin, Esrat Nourin, Ferdaus Anam Jibon (2026). An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset. IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI).",
-    "ieee": "Abu Bakar Rakib, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Abrar Rakin, Esrat Nourin, Ferdaus Anam Jibon, \"An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset,\" in IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI), 2026."
+    "ieee": "Abu Bakar Rakib, Obaidul Haque, Md Istiak Ahamed, Dr. Md. Ashraful Islam, Abrar Rakin, Esrat Nourin, Ferdaus Anam Jibon, \"An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset,\" in IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI), 2026.",
+    "contributionShare": "60%+"
   }
 ];
 
@@ -1316,6 +1344,7 @@ export const highlightedPapers: ResearchPublication[] = researchPublications;
 export const publicationOverviewStats = {
   totalPapers: '27',
   firstAuthorCount: '11',
+  primaryContributorCount: '25',
   publishedCount: '11',
   presentedCount: '15',
   underReviewCount: '1',

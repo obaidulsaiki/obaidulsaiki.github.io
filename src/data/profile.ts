@@ -51,7 +51,7 @@ export const profileData: ProfileData = {
   universityShort: 'IUBAT',
   cgpa: '3.89 / 4.00',
   bioParagraphs: [
-    `I am an AI Engineer and Researcher dedicated to advancing deep learning architectures and building scalable full-stack AI applications. Alongside ${publicationOverviewStats.totalPapers} published, presented, and under-review research papers across ACM, IEEE, and Springer Nature, I develop production software combining TypeScript, React, Next.js, Java Spring Boot, and modern LLM workflows to turn experimental models into practical systems.`,
+    `I am an AI Engineer and Researcher dedicated to advancing deep learning architectures and building scalable full-stack AI applications. Across ${publicationOverviewStats.totalPapers} published, presented, and under-review research papers at ACM, IEEE, and Springer Nature—serving as primary technical contributor (60%+ workload) on ${publicationOverviewStats.primaryContributorCount} papers—I also develop production software combining TypeScript, React, Next.js, Java Spring Boot, and modern LLM workflows to turn experimental models into practical systems.`,
   ],
   stats: [
     {
@@ -63,6 +63,7 @@ export const profileData: ProfileData = {
         { text: `${publicationOverviewStats.publishedCount} Published`, tone: 'emerald' },
         { text: `${publicationOverviewStats.presentedCount} Presented`, tone: 'default' },
         { text: `${publicationOverviewStats.underReviewCount} Under Review`, tone: 'amber' },
+        { text: `${publicationOverviewStats.primaryContributorCount}/${publicationOverviewStats.totalPapers} Core Lead (60%+)`, tone: 'accent' },
       ],
     },
     {

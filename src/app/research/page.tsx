@@ -60,6 +60,7 @@ export default function ResearchPage() {
           paper.status,
           paper.year.toString(),
           paper.pid || '',
+          paper.contributionShare === '60%+' ? '60%+ core lead primary contributor' : '',
         ]
           .join(' ')
           .toLowerCase();
@@ -200,12 +201,14 @@ export default function ResearchPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-accent-primary">
             <Award className="w-4 h-4" />
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider">1st Author</span>
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider">Lead &amp; Core Authorship</span>
           </div>
           <p className="text-2xl sm:text-3xl font-extrabold text-ink-primary">
-            {publicationOverviewStats.firstAuthorCount}
+            {publicationOverviewStats.primaryContributorCount}/{publicationOverviewStats.totalPapers}
           </p>
-          <p className="text-[11px] font-mono text-ink-muted">Lead Architecture Formulation</p>
+          <p className="text-[11px] font-mono text-ink-muted">
+            {publicationOverviewStats.firstAuthorCount} 1st Author · {publicationOverviewStats.primaryContributorCount} Core Lead (60%+)
+          </p>
         </div>
 
         <div className="space-y-1">

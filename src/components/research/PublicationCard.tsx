@@ -144,10 +144,13 @@ export default function PublicationCard({ paper, index, onAuthorClick }: Props) 
               {paper.type}
             </span>
 
-            {/* Author Position */}
-            <span className="text-[10px] font-mono font-semibold text-accent-primary px-2 py-0.5 rounded-md bg-accent-soft/20 border border-accent-soft/40 hidden sm:inline-flex items-center gap-1">
+            {/* Author Position & Contribution Share */}
+            <span className="text-[10px] font-mono font-semibold text-accent-primary px-2 py-0.5 rounded-md bg-accent-soft/20 border border-accent-soft/40 inline-flex items-center gap-1">
               <Award className="w-3 h-3" />
-              <span>{paper.authorPosition}</span>
+              <span>
+                {paper.authorPosition}
+                {paper.contributionShare === '60%+' ? ' · 60%+ Core' : ''}
+              </span>
             </span>
           </div>
 
