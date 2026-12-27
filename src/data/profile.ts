@@ -25,6 +25,8 @@ export interface ProfileData {
   university: string;
   universityShort: string;
   cgpa: string;
+  /** Served from public/. Replace that file to update the CV everywhere. */
+  cvUrl: string;
   bioParagraphs: string[];
   stats: HeroStatItem[];
   socials: {
@@ -50,6 +52,7 @@ export const profileData: ProfileData = {
   university: 'International University of Business Agriculture and Technology (IUBAT)',
   universityShort: 'IUBAT',
   cgpa: '3.89 / 4.00',
+  cvUrl: '/Obaidul-Haque-CV.pdf',
   bioParagraphs: [
     `I am an AI Engineer and Researcher dedicated to advancing deep learning architectures and building scalable full-stack AI applications. Across ${publicationOverviewStats.totalPapers} published, presented, and under-review research papers at ACM, IEEE, and Springer Nature—serving as primary technical contributor (60%+ workload) on ${publicationOverviewStats.primaryContributorCount} papers—I also develop production software combining TypeScript, React, Next.js, Java Spring Boot, and modern LLM workflows to turn experimental models into practical systems.`,
   ],

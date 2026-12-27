@@ -57,8 +57,8 @@ export default function Navbar() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <header className="sticky top-0 z-50 w-full border-b border-surface-border/60 bg-canvas/85 backdrop-blur-md transition-all duration-300">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <header className="pointer-events-none sticky top-0 z-50 w-full px-2 pt-2 sm:px-4 sm:pt-3">
+      <div className="pointer-events-auto mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-3 rounded-full bg-white/85 pl-3 pr-3 shadow-bar backdrop-blur-xl sm:pl-4">
         {/* Brand / Logo */}
         <MagneticPull strength={0.18}>
           <Link
@@ -66,14 +66,14 @@ export default function Navbar() {
             prefetch={true}
             className="group flex items-center gap-2.5 text-ink-primary transition-colors"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-surface border border-surface-border text-accent-primary font-bold shadow-soft-sm group-hover:border-accent-primary transition-colors duration-200">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-deep text-white font-bold group-hover:bg-accent-primary transition-colors duration-200">
               OH
             </span>
             <div className="flex flex-col">
-              <span className="font-semibold tracking-tight text-ink-primary group-hover:text-accent-primary transition-colors text-base">
+              <span className="font-display font-bold leading-tight tracking-tight text-ink-primary group-hover:text-accent-primary transition-colors text-xl whitespace-nowrap">
                 Obaidul Haque
               </span>
-              <span className="text-[11px] font-medium text-ink-muted -mt-1 hidden sm:inline-block">
+              <span className="text-[13px] font-medium text-ink-muted hidden sm:inline-block lg:hidden xl:inline-block whitespace-nowrap">
                 AI Engineer and Researcher
               </span>
             </div>
@@ -84,7 +84,7 @@ export default function Navbar() {
         <LayoutGroup id="desktop-navbar">
           <nav
             onMouseLeave={() => setHoveredHref(null)}
-            className="hidden md:flex items-center gap-1 bg-surface/60 backdrop-blur-md p-1.5 rounded-full border border-surface-border shadow-soft-sm"
+            className="hidden lg:flex items-center p-1 rounded-full"
           >
             {navItems.map((item) => {
               const active = isActive(item.href);
@@ -98,9 +98,9 @@ export default function Navbar() {
                     onMouseEnter={() => setHoveredHref(item.href)}
                     onFocus={() => setHoveredHref(item.href)}
                     onBlur={() => setHoveredHref(null)}
-                    className={`relative block px-4 py-1.5 text-xs lg:text-sm font-medium rounded-full transition-colors duration-150 select-none ${
+                    className={`relative block whitespace-nowrap px-3 xl:px-4 py-2 text-[15px] font-medium rounded-full transition-colors duration-150 select-none ${
                       active
-                        ? 'text-accent-primaryDark font-semibold'
+                        ? 'text-ink-primary font-semibold'
                         : 'text-ink-muted hover:text-ink-primary'
                     }`}
                   >
@@ -112,7 +112,7 @@ export default function Navbar() {
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.94 }}
                           transition={{ duration: 0.12 }}
-                          className="absolute inset-0 z-0 rounded-full bg-surface-hover/70 border border-surface-border/50"
+                          className="absolute inset-0 z-0 rounded-full bg-surface"
                         />
                       )}
                     </AnimatePresence>
@@ -122,7 +122,7 @@ export default function Navbar() {
                       <motion.span
                         layoutId="activeLiquidCapsule"
                         transition={LIQUID_SPRING}
-                        className="absolute inset-0 z-0 rounded-full bg-canvas border border-accent-soft shadow-[0_2px_10px_-2px_rgba(227,106,106,0.22)]"
+                        className="absolute inset-0 z-0 rounded-full bg-accent-soft/60"
                       />
                     )}
 
@@ -144,7 +144,7 @@ export default function Navbar() {
                 e.preventDefault();
                 triggerBunnyHello();
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-canvas bg-accent-primary hover:bg-accent-primaryDark rounded-full shadow-soft-sm transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap min-h-[44px] px-4 text-[15px] font-semibold text-white bg-accent-primary hover:bg-accent-primaryDark rounded-full transition-colors duration-200 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Say Hello</span>
@@ -155,7 +155,8 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
-            className="md:hidden flex h-9 w-9 items-center justify-center rounded-xl bg-surface border border-surface-border text-ink-primary hover:text-accent-primary transition-colors"
+            aria-expanded={mobileMenuOpen}
+            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink-primary hover:text-accent-primary transition-colors"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -170,7 +171,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden overflow-hidden border-b border-surface-border bg-canvas/95 backdrop-blur-lg px-4 pt-2 pb-4 shadow-soft-md"
+            className="pointer-events-auto mx-auto mt-2 max-w-[1320px] overflow-hidden rounded-2xl bg-white p-3 shadow-bar lg:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {navItems.map((item) => {
@@ -184,10 +185,10 @@ export default function Navbar() {
                       setOptimisticHref(item.href);
                       setMobileMenuOpen(false);
                     }}
-                    className={`flex items-center px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                    className={`flex items-center px-4 py-3 rounded-xl text-base font-medium transition-all ${
                       active
-                        ? 'bg-accent-soft/35 text-accent-primaryDark font-semibold border border-accent-soft/70 shadow-soft-sm'
-                        : 'text-ink-muted hover:text-ink-primary hover:bg-surface/60'
+                        ? 'bg-accent-soft/35 text-accent-primaryDark font-semibold border border-accent-soft/70'
+                        : 'text-ink-muted hover:text-ink-primary hover:bg-white'
                     }`}
                   >
                     <span>{item.name}</span>
@@ -203,7 +204,7 @@ export default function Navbar() {
                     setMobileMenuOpen(false);
                     triggerBunnyHello();
                   }}
-                  className="flex w-full items-center justify-center gap-2 py-2.5 text-sm font-medium text-canvas bg-accent-primary rounded-xl shadow-soft-sm cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 py-2.5 text-sm font-medium text-canvas bg-accent-primary rounded-xl cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Say Hello</span>

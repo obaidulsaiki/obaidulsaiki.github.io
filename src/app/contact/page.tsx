@@ -1,28 +1,26 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  Mail,
+  AlertCircle,
+  ArrowUpRight,
+  Briefcase,
   Check,
   Copy,
-  Github,
-  Linkedin,
-  Send,
-  Sparkles,
-  Phone,
-  MessageSquare,
+  FileText,
   FlaskConical,
-  Briefcase,
+  Github,
   GraduationCap,
-  ExternalLink,
-  Building2,
-  User,
+  Linkedin,
   Loader2,
-  CheckCircle2,
-  AlertCircle,
+  Mail,
+  MessageCircle,
+  Phone,
+  Send,
+  type LucideIcon,
 } from 'lucide-react';
+import PixelSprite from '@/components/common/PixelBunny';
 import { profileData } from '@/data/profile';
-import { motion, AnimatePresence } from 'framer-motion';
 
 type InquiryMode = 'research' | 'hiring';
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -48,6 +46,64 @@ const HIRING_REASONS: ReasonOption[] = [
   { id: 'recruiter-inquiry', label: 'Recruiter / Talent Sourcing' },
 ];
 
+const TRACKS: Record<
+  InquiryMode,
+  { track: string; question: string; title: string; text: string; icon: LucideIcon }
+> = {
+  research: {
+    track: 'Academic Track',
+    question: 'Want to Collaborate in Research?',
+    title: 'Research Collaboration & Co-Authorship',
+    text: 'Open to joint papers in Brain Tumor MRI, Skin Lesion Vision-KAN, and EEG Signal Processing.',
+    icon: FlaskConical,
+  },
+  hiring: {
+    track: 'Industry Track',
+    question: 'Looking to Hire in AI Engineering?',
+    title: 'AI Engineer & Machine Learning Recruitment',
+    text: 'Available for full-time, founding, or contract roles in Computer Vision, Deep Learning, and Full-Stack AI.',
+    icon: Briefcase,
+  },
+};
+
+const field =
+  'w-full rounded-xl border-[1.5px] border-surface-border bg-white px-4 py-3 text-base text-ink-primary transition placeholder:text-ink-subtle/80 hover:border-ink-subtle focus:border-accent-primary focus:outline-none focus:ring-4 focus:ring-accent-primary/10';
+
+function Label({
+  htmlFor,
+  children,
+  required,
+}: {
+  htmlFor: string;
+  children: React.ReactNode;
+  required?: boolean;
+}) {
+  return (
+    <label htmlFor={htmlFor} className="mb-1.5 block text-[15px] font-semibold">
+      {children} {required && <span className="text-accent-primary">*</span>}
+    </label>
+  );
+}
+
+/** Small round copy button that turns into a tick. */
+function CopyButton({ copied, onClick, label }: { copied: boolean; onClick: () => void; label: string }) {
+  const Icon = copied ? Check : Copy;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={copied ? 'Copied' : 'Copy'}
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+    >
+      <Icon className="h-[18px] w-[18px]" strokeWidth={copied ? 3 : 2} aria-hidden="true" />
+      <span className="sr-only" aria-live="polite">
+        {copied ? 'Copied' : 'Copy'}
+      </span>
+    </button>
+  );
+}
+
 export default function ContactPage() {
   const [mode, setMode] = useState<InquiryMode>('research');
 
@@ -63,13 +119,26 @@ export default function ContactPage() {
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
+  // Links such as /contact/?for=hiring open the matching track.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('for') === 'hiring') {
+      setMode('hiring');
+      setSelectedReason(HIRING_REASONS[0].label);
+    }
+  }, []);
+
+  // The form is tall, so bring the thank-you message into view once it is sent.
+  const panelRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (status === 'success') panelRef.current?.scrollIntoView({ block: 'start' });
+  }, [status]);
+
   // Copy feedback states
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedNote, setCopiedNote] = useState(false);
 
   const email = profileData.socials.email;
-  const phone = profileData.socials.phone || '01883440377';
   const phoneFormatted = profileData.socials.phoneFormatted || '+880 1883-440377';
   const whatsAppLink = `https://wa.me/8801883440377?text=${encodeURIComponent(
     'Hi Obaidul, I came across your portfolio and would like to connect.'
@@ -109,7 +178,7 @@ export default function ContactPage() {
   };
 
   const copyPhone = () => {
-    navigator.clipboard.writeText(phone);
+    navigator.clipboard.writeText(phoneFormatted);
     setCopiedPhone(true);
     setTimeout(() => setCopiedPhone(false), 2200);
   };
@@ -208,377 +277,280 @@ Inquiry Type: ${activeReason}`;
   };
 
   const currentReasons = mode === 'research' ? RESEARCH_REASONS : HIRING_REASONS;
+  const track = TRACKS[mode];
+
+  const profiles: { name: string; href: string; icon: LucideIcon }[] = [
+    { name: 'LinkedIn', href: profileData.socials.linkedin, icon: Linkedin },
+    { name: 'GitHub', href: profileData.socials.github, icon: Github },
+    { name: 'Google Scholar', href: profileData.socials.scholar, icon: GraduationCap },
+    { name: 'View my CV (PDF)', href: profileData.cvUrl, icon: FileText },
+  ];
 
   return (
-    <div className="space-y-8 py-2 max-w-4xl mx-auto">
-      {/* Page Header */}
-      <div className="space-y-2 border-b border-surface-border/70 pb-5 text-center sm:text-left">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft/30 border border-accent-soft/50 text-xs font-semibold text-accent-primary">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Direct Dispatch</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-primary tracking-tight">
-          Contact Hub & Collaborations
-        </h1>
-        <p className="text-xs sm:text-sm text-ink-muted max-w-2xl leading-relaxed">
-          Send a direct message to propose research collaborations, discuss paper co-authorship on Medical Imaging/EEG, or hire for AI Engineering roles.
-        </p>
-      </div>
-
-      {/* Main Dual-Section Interactive Card */}
-      <div className="rounded-3xl bg-surface/60 backdrop-blur-md border border-surface-border/80 shadow-soft-md p-5 sm:p-7 space-y-6">
-        {/* Segmented Mode Switcher */}
-        <div className="space-y-2">
-          <div className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center justify-between">
-            <span>Select Purpose of Contact</span>
-            <span className="text-[11px] font-mono text-accent-primary">
-              {mode === 'research' ? '🔬 Academic Track' : '💼 Industry Track'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-canvas/80 border border-surface-border">
-            <button
-              type="button"
-              onClick={() => handleModeSwitch('research')}
-              className={`relative flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                mode === 'research'
-                  ? 'bg-accent-primary text-canvas shadow-soft-sm'
-                  : 'text-ink-muted hover:text-ink-primary hover:bg-surface/60'
-              }`}
+    <div className="px-2 pb-16 pt-3 sm:px-4">
+      <div className="mx-auto grid max-w-[1320px] overflow-clip rounded-3xl bg-white shadow-card lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+        {/* Who you are writing to, and every direct way to reach me */}
+        <aside className="on-deep bg-deep text-deep-text">
+          <div className="px-6 py-10 sm:px-10 sm:py-14 lg:sticky lg:top-14">
+            <p className="font-semibold text-accent-soft">Direct Dispatch</p>
+            <h1
+              className="mt-3 font-display font-bold tracking-tight text-white"
+              style={{ fontSize: 'clamp(2.25rem, 4vw, 3.375rem)', lineHeight: 1.02 }}
             >
-              <FlaskConical className="w-4 h-4 shrink-0" />
-              <span>Want to Collaborate in Research?</span>
-            </button>
+              Contact Hub &amp; Collaborations
+            </h1>
+            <p className="mt-5 max-w-[46ch] text-lg">
+              Send a direct message to propose research collaborations, discuss paper co-authorship on Medical
+              Imaging/EEG, or hire for AI Engineering roles.
+            </p>
 
-            <button
-              type="button"
-              onClick={() => handleModeSwitch('hiring')}
-              className={`relative flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                mode === 'hiring'
-                  ? 'bg-accent-primary text-canvas shadow-soft-sm'
-                  : 'text-ink-muted hover:text-ink-primary hover:bg-surface/60'
-              }`}
-            >
-              <Briefcase className="w-4 h-4 shrink-0" />
-              <span>Looking to Hire in AI Engineering?</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Dynamic Context Header */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={mode}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-            className="p-3.5 sm:p-4 rounded-2xl bg-canvas border border-surface-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-ink-muted"
-          >
-            <div className="space-y-0.5">
-              <span className="font-bold text-ink-primary flex items-center gap-1.5">
-                {mode === 'research' ? (
-                  <>
-                    <GraduationCap className="w-4 h-4 text-accent-primary" />
-                    <span>Research Collaboration & Co-Authorship</span>
-                  </>
-                ) : (
-                  <>
-                    <Briefcase className="w-4 h-4 text-accent-primary" />
-                    <span>AI Engineer & Machine Learning Recruitment</span>
-                  </>
-                )}
-              </span>
-              <p className="text-[11px] sm:text-xs text-ink-muted leading-relaxed">
-                {mode === 'research'
-                  ? 'Open to joint papers in Brain Tumor MRI, Skin Lesion Vision-KAN, and EEG Signal Processing.'
-                  : 'Available for full-time, founding, or contract roles in Computer Vision, Deep Learning, and Full-Stack AI.'}
-              </p>
-            </div>
-
-            <div className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-lg shrink-0 self-start sm:self-auto border border-emerald-200/50 dark:border-emerald-800/50">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Direct In-Browser Dispatch</span>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* In-Card Success Banner */}
-        {status === 'success' ? (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="p-6 sm:p-8 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-4"
-          >
-            <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <div className="space-y-1">
-              <h3 className="text-lg font-bold text-ink-primary">
-                Message Sent Directly to Obaidul! ✨
-              </h3>
-              <p className="text-xs sm:text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
-                Your inquiry has been delivered directly to my inbox ({email}). I will review it and get back to you shortly.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setStatus('idle')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover border border-surface-border text-xs font-semibold text-ink-primary transition-all cursor-pointer shadow-soft-sm"
-            >
-              <span>Send Another Message</span>
-            </button>
-          </motion.div>
-        ) : (
-          /* Direct Message Form */
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Reason for Contacting (Interactive Chips) */}
-            <div className="space-y-2">
-              <label className="text-xs font-bold text-ink-primary flex items-center justify-between">
-                <span>Reason for Contacting</span>
-                <span className="text-[11px] font-normal text-ink-subtle">Click a tag to select</span>
-              </label>
-
-              <div className="flex flex-wrap gap-2">
-                {currentReasons.map((r) => {
-                  const isSelected = selectedReason === r.label && !customReason.trim();
-                  return (
-                    <button
-                      key={r.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedReason(r.label);
-                        setCustomReason('');
-                      }}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all border cursor-pointer ${
-                        isSelected
-                          ? 'bg-accent-soft/40 border-accent-primary text-accent-primary font-bold shadow-soft-sm'
-                          : 'bg-canvas hover:bg-surface border-surface-border text-ink-muted hover:text-ink-primary'
-                      }`}
+            <h2 className="mt-12 text-[15px] font-semibold text-accent-soft">Alternative Direct Channels</h2>
+            <dl className="mt-2 divide-y divide-deep-line">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4">
+                <div className="min-w-0">
+                  <dt className="sr-only">Email</dt>
+                  <dd>
+                    <a
+                      href={`mailto:${email}`}
+                      className="flex items-center gap-3 break-all text-lg font-semibold text-white underline-offset-4 hover:underline"
                     >
-                      {r.label}
-                    </button>
-                  );
-                })}
+                      <Mail className="h-5 w-5 shrink-0 text-accent-soft" aria-hidden="true" /> {email}
+                    </a>
+                  </dd>
+                </div>
+                <CopyButton copied={copiedEmail} onClick={copyEmail} label="Copy email address" />
               </div>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4">
+                <div>
+                  <dt className="sr-only">Phone and WhatsApp</dt>
+                  <dd>
+                    <a
+                      href={`tel:${phoneFormatted.replace(/[^+\d]/g, '')}`}
+                      className="flex items-center gap-3 text-lg font-semibold text-white underline-offset-4 hover:underline"
+                    >
+                      <Phone className="h-5 w-5 shrink-0 text-accent-soft" aria-hidden="true" /> {phoneFormatted}
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex gap-2">
+                  <a
+                    href={whatsAppLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat on WhatsApp"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white px-4 text-[15px] font-semibold text-ink-primary transition-colors hover:bg-accent-soft"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat
+                  </a>
+                  <CopyButton copied={copiedPhone} onClick={copyPhone} label="Copy phone number" />
+                </div>
+              </div>
+            </dl>
 
-              {/* Optional Custom Reason */}
-              <input
-                type="text"
-                placeholder="Or type custom reason (e.g. Workshop keynote, Dataset query...)"
-                value={customReason}
-                onChange={(e) => setCustomReason(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-xl bg-canvas border border-surface-border text-xs text-ink-primary placeholder:text-ink-subtle focus:outline-none focus:border-accent-primary transition-all"
-              />
+            <ul className="mt-5 grid grid-cols-2 gap-2">
+              {profiles.map(({ name, href, icon: Icon }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-full min-h-[52px] items-center gap-2.5 rounded-2xl bg-deep-raised px-4 py-2 text-[15px] font-semibold leading-tight text-white transition-colors hover:bg-white hover:text-ink-primary"
+                  >
+                    <Icon className="h-[18px] w-[18px] shrink-0 text-accent-soft group-hover:text-accent-primary" aria-hidden="true" />
+                    {name}
+                    <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        {/* The message form */}
+        <section ref={panelRef} className="scroll-mt-28 px-5 py-9 sm:px-10 sm:py-14" aria-label="Send a message">
+          {status === 'success' ? (
+            <div role="status" className="flex h-full flex-col items-center justify-center py-10 text-center">
+              <PixelSprite action="hop" frameMs={120} className="-translate-x-5" />
+              <h2 className="title-lg mt-4">Message Sent Directly to Obaidul!</h2>
+              <p className="mt-3 max-w-[46ch] text-lg text-ink-muted">
+                Your inquiry has been delivered directly to my inbox ({email}). I will review it and get back to you
+                shortly.
+              </p>
+              <button type="button" onClick={() => setStatus('idle')} className="btn btn-primary mt-7">
+                Send Another Message
+              </button>
             </div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="space-y-7">
+              <fieldset>
+                <legend className="mb-3 text-[15px] font-semibold">Select Purpose of Contact</legend>
+                <div className="grid gap-1 rounded-2xl border-[1.5px] border-surface-border bg-canvas p-1 sm:grid-cols-2">
+                  {(Object.keys(TRACKS) as InquiryMode[]).map((id) => {
+                    const Icon = TRACKS[id].icon;
+                    const active = mode === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleModeSwitch(id)}
+                        className={`flex min-h-[52px] items-center justify-center gap-2 rounded-[1.25rem] px-2 text-[15px] font-semibold leading-tight transition sm:text-sm xl:text-base ${
+                          active ? 'bg-ink-primary text-white' : 'text-ink-muted hover:text-ink-primary'
+                        }`}
+                      >
+                        <Icon className={`h-[18px] w-[18px] shrink-0 ${active ? 'text-accent-soft' : ''}`} aria-hidden="true" />
+                        {TRACKS[id].question}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">
+                  <span className="font-semibold text-ink-primary">
+                    {track.track}: {track.title}.
+                  </span>{' '}
+                  {track.text}
+                </p>
+              </fieldset>
 
-            {/* Input Fields Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {/* Sender Name */}
-              <div className="space-y-1">
-                <label className="text-xs font-semibold text-ink-primary flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-accent-primary" />
-                  <span>Your Name / Title <span className="text-rose-500">*</span></span>
-                </label>
+              <fieldset>
+                <legend className="mb-3 flex w-full flex-wrap items-baseline justify-between gap-x-4">
+                  <span className="text-[15px] font-semibold">Reason for Contacting</span>
+                  <span className="text-sm text-ink-subtle">Click a tag to select</span>
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {currentReasons.map((reason) => {
+                    const active = selectedReason === reason.label && !customReason.trim();
+                    return (
+                      <button
+                        key={reason.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          setSelectedReason(reason.label);
+                          setCustomReason('');
+                        }}
+                        className={`min-h-[42px] rounded-full border-[1.5px] px-4 text-[15px] font-medium transition-colors ${
+                          active
+                            ? 'border-accent-primary bg-accent-primary text-white'
+                            : 'border-surface-border hover:border-ink-primary'
+                        }`}
+                      >
+                        {reason.label}
+                      </button>
+                    );
+                  })}
+                </div>
                 <input
                   type="text"
-                  required
-                  placeholder={mode === 'research' ? 'e.g. Dr. Alex Vance / Postdoc' : 'e.g. Sarah Miller / Tech Lead'}
-                  value={senderName}
-                  onChange={(e) => setSenderName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-canvas border border-surface-border text-xs sm:text-sm text-ink-primary placeholder:text-ink-subtle focus:outline-none focus:border-accent-primary transition-all"
+                  aria-label="Custom reason"
+                  placeholder="Or type custom reason (e.g. Workshop keynote, Dataset query...)"
+                  value={customReason}
+                  onChange={(e) => setCustomReason(e.target.value)}
+                  className={`${field} mt-3`}
                 />
+              </fieldset>
+
+              <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="contact-name" required>
+                    Your Name / Title
+                  </Label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    placeholder={mode === 'research' ? 'e.g. Dr. Alex Vance / Postdoc' : 'e.g. Sarah Miller / Tech Lead'}
+                    value={senderName}
+                    onChange={(e) => setSenderName(e.target.value)}
+                    className={field}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="contact-organization">
+                    {mode === 'research' ? 'University / Research Lab' : 'Company / Organization'}
+                  </Label>
+                  <input
+                    id="contact-organization"
+                    type="text"
+                    autoComplete="organization"
+                    placeholder={mode === 'research' ? 'e.g. Stanford Medical AI Lab' : 'e.g. HealthTech AI / Recruiter'}
+                    value={senderOrg}
+                    onChange={(e) => setSenderOrg(e.target.value)}
+                    className={field}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <Label htmlFor="contact-reply" required>
+                    Your Email or Preferred Contact Info
+                  </Label>
+                  <input
+                    id="contact-reply"
+                    type="text"
+                    required
+                    autoComplete="email"
+                    placeholder="e.g. yourname@domain.com or LinkedIn URL"
+                    value={senderContact}
+                    onChange={(e) => setSenderContact(e.target.value)}
+                    className={field}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <Label htmlFor="contact-message" required>
+                    Message &amp; Collaboration Details
+                  </Label>
+                  <textarea
+                    id="contact-message"
+                    rows={5}
+                    required
+                    placeholder={
+                      mode === 'research'
+                        ? 'Briefly describe your dataset, research question, target conference/journal, or paper idea...'
+                        : 'Tell me about the role, technical scope (Computer Vision / Full-Stack / LLM), location, and timeline...'
+                    }
+                    value={messageBody}
+                    onChange={(e) => setMessageBody(e.target.value)}
+                    className={`${field} resize-y`}
+                  />
+                </div>
               </div>
 
-              {/* Organization / University */}
-              <div className="space-y-1">
-                <label className="text-xs font-semibold text-ink-primary flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5 text-accent-primary" />
-                  <span>{mode === 'research' ? 'University / Research Lab' : 'Company / Organization'}</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder={mode === 'research' ? 'e.g. Stanford Medical AI Lab' : 'e.g. HealthTech AI / Recruiter'}
-                  value={senderOrg}
-                  onChange={(e) => setSenderOrg(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-canvas border border-surface-border text-xs sm:text-sm text-ink-primary placeholder:text-ink-subtle focus:outline-none focus:border-accent-primary transition-all"
-                />
-              </div>
+              {errorMessage && (
+                <p role="alert" className="flex items-start gap-2.5 rounded-xl bg-accent-softLight px-4 py-3 font-medium">
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" aria-hidden="true" />
+                  {errorMessage}
+                </p>
+              )}
 
-              {/* Contact Info */}
-              <div className="sm:col-span-2 space-y-1">
-                <label className="text-xs font-semibold text-ink-primary flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-accent-primary" />
-                  <span>Your Email or Preferred Contact Info <span className="text-rose-500">*</span></span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. yourname@domain.com or LinkedIn URL"
-                  value={senderContact}
-                  onChange={(e) => setSenderContact(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-canvas border border-surface-border text-xs sm:text-sm text-ink-primary placeholder:text-ink-subtle focus:outline-none focus:border-accent-primary transition-all"
-                />
-              </div>
-
-              {/* Message Body */}
-              <div className="sm:col-span-2 space-y-1">
-                <label className="text-xs font-semibold text-ink-primary flex items-center gap-1.5">
-                  <MessageSquare className="w-3.5 h-3.5 text-accent-primary" />
-                  <span>Message & Collaboration Details <span className="text-rose-500">*</span></span>
-                </label>
-                <textarea
-                  rows={3}
-                  required
-                  placeholder={
-                    mode === 'research'
-                      ? 'Briefly describe your dataset, research question, target conference/journal, or paper idea...'
-                      : 'Tell me about the role, technical scope (Computer Vision / Full-Stack / LLM), location, and timeline...'
-                  }
-                  value={messageBody}
-                  onChange={(e) => setMessageBody(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-surface-border text-xs sm:text-sm text-ink-primary placeholder:text-ink-subtle focus:outline-none focus:border-accent-primary transition-all resize-none leading-relaxed"
-                />
-              </div>
-            </div>
-
-            {/* Error Message Alert */}
-            {errorMessage && (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs">
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{errorMessage}</span>
-              </div>
-            )}
-
-            {/* Action Buttons Bar */}
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-surface-border/60">
-              <div className="flex flex-wrap items-center gap-2">
+              <div>
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-primary hover:bg-accent-primaryDark text-canvas font-bold text-xs sm:text-sm transition-all shadow-soft-sm hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                  className="btn btn-primary w-full !min-h-[56px] text-lg disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {status === 'submitting' ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending Directly...</span>
+                      <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Sending Directly...
                     </>
                   ) : (
                     <>
-                      <Send className="w-3.5 h-3.5" />
-                      <span>Send Message Directly</span>
+                      Send Message Directly <Send className="h-5 w-5" aria-hidden="true" />
                     </>
                   )}
                 </button>
-
-                <button
-                  type="button"
-                  onClick={copyStructuredNote}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-canvas border border-surface-border hover:border-accent-primary text-xs font-semibold text-ink-primary hover:text-accent-primary transition-all shadow-soft-sm cursor-pointer"
-                >
-                  {copiedNote ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700">Note Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-accent-primary" />
-                      <span>Copy Note</span>
-                    </>
-                  )}
-                </button>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-x-7">
+                  <button type="button" onClick={copyStructuredNote} className="link inline-flex min-h-[44px] items-center gap-1.5">
+                    {copiedNote ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                    <span aria-live="polite">{copiedNote ? 'Note Copied!' : 'Copy Note'}</span>
+                  </button>
+                  <a href={fullMailtoLink} className="link inline-flex min-h-[44px] items-center">
+                    Open in mail app instead →
+                  </a>
+                </div>
               </div>
-
-              <div className="flex items-center gap-3 text-[11px] text-ink-subtle">
-                <a
-                  href={fullMailtoLink}
-                  className="hover:text-accent-primary hover:underline transition-colors"
-                >
-                  Open in mail app instead →
-                </a>
-              </div>
-            </div>
-          </form>
-        )}
-      </div>
-
-      {/* Compact Direct Connect Row (Phone, WhatsApp, Email, GitHub, LinkedIn, Scholar) */}
-      <div className="rounded-3xl bg-surface/40 border border-surface-border/80 p-4 sm:p-5 space-y-3">
-        <div className="text-xs font-bold text-ink-muted uppercase tracking-wider flex items-center justify-between">
-          <span>Alternative Direct Channels</span>
-          <span className="text-[11px] font-normal text-ink-subtle">Dhaka, Bangladesh (UTC+6)</span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          {/* Email Quick Copy */}
-          <div className="flex items-center justify-between p-2.5 rounded-2xl bg-canvas border border-surface-border text-xs">
-            <div className="flex items-center gap-2 truncate">
-              <Mail className="w-3.5 h-3.5 text-accent-primary shrink-0" />
-              <span className="truncate font-mono text-[11px] text-ink-primary">{email}</span>
-            </div>
-            <button
-              type="button"
-              onClick={copyEmail}
-              className="ml-1.5 px-2 py-0.5 rounded-lg bg-surface hover:bg-surface-hover text-accent-primary font-medium text-[11px] transition-colors shrink-0 cursor-pointer"
-            >
-              {copiedEmail ? 'Copied!' : 'Copy'}
-            </button>
-          </div>
-
-          {/* Phone & WhatsApp Quick Dial */}
-          <div className="flex items-center justify-between p-2.5 rounded-2xl bg-canvas border border-surface-border text-xs">
-            <div className="flex items-center gap-2 truncate">
-              <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span className="font-mono text-[11px] text-ink-primary truncate">{phoneFormatted}</span>
-            </div>
-            <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={copyPhone}
-                className="px-2 py-0.5 rounded-lg bg-surface hover:bg-surface-hover text-ink-muted hover:text-ink-primary font-medium text-[11px] transition-colors cursor-pointer"
-              >
-                {copiedPhone ? 'Copied' : 'Copy'}
-              </button>
-              <a
-                href={whatsAppLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-medium text-[11px] hover:scale-105 transition-all"
-              >
-                Chat
-              </a>
-            </div>
-          </div>
-
-          {/* LinkedIn Profile */}
-          <a
-            href={profileData.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between p-2.5 rounded-2xl bg-canvas border border-surface-border hover:border-accent-primary text-xs font-medium text-ink-primary hover:text-accent-primary transition-all group"
-          >
-            <div className="flex items-center gap-2">
-              <Linkedin className="w-3.5 h-3.5 text-ink-muted group-hover:text-accent-primary transition-colors" />
-              <span>LinkedIn</span>
-            </div>
-            <ExternalLink className="w-3 h-3 text-ink-subtle group-hover:text-accent-primary" />
-          </a>
-
-          {/* GitHub Profile */}
-          <a
-            href={profileData.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between p-2.5 rounded-2xl bg-canvas border border-surface-border hover:border-accent-primary text-xs font-medium text-ink-primary hover:text-accent-primary transition-all group"
-          >
-            <div className="flex items-center gap-2">
-              <Github className="w-3.5 h-3.5 text-ink-muted group-hover:text-accent-primary transition-colors" />
-              <span>GitHub</span>
-            </div>
-            <ExternalLink className="w-3 h-3 text-ink-subtle group-hover:text-accent-primary" />
-          </a>
-        </div>
+            </form>
+          )}
+        </section>
       </div>
     </div>
   );

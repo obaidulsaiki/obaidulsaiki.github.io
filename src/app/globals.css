@@ -2,58 +2,186 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --canvas-bg: #FFFBF1;
-  --surface-bg: #FFF2D0;
-  --surface-hover: #FFEBC0;
-  --surface-border: #FFE3A8;
-  --accent-soft: #FFB2B2;
-  --accent-primary: #E36A6A;
-  --accent-primary-dark: #C94E4E;
-  --text-primary: #2D2424;
-  --text-muted: #6B5B5B;
-  --text-subtle: #8C7B7B;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 104px;
+    @apply bg-canvas;
+  }
+
+  body {
+    @apply bg-canvas text-ink-primary font-sans text-base leading-relaxed;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  h3,
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-accent-primary;
+  }
+
+  .on-deep :focus-visible {
+    @apply outline-accent-soft;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-ink-primary;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--canvas-bg);
-  color: var(--text-primary);
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .title-xl {
+    @apply font-display font-bold text-ink-primary;
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .title-lg {
+    @apply font-display font-bold;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+
+  .title-md {
+    @apply font-display font-semibold;
+    font-size: clamp(1.375rem, 2vw, 1.625rem);
+    line-height: 1.18;
+    letter-spacing: -0.005em;
+  }
+
+  /* A full-width colour field, inset from the window edge with soft corners. */
+  .panel {
+    @apply mx-2 rounded-3xl sm:mx-4;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-card;
+  }
+
+  .card-link {
+    @apply transition duration-200 hover:-translate-y-1 hover:shadow-card-hover;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors duration-150;
+  }
+
+  .btn-primary {
+    @apply bg-accent-primary text-white hover:bg-accent-primaryDark;
+  }
+
+  .btn-outline {
+    @apply bg-white text-ink-primary shadow-card hover:bg-ink-primary hover:text-canvas;
+  }
+
+  .link {
+    @apply font-semibold text-accent-primary underline decoration-accent-primary/40 decoration-2 underline-offset-4 transition-colors hover:text-accent-primaryDark hover:decoration-accent-primaryDark;
+  }
+
+  .bg-surface .link,
+  .bg-accent-soft .link,
+  .bg-accent-softLight .link {
+    @apply text-ink-primary decoration-accent-primary;
+  }
+
+  .link-deep {
+    @apply font-semibold text-accent-soft underline decoration-accent-soft/40 decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white;
+  }
+
+  .field {
+    @apply w-full rounded-lg border-[1.5px] border-surface-border bg-white px-3.5 py-2.5 text-base text-ink-primary transition-colors placeholder:text-ink-subtle hover:border-ink-subtle focus:border-accent-primary focus:outline-none focus:ring-2 focus:ring-accent-primary/25;
+  }
 }
 
-body {
-  background-color: var(--canvas-bg);
-  color: var(--text-primary);
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+/* Tiles rise gently as they enter the window. Browsers without support show them as they are. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise {
+      from {
+        opacity: 0.25;
+        transform: translateY(36px);
+      }
+    }
+
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
 }
 
-::selection {
-  background-color: var(--accent-soft);
-  color: var(--text-primary);
+/* Pixel-art sprites: slide the frame strip in hard steps. */
+@keyframes pixel-frames {
+  to {
+    transform: translateX(-100%);
+  }
 }
 
-/* Custom Artisan Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* A box with stepped, pixel-style corners. */
+.pixel-box {
+  --edge: 4px;
+  margin: var(--edge);
+  box-shadow:
+    0 calc(-1 * var(--edge)) 0 0 #03045E,
+    0 var(--edge) 0 0 #03045E,
+    calc(-1 * var(--edge)) 0 0 0 #03045E,
+    var(--edge) 0 0 0 #03045E;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--canvas-bg);
+/* Before/after handle on the CT illustration. */
+.ct-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--accent-soft);
+.ct-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
-  border: 2px solid var(--canvas-bg);
+  border: 3px solid #FFFFFF;
+  background: #00B4D8
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303045E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+    center / 24px no-repeat;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+.ct-range::-moz-range-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 3px solid #FFFFFF;
+  background: #00B4D8;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

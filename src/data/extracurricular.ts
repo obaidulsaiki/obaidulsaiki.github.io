@@ -311,7 +311,7 @@ export const conferenceCertificateInfo: ConferenceCertificateInfo = {
     'ICCIT',
     'RAAICON',
     'SPICSCON',
-    'COMPASS',
+    'COMPAS',
     'ICCA',
     'BECITHCON',
     'ICECE',

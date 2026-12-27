@@ -105,7 +105,7 @@ export function SlidingFilterTabs({
   onSelect,
   layoutPrefix,
   roundedClass = 'rounded-full',
-  buttonPaddingClass = 'px-3.5 py-1.5 text-xs',
+  buttonPaddingClass = 'px-4 py-2.5 text-[15px]',
   prefixNode,
   containerClassName = 'flex flex-wrap items-center gap-2',
 }: SlidingFilterTabsProps) {
@@ -126,6 +126,7 @@ export function SlidingFilterTabs({
             <motion.button
               key={item.id}
               type="button"
+              aria-pressed={active}
               onClick={() => onSelect(item.id)}
               onMouseEnter={() => setHoveredId(item.id)}
               onFocus={() => setHoveredId(item.id)}
@@ -134,8 +135,8 @@ export function SlidingFilterTabs({
               transition={SNAPPY_SPRING}
               className={`relative cursor-pointer font-semibold border transition-colors duration-150 ${roundedClass} ${buttonPaddingClass} ${
                 active
-                  ? 'text-canvas border-transparent'
-                  : 'text-ink-muted hover:text-ink-primary bg-surface/50 border-surface-border'
+                  ? 'text-white border-transparent'
+                  : 'text-ink-secondary hover:text-ink-primary bg-white border-surface-border'
               }`}
             >
               {hovered && (

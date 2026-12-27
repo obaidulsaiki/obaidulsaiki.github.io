@@ -125,3 +125,36 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
 ];
+
+export interface OpenSourceProject {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  facts: string[];
+  tech: string[];
+  githubUrl: string;
+}
+
+export const openSourceProjects: OpenSourceProject[] = [
+  {
+    id: 'edumaster',
+    title: 'EduMaster',
+    subtitle: 'Learning management system with an AI tutor',
+    description:
+      'A full-stack platform where students can ask questions about their course and get career guidance from a language model, alongside messaging, payments and certificates.',
+    facts: ['104 REST endpoints', 'Role-based access with JWT and OTP', 'Automatic PDF certificates and invoices'],
+    tech: ['Spring Boot', 'React', 'PostgreSQL', 'LangChain4j', 'Ollama', 'WebSocket'],
+    githubUrl: 'https://github.com/obaidulsaiki/EduMaster-LearningManagementSystem',
+  },
+  {
+    id: 'research-tracker',
+    title: 'Research Tracker',
+    subtitle: 'Desktop app for managing academic papers',
+    description:
+      'Looks up paper details by DOI and OpenAlex, catches duplicates, tracks every change and conference deadline, and charts co-author activity.',
+    facts: ['32 REST endpoints', 'Version history with audit log', 'CSV, Excel and PDF export'],
+    tech: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'PostgreSQL', 'Electron'],
+    githubUrl: 'https://github.com/obaidulsaiki/research-tracker',
+  },
+];

@@ -1,123 +1,89 @@
-'use client';
-
-import React from 'react';
-import { motion } from 'framer-motion';
-import {
-  Cpu,
-  Github,
-  ExternalLink,
-  ArrowRight,
-  Bot,
-} from 'lucide-react';
 import Link from 'next/link';
-import { featuredProjects } from '@/data/experience';
+import { ArrowRight, ArrowUpRight, Bot, Check, Lock } from 'lucide-react';
+import { featuredProjects, openSourceProjects } from '@/data/experience';
+
 
 export default function FeaturedProjects() {
   return (
-    <section className="space-y-6 py-4">
-      {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-surface-border/80 pb-4">
-        <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft/30 border border-accent-soft/50 text-xs font-semibold text-accent-primary">
-            <Cpu className="w-3.5 h-3.5" />
-            <span>Applied AI & Engineering</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-ink-primary tracking-tight">
-            Featured Systems & Applications
-          </h2>
-          <p className="text-xs sm:text-sm text-ink-muted">
-            Production full-stack systems combining Java Spring Boot backends, local LLM integrations, and reactive web architectures.
+    <section className="wrap py-20 sm:py-28">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <div>
+          <p className="mb-2 font-semibold text-accent-primary">Applied AI &amp; Engineering</p>
+          <h2 className="title-lg">Featured Systems &amp; Applications</h2>
+          <p className="mt-3 max-w-[64ch] text-lg text-ink-muted">
+            Production full-stack systems combining Java Spring Boot backends, local LLM integrations, and reactive web
+            architectures.
           </p>
         </div>
-
-        <Link
-          href="/experience/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-primary hover:text-accent-primaryDark transition-colors group self-start sm:self-auto"
-        >
-          <span>View All Work & Roles</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+        <Link href="/experience/" className="link inline-flex items-center gap-1.5 py-1">
+          View All Work &amp; Roles <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
 
-      {/* Compact Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {featuredProjects.map((project, index) => (
-          <motion.div
+      <div className="mt-10 grid gap-3 sm:gap-4 md:grid-cols-2">
+        {openSourceProjects.map((project, index) => (
+          <article
             key={project.id}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: index * 0.1 }}
-            className="p-5 sm:p-6 rounded-3xl bg-surface/50 border border-surface-border hover:border-accent-primary/60 hover:bg-surface/80 transition-all duration-300 shadow-soft-sm flex flex-col justify-between space-y-4 group"
+            className={`rise flex flex-col rounded-3xl p-6 sm:p-9 ${index === 0 ? 'bg-surface' : 'bg-accent-softLight'}`}
           >
-            <div className="space-y-3">
-              {/* Top Row: Key Stat & Timeline */}
-              <div className="flex items-center justify-between gap-2 border-b border-surface-border/50 pb-2.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft/50 text-accent-primary text-[11px] font-mono font-bold border border-accent-soft/70">
-                  <Bot className="w-3 h-3 text-accent-primary" />
-                  <span>{project.stats}</span>
-                </span>
-                <span className="text-[11px] font-mono text-ink-subtle">{project.period}</span>
-              </div>
+            <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h3>
+            <p className="mt-1 text-lg font-semibold">{project.subtitle}</p>
+            <p className="mt-4 text-ink-secondary">{project.description}</p>
+            <ul className="mt-5 space-y-2">
+              {project.facts.map((fact) => (
+                <li key={fact} className="flex gap-2.5">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-accent-primary" strokeWidth={3} aria-hidden="true" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-ink-secondary">{project.tech.join(', ')}</p>
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link !text-accent-primaryDark mt-auto inline-flex items-center gap-1 self-start pt-6"
+            >
+              View the code <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </article>
+        ))}
+      </div>
 
-              {/* Title & Subtitle */}
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold text-ink-primary tracking-tight group-hover:text-accent-primary transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-xs font-semibold text-accent-primaryDark mt-0.5">
-                  {project.subtitle}
-                </p>
-              </div>
-
-              {/* Concise Description */}
-              <p className="text-xs text-ink-muted leading-relaxed line-clamp-2 text-justify [text-justify:inter-word]">
-                {project.description}
-              </p>
-
-              {/* Key Tech Badges */}
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {project.tech.slice(0, 4).map((t) => (
-                  <span
-                    key={t}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-canvas/80 border border-surface-border text-ink-primary font-medium"
-                  >
-                    {t}
-                  </span>
-                ))}
-                {project.tech.length > 4 && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-surface text-ink-subtle">
-                    +{project.tech.length - 4} more
-                  </span>
-                )}
-              </div>
+      <h3 className="title-md mt-14">Client systems</h3>
+      <div className="mt-5 grid gap-3 sm:gap-4 md:grid-cols-2">
+        {featuredProjects.map((project) => (
+          <article
+            key={project.id}
+            className="card card-link rise flex flex-col p-6 sm:p-9"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-accent-primary">
+                <Bot className="h-4 w-4" aria-hidden="true" /> {project.stats}
+              </span>
+              <span className="text-ink-muted">{project.period}</span>
             </div>
-
-            {/* Action Bar */}
-            <div className="pt-3 border-t border-surface-border/50 flex items-center justify-between">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-canvas border border-surface-border hover:border-accent-primary text-xs font-semibold text-ink-primary hover:text-accent-primary transition-all shadow-soft-sm group-hover:bg-surface"
-              >
-                <Github className="w-3.5 h-3.5 text-accent-primary" />
-                <span>Source Code</span>
-                <ExternalLink className="w-3 h-3 text-ink-subtle group-hover:text-accent-primary" />
-              </a>
-
-              <Link
-                href="/experience/"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-accent-primary hover:text-accent-primaryDark transition-colors group-hover:translate-x-0.5"
-              >
-                <span>Full Details</span>
-                <ArrowRight className="w-3 h-3" />
+            <h4 className="mt-3 font-display text-2xl font-bold tracking-tight">{project.title}</h4>
+            <p className="font-semibold">{project.subtitle}</p>
+            <p className="mt-3 text-ink-secondary">{project.description}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {project.tech.map((tech) => (
+                <li key={tech} className="rounded-full bg-surface px-3 py-1 text-sm font-medium">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+              <span className="inline-flex items-center gap-1.5 text-ink-muted">
+                <Lock className="h-4 w-4" aria-hidden="true" /> Private client code
+              </span>
+              <Link href="/experience/" className="link inline-flex items-center gap-1.5 py-1">
+                Full Details <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </motion.div>
+          </article>
         ))}
       </div>
     </section>
   );
 }
-

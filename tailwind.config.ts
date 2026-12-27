@@ -1,6 +1,9 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  // The site has one light theme. 'class' keeps stray `dark:` variants from
+  // switching on by themselves for visitors whose system is in dark mode.
+  darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,51 +12,61 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Brand palette: Deep Twilight #03045E, Bright Teal Blue #0077B6,
+        // Turquoise Surf #00B4D8, Frosted Blue #90E0EF, Light Cyan #CAF0F8.
+        // Every other value here is a lighter or in-between shade of those five.
         canvas: {
-          DEFAULT: '#FFFBF1',
+          DEFAULT: '#F4FBFE',
           50: '#FFFFFF',
-          100: '#FFFBF1',
-          200: '#FFF7E6',
+          100: '#F4FBFE',
+          200: '#E6F7FB',
         },
         surface: {
-          DEFAULT: '#FFF2D0',
-          hover: '#FFEBC0',
-          border: '#FFE3A8',
+          DEFAULT: '#CAF0F8',
+          hover: '#ADE7F3',
+          border: '#C9E8F2',
+          muted: '#E0F5FA',
         },
+        // Turquoise Surf, for large fields and shapes. Too light for small text.
+        surf: '#00B4D8',
         accent: {
-          soft: '#FFB2B2',
-          softLight: '#FFCCCC',
-          primary: '#E36A6A',
-          primaryDark: '#C94E4E',
+          soft: '#90E0EF',
+          softLight: '#CAF0F8',
+          primary: '#0077B6',
+          primaryDark: '#03045E',
+        },
+        deep: {
+          DEFAULT: '#03045E',
+          raised: '#12177A',
+          line: '#2A3392',
+          text: '#CAF0F8',
         },
         ink: {
-          primary: '#2D2424',
-          muted: '#6B5B5B',
-          subtle: '#8C7B7B',
+          primary: '#03045E',
+          secondary: '#1E2669',
+          muted: '#3F4A7D',
+          subtle: '#525E8C',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-body)', 'system-ui', 'sans-serif'],
+        pixel: ['var(--font-pixel)', 'ui-monospace', 'monospace'],
+        bangla: ['var(--font-bangla)', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
+      },
+      borderRadius: {
+        xl: '0.875rem',
+        '2xl': '1.5rem',
+        '3xl': '2.25rem',
       },
       boxShadow: {
-        'soft-sm': '0 2px 8px -2px rgba(227, 106, 106, 0.08)',
-        'soft-md': '0 8px 24px -4px rgba(227, 106, 106, 0.12)',
-        'soft-lg': '0 16px 40px -8px rgba(227, 106, 106, 0.16)',
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        'float-slow': 'float 6s ease-in-out infinite',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0', transform: 'translateY(8px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-6px)' },
-        },
+        card: '0 1px 2px rgba(3, 4, 94, 0.05), 0 20px 44px -28px rgba(3, 4, 94, 0.28)',
+        'card-hover': '0 2px 4px rgba(3, 4, 94, 0.05), 0 28px 56px -26px rgba(3, 4, 94, 0.38)',
+        bar: '0 1px 2px rgba(3, 4, 94, 0.06), 0 12px 32px -14px rgba(3, 4, 94, 0.28)',
+        'soft-sm': '0 1px 2px rgba(3, 4, 94, 0.05)',
+        'soft-md': '0 6px 20px -6px rgba(3, 4, 94, 0.16)',
+        'soft-lg': '0 16px 40px -12px rgba(3, 4, 94, 0.22)',
       },
     },
   },
@@ -61,4 +74,3 @@ const config: Config = {
 };
 
 export default config;
-

@@ -2,40 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  PyTorchIcon,
-  MambaIcon,
-  SSMIcon,
-  HuggingFaceIcon,
-  BanglaBERTIcon,
-  OpenCVIcon,
-  TorchvisionIcon,
-  SciPyIcon,
-  GradCAMIcon,
-  LangChainIcon,
-  OllamaIcon,
-  TensorFlowIcon,
-  KerasIcon,
-  ScikitLearnIcon,
-  NumPyIcon,
-  PandasIcon,
-  PythonIcon,
-  CppIcon,
-  JavaIcon,
-  SpringBootIcon,
-  ReactIcon,
-  NextJsIcon,
-  TypeScriptIcon,
-  JavaScriptIcon,
-  PostgresIcon,
-  DockerIcon,
-  GitIcon,
-  GitHubIcon,
-  TailwindIcon,
-  LinuxIcon,
-  MySQLIcon,
-  CLangIcon,
-} from '@/components/icons/TechIcons';
+import { techIconMap } from '@/components/icons/techIconMap';
 import { Code2 } from 'lucide-react';
 import { SkillItem } from '@/data/skills';
 
@@ -43,48 +10,9 @@ interface SkillCardProps {
   skill: SkillItem;
 }
 
-const techIconMap: Record<string, React.ComponentType<{ className?: string; size?: number }>> = {
-  pytorch: PyTorchIcon,
-  mamba: MambaIcon,
-  ssm: SSMIcon,
-  huggingface: HuggingFaceIcon,
-  banglabert: BanglaBERTIcon,
-  opencv: OpenCVIcon,
-  torchvision: TorchvisionIcon,
-  scipy: SciPyIcon,
-  gradcam: GradCAMIcon,
-  langchain4j: LangChainIcon,
-  ollama: OllamaIcon,
-  tensorflow: TensorFlowIcon,
-  keras: KerasIcon,
-  'scikit-learn': ScikitLearnIcon,
-  numpy: NumPyIcon,
-  pandas: PandasIcon,
-  python: PythonIcon,
-  cpp: CppIcon,
-  java: JavaIcon,
-  typescript: TypeScriptIcon,
-  javascript: JavaScriptIcon,
-  'c-lang': CLangIcon,
-  sql: PostgresIcon,
-  'spring-boot': SpringBootIcon,
-  postgresql: PostgresIcon,
-  mysql: MySQLIcon,
-  'rest-api': SpringBootIcon,
-  react: ReactIcon,
-  nextjs: NextJsIcon,
-  tailwind: TailwindIcon,
-  framer: ReactIcon,
-  git: GitIcon,
-  github: GitHubIcon,
-  linux: LinuxIcon,
-  docker: DockerIcon,
-};
-
 export default function SkillCard({ skill }: SkillCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const IconComponent = techIconMap[skill.id] || Code2;
-  const brand = skill.color;
 
   return (
     <motion.div
@@ -96,13 +24,13 @@ export default function SkillCard({ skill }: SkillCardProps) {
       transition={{ duration: 0.18 }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative p-3 sm:p-3.5 rounded-xl bg-surface/50 border transition-all duration-200 flex items-center gap-3.5 cursor-pointer overflow-hidden shadow-soft-sm"
+      className="group relative p-3 sm:p-3.5 rounded-2xl bg-white border transition-all duration-200 flex items-center gap-3.5 cursor-pointer overflow-hidden"
       style={{
-        borderColor: isHovered ? brand.hex : 'rgba(215, 203, 185, 0.55)',
-        backgroundColor: isHovered ? `${brand.hex}0C` : undefined,
+        borderColor: isHovered ? '#00B4D8' : 'transparent',
+        
         boxShadow: isHovered
-          ? `0 0 24px -2px ${brand.hex}45, 0 8px 18px -4px ${brand.hex}30`
-          : '0 2px 4px rgba(45, 36, 36, 0.03)',
+          ? '0 2px 4px rgba(3, 4, 94, 0.05), 0 24px 48px -24px rgba(3, 4, 94, 0.35)'
+          : '0 1px 2px rgba(3, 4, 94, 0.05), 0 20px 44px -28px rgba(3, 4, 94, 0.28)',
       }}
     >
       {/* Dynamic Hover Flash Radial Aura */}
@@ -110,7 +38,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
         className="absolute inset-0 pointer-events-none transition-opacity duration-300"
         style={{
           opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(ellipse at 30% 50%, ${brand.hex}22 0%, transparent 75%)`,
+          background: 'radial-gradient(ellipse at 30% 50%, rgba(144, 224, 239, 0.35) 0%, transparent 75%)',
         }}
       />
 
@@ -118,10 +46,10 @@ export default function SkillCard({ skill }: SkillCardProps) {
       <div
         className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-200 relative z-10"
         style={{
-          backgroundColor: isHovered ? `${brand.hex}28` : `${brand.hex}14`,
-          borderColor: isHovered ? brand.hex : `${brand.hex}35`,
+          backgroundColor: isHovered ? '#CAF0F8' : '#E6F7FB',
+          borderColor: isHovered ? '#00B4D8' : '#C9E8F2',
           transform: isHovered ? 'scale(1.08)' : 'scale(1)',
-          boxShadow: isHovered ? `0 0 14px ${brand.hex}50` : 'none',
+          
         }}
       >
         <IconComponent size={24} className="shrink-0" />
@@ -131,19 +59,19 @@ export default function SkillCard({ skill }: SkillCardProps) {
       <div className="min-w-0 flex-1 space-y-0.5 relative z-10">
         <div className="flex items-center justify-between gap-2">
           <h3
-            className="font-bold text-sm sm:text-base tracking-tight truncate transition-colors duration-150"
+            className="font-bold text-base tracking-tight truncate transition-colors duration-150"
             style={{
-              color: isHovered ? brand.hex : 'var(--color-ink-primary, #2D2424)',
+              color: '#03045E',
             }}
           >
             {skill.name}
           </h3>
-          <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-canvas/90 text-ink-muted border border-surface-border shrink-0">
+          <span className="text-[13px] font-medium px-2 py-0.5 rounded-full bg-canvas/90 text-ink-muted border border-surface-border shrink-0">
             {skill.experience}
           </span>
         </div>
 
-        <p className="text-xs font-semibold tracking-wide truncate" style={{ color: brand.hex }}>
+        <p className="truncate text-sm font-medium text-ink-muted">
           {skill.categoryLabel}
         </p>
       </div>

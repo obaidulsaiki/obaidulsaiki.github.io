@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Search, X, Filter, RotateCcw, ArrowRight, Layers, BookOpen, Microscope } from 'lucide-react';
+import { Search, X, Filter, RotateCcw, ArrowRight, Layers } from 'lucide-react';
 import { ResearchPublication } from '@/data/research';
 
 export interface FilterState {
@@ -12,6 +12,7 @@ export interface FilterState {
   publisher: string; // 'all' | 'IEEE' | 'ACM' | 'Springer Nature' | 'Elsevier'
   level: string; // 'all' | 'Q1' | 'Q2' | 'A' | 'B' | 'C'
   author: string | null;
+  firstAuthorOnly: boolean;
   collaboratorRole: string; // 'all' | 'Sir' | "Ma'am" | 'Research Partner' | 'Senior Brother' | 'Small Brother' | 'Friends'
 }
 
@@ -50,54 +51,31 @@ export default function ResearchFilterToolbar({
     filters.publisher !== 'all' ||
     filters.level !== 'all' ||
     filters.collaboratorRole !== 'all' ||
+    filters.firstAuthorOnly ||
     filters.author !== null;
 
   return (
     <div className="space-y-6 w-full">
-      {/* 1. Header: "Research Publications" in 1 Line, Centered with Wide Left & Right Wings */}
-      <div className="w-full flex items-center justify-center gap-4 sm:gap-8 pt-2">
-        {/* Left Wide Wing Decorative Line */}
-        <div className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-surface-border to-accent-primary/60 rounded-full hidden sm:block" />
-
-        {/* Center Title in 1 Line */}
-        <div className="flex flex-col items-center text-center space-y-1.5 shrink-0 px-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft/30 border border-accent-soft/50 text-xs font-semibold text-accent-primary">
-            <Microscope className="w-3.5 h-3.5" />
-            <span>Scientific Ledger &amp; Peer-Reviewed Catalog</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-ink-primary tracking-tight whitespace-nowrap">
-            Research Publications
-          </h1>
-        </div>
-
-        {/* Right Wide Wing Decorative Line */}
-        <div className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-surface-border to-accent-primary/60 rounded-full hidden sm:block" />
-      </div>
-
-      {/* Narrative Subtitle */}
-      <p className="text-xs sm:text-sm text-ink-muted text-center max-w-2xl mx-auto leading-relaxed">
-        Verified multi-institutional ledger of {totalCount} peer-reviewed and under-review publications spanning Medical Imaging, Clinical AI, Biomedical Signal Decoding, and NLP architectures.
-      </p>
-
       {/* 2. Interactive Filter Command Center */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-surface/50 border border-surface-border shadow-soft-sm space-y-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white shadow-card space-y-4">
         {/* Row A: Smart Search Bar */}
         <div className="space-y-2">
           <div className="relative w-full">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-accent-primary" />
             <input
               type="text"
+              aria-label="Search papers"
               value={filters.searchQuery}
               onChange={(e) => {
                 const query = e.target.value;
                 onChange((prev) => ({ ...prev, searchQuery: query }));
               }}
               placeholder="Search by title, author (e.g. Jibon, Rakib), keyword, venue, publisher, or year..."
-              className="w-full pl-10 pr-24 py-2.5 rounded-2xl bg-canvas border border-surface-border focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 text-xs sm:text-sm text-ink-primary placeholder:text-ink-subtle outline-none transition-all shadow-soft-sm"
+              className="w-full pl-10 pr-24 py-2.5 rounded-2xl bg-canvas border border-surface-border focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 text-base text-ink-primary placeholder:text-ink-subtle outline-none transition-all"
             />
             {filters.searchQuery && (
               <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-accent-soft/40 text-accent-primary font-bold hidden sm:inline">
+                <span className="text-sm px-2 py-0.5 rounded-full bg-accent-soft/40 text-ink-primary font-bold hidden sm:inline">
                   {filteredCount} {filteredCount === 1 ? 'match' : 'matches'}
                 </span>
                 <button
@@ -113,7 +91,7 @@ export default function ResearchFilterToolbar({
           </div>
 
           {/* Quick Suggestion Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[10px] font-mono text-ink-subtle scrollbar-none">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-sm text-ink-subtle scrollbar-none">
             <span className="shrink-0 font-bold text-ink-muted">Quick filters:</span>
             {['Mamba', 'ECG', 'Stroke', 'Ferdaus Jibon', 'Rakib', 'Q1', 'ICCIT', 'Bangla'].map((quick) => (
               <button
@@ -122,7 +100,7 @@ export default function ResearchFilterToolbar({
                 onClick={() => onChange((prev) => ({ ...prev, searchQuery: quick }))}
                 className={`px-2 py-0.5 rounded-lg border transition-all cursor-pointer whitespace-nowrap ${
                   filters.searchQuery.toLowerCase() === quick.toLowerCase()
-                    ? 'bg-accent-primary text-canvas border-accent-primary font-bold'
+                    ? 'bg-accent-primary text-white border-accent-primary font-bold'
                     : 'bg-canvas hover:bg-surface text-ink-muted hover:text-ink-primary border-surface-border/80'
                 }`}
               >
@@ -134,12 +112,12 @@ export default function ResearchFilterToolbar({
 
         {/* Row B: Paper Status Lifecycle Pipeline */}
         <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-ink-primary">
+          <div className="flex items-center justify-between text-sm font-bold text-ink-primary">
             <span className="flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5 text-accent-primary" />
               <span>Status Lifecycle Pipeline</span>
             </span>
-            <span className="text-ink-subtle text-[10px] hidden sm:inline">
+            <span className="text-ink-subtle text-sm hidden sm:inline">
               Under Review → Presented → Published
             </span>
           </div>
@@ -157,9 +135,9 @@ export default function ResearchFilterToolbar({
                         status: prev.status === st.id ? 'all' : st.id,
                       }))
                     }
-                    className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all shrink-0 cursor-pointer shadow-soft-sm ${
+                    className={`px-3 py-1.5 rounded-xl text-sm font-semibold transition-all shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-accent-primary text-canvas border border-accent-primary shadow-[0_0_12px_rgba(227,106,106,0.35)] scale-105'
+                        ? 'bg-accent-primary text-white border border-accent-primary scale-105'
                         : 'bg-canvas border border-surface-border text-ink-muted hover:border-accent-primary/50 hover:text-ink-primary'
                     }`}
                   >
@@ -175,16 +153,17 @@ export default function ResearchFilterToolbar({
         </div>
 
         {/* Row C: Multi-Dimensional Filter Selectors */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2 border-t border-surface-border/50 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-2 border-t border-surface-border/50 text-sm">
           {/* Venue Type Filter */}
           <div className="space-y-1">
-            <label className="text-[10px] font-mono font-bold text-ink-subtle uppercase tracking-wider">
+            <label htmlFor="paper-filter-1" className="text-sm font-bold text-ink-subtle">
               Type
             </label>
             <select
+              id="paper-filter-1"
               value={filters.type}
               onChange={(e) => onChange((prev) => ({ ...prev, type: e.target.value }))}
-              className="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer shadow-soft-sm"
+              className="w-full px-2.5 py-2.5 rounded-lg bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer"
             >
               <option value="all">All Types</option>
               <option value="Journal">Journals</option>
@@ -194,13 +173,14 @@ export default function ResearchFilterToolbar({
 
           {/* Research Domain Filter */}
           <div className="space-y-1">
-            <label className="text-[10px] font-mono font-bold text-ink-subtle uppercase tracking-wider">
+            <label htmlFor="paper-filter-2" className="text-sm font-bold text-ink-subtle">
               Domain
             </label>
             <select
+              id="paper-filter-2"
               value={filters.domain}
               onChange={(e) => onChange((prev) => ({ ...prev, domain: e.target.value }))}
-              className="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer shadow-soft-sm truncate"
+              className="w-full px-2.5 py-2.5 rounded-lg bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer truncate"
             >
               <option value="all">All Domains</option>
               {availableDomains.map((dom) => (
@@ -213,15 +193,16 @@ export default function ResearchFilterToolbar({
 
           {/* Publisher Filter */}
           <div className="space-y-1">
-            <label className="text-[10px] font-mono font-bold text-ink-subtle uppercase tracking-wider">
+            <label htmlFor="paper-filter-3" className="text-sm font-bold text-ink-subtle">
               Publisher
             </label>
             <select
+              id="paper-filter-3"
               value={filters.publisher}
               onChange={(e) =>
                 onChange((prev) => ({ ...prev, publisher: e.target.value }))
               }
-              className="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer shadow-soft-sm"
+              className="w-full px-2.5 py-2.5 rounded-lg bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer"
             >
               <option value="all">All Publishers</option>
               {publishers.slice(1).map((pub) => (
@@ -234,18 +215,19 @@ export default function ResearchFilterToolbar({
 
           {/* Ranking / Level Filter */}
           <div className="space-y-1">
-            <label className="text-[10px] font-mono font-bold text-ink-subtle uppercase tracking-wider">
+            <label htmlFor="paper-filter-4" className="text-sm font-bold text-ink-subtle">
               Level / Rank
             </label>
             <select
+              id="paper-filter-4"
               value={filters.level}
               onChange={(e) => onChange((prev) => ({ ...prev, level: e.target.value }))}
-              className="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer shadow-soft-sm"
+              className="w-full px-2.5 py-2.5 rounded-lg bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer"
             >
               <option value="all">All Ranks</option>
               {levels.slice(1).map((lvl) => (
                 <option key={lvl} value={lvl}>
-                  {lvl}
+                  {lvl.startsWith('Q') ? `${lvl} journal` : `Rank ${lvl} conference`}
                 </option>
               ))}
             </select>
@@ -253,15 +235,16 @@ export default function ResearchFilterToolbar({
 
           {/* Collaborator Role Filter */}
           <div className="space-y-1 col-span-2 sm:col-span-1">
-            <label className="text-[10px] font-mono font-bold text-ink-subtle uppercase tracking-wider">
+            <label htmlFor="paper-filter-5" className="text-sm font-bold text-ink-subtle">
               Collaborator Role
             </label>
             <select
+              id="paper-filter-5"
               value={filters.collaboratorRole}
               onChange={(e) =>
                 onChange((prev) => ({ ...prev, collaboratorRole: e.target.value }))
               }
-              className="w-full px-2.5 py-1.5 rounded-xl bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer shadow-soft-sm truncate"
+              className="w-full px-2.5 py-2.5 rounded-lg bg-canvas border border-surface-border text-ink-primary font-medium focus:border-accent-primary outline-none cursor-pointer truncate"
             >
               <option value="all">All Roles</option>
               <option value="Sir">Sir (Faculty)</option>
@@ -275,16 +258,26 @@ export default function ResearchFilterToolbar({
         </div>
 
         {/* Row D: Filter Status & Active Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-surface-border/50 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-surface-border/50 text-sm">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[11px] font-semibold text-ink-primary">
+            <span className="text-sm font-semibold text-ink-primary">
               Showing <span className="text-accent-primary font-bold">{filteredCount}</span> of{' '}
               {totalCount} publications
             </span>
 
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-2 font-semibold">
+              <input
+                type="checkbox"
+                checked={filters.firstAuthorOnly}
+                onChange={(e) => onChange((prev) => ({ ...prev, firstAuthorOnly: e.target.checked }))}
+                className="h-5 w-5 accent-accent-primary"
+              />
+              First author only
+            </label>
+
             {/* Active Author Filter Tag */}
             {filters.author && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-soft/40 border border-accent-soft text-[10px] font-mono font-semibold text-accent-primary">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-soft/40 border border-accent-soft text-sm font-semibold text-ink-primary">
                 <span>Co-Author: {filters.author}</span>
                 <button
                   type="button"
@@ -298,7 +291,7 @@ export default function ResearchFilterToolbar({
 
             {/* Active Role Filter Tag */}
             {filters.collaboratorRole !== 'all' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-[10px] font-mono font-semibold text-purple-700 dark:text-purple-300">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-softLight border border-accent-soft text-sm font-semibold text-ink-primary">
                 <span>Role: {filters.collaboratorRole}</span>
                 <button
                   type="button"
@@ -316,7 +309,7 @@ export default function ResearchFilterToolbar({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-accent-primary hover:text-accent-primaryDark transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-primary hover:text-accent-primaryDark transition-colors"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset All Filters</span>

@@ -39,7 +39,7 @@ function AerospaceRocketCraft() {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="w-2.5 rounded-full bg-gradient-to-t from-accent-primary via-amber-400 to-transparent blur-[1px] shadow-[0_0_14px_rgba(227,106,106,0.95)]"
+          className="w-2.5 rounded-full bg-gradient-to-t from-accent-primary via-surf to-transparent blur-[1px]"
         />
         {/* Ambient atmospheric heat haze */}
         <div className="absolute inset-0 w-5 h-9 -top-1 rounded-full bg-accent-soft/40 blur-sm" />
@@ -52,16 +52,16 @@ function AerospaceRocketCraft() {
         viewBox="0 0 28 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-[0_4px_14px_rgba(227,106,106,0.6)]"
+        className="drop-shadow-[0_4px_14px_rgba(0,180,216,0.6)]"
       >
         {/* Thruster Nozzle at top */}
-        <path d="M11 6 L17 6 L16 9 L12 9 Z" fill="#374151" />
+        <path d="M11 6 L17 6 L16 9 L12 9 Z" fill="#03045E" />
 
         {/* Port Stabilizer Fin */}
         <path
           d="M8 17 L2 26 C2 29 4.5 29 7 27 L8 24 Z"
-          fill="#C94E4E"
-          stroke="#FFFBF1"
+          fill="#0077B6"
+          stroke="#FFFFFF"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
@@ -69,8 +69,8 @@ function AerospaceRocketCraft() {
         {/* Starboard Stabilizer Fin */}
         <path
           d="M20 17 L26 26 C26 29 23.5 29 21 27 L20 24 Z"
-          fill="#C94E4E"
-          stroke="#FFFBF1"
+          fill="#0077B6"
+          stroke="#FFFFFF"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
@@ -78,22 +78,22 @@ function AerospaceRocketCraft() {
         {/* Main Aerodynamic Fuselage Hull pointing down */}
         <path
           d="M14 38 C17.5 30 20.5 20 20.5 9 C20.5 7 17.5 6 14 6 C10.5 6 7.5 7 7.5 9 C7.5 20 10.5 30 14 38 Z"
-          fill="#E36A6A"
-          stroke="#FFFBF1"
+          fill="#00B4D8"
+          stroke="#FFFFFF"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
 
         {/* Central Fuselage Spine Accent */}
-        <path d="M14 7 L14 34" stroke="#FFFBF1" strokeWidth="1" strokeOpacity="0.5" strokeLinecap="round" />
+        <path d="M14 7 L14 34" stroke="#FFFFFF" strokeWidth="1" strokeOpacity="0.5" strokeLinecap="round" />
 
         {/* Cockpit Window Glint */}
-        <circle cx="14" cy="15" r="3.2" fill="#FFFBF1" stroke="#C94E4E" strokeWidth="1" />
-        <circle cx="14" cy="15" r="1.8" fill="#991B1B" opacity="0.65" />
+        <circle cx="14" cy="15" r="3.2" fill="#FFFFFF" stroke="#0077B6" strokeWidth="1" />
+        <circle cx="14" cy="15" r="1.8" fill="#03045E" opacity="0.65" />
         <circle cx="15" cy="14" r="0.8" fill="#FFFFFF" />
 
         {/* Downward Nose Beacon Tip */}
-        <circle cx="14" cy="36" r="1.2" fill="#FFFBF1" />
+        <circle cx="14" cy="36" r="1.2" fill="#FFFFFF" />
       </svg>
     </div>
   );
@@ -271,7 +271,7 @@ export default function ExperienceTimeline() {
   });
 
   return (
-    <div className="space-y-16">
+    <div className="wrap space-y-16 pb-20 pt-4">
       {/* Continuous Runway Container Wrapping Roles, Commercial Deliverables & Terminal Landing Pad */}
       <div ref={timelineRef} className="relative space-y-14 -ml-2 sm:-ml-4 lg:-ml-6 xl:-ml-8 pt-2">
         {/* Lane 1: Dedicated Rocket Flight Track (Positioned Far Left into Gutter) */}
@@ -282,7 +282,7 @@ export default function ExperienceTimeline() {
         >
           {/* Launch Beacon Origin Indicator */}
           <div className="absolute -top-2 left-1/2 -translate-x-1/2 flex items-center justify-center">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-primary border border-canvas shadow-[0_0_10px_rgba(227,106,106,1)]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-accent-primary border border-canvas" />
           </div>
 
           {/* Guide Wire Track (Background) */}
@@ -291,7 +291,7 @@ export default function ExperienceTimeline() {
           {/* Glowing Drawn Plasma Trail (Scroll Driven) */}
           <motion.div
             style={{ scaleY: smoothProgress, originY: 0 }}
-            className="absolute inset-0 w-1 mx-auto bg-gradient-to-b from-accent-primary via-amber-400 to-accent-primary shadow-[0_0_14px_rgba(227,106,106,0.95)] rounded-full origin-top"
+            className="absolute inset-0 w-1 mx-auto bg-gradient-to-b from-accent-primary via-surf to-accent-primary rounded-full origin-top"
           />
 
           {/* Moving Aerodynamic Rocket Craft with Bi-Directional Flip */}
@@ -319,7 +319,7 @@ export default function ExperienceTimeline() {
             <span
               className={`w-3 h-3 rounded-full border-2 transition-all duration-500 ${
                 activeStep >= 4
-                  ? 'bg-emerald-500 border-canvas shadow-[0_0_12px_rgba(16,185,129,1)] scale-110'
+                  ? 'bg-surf border-canvas scale-110'
                   : 'bg-canvas border-surface-border'
               }`}
             />
@@ -337,14 +337,14 @@ export default function ExperienceTimeline() {
           {/* Active glowing stem line that grows downwards tracking the rocket */}
           <motion.div
             style={{ scaleY: stemProgress, originY: 0 }}
-            className="absolute inset-0 w-1 -left-[1px] bg-gradient-to-b from-accent-primary via-accent-soft to-accent-primary shadow-[0_0_12px_rgba(227,106,106,0.9)] rounded-full origin-top"
+            className="absolute inset-0 w-1 -left-[1px] bg-gradient-to-b from-accent-primary via-accent-soft to-accent-primary rounded-full origin-top"
           />
 
           {/* Terminal Stem Base Pin */}
           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 flex items-center justify-center">
             <span
               className={`w-2 h-2 rounded-full transition-all duration-500 ${
-                activeStep >= 4 ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.9)]' : 'bg-surface-border'
+                activeStep >= 4 ? 'bg-surf' : 'bg-surface-border'
               }`}
             />
           </div>
@@ -376,12 +376,12 @@ export default function ExperienceTimeline() {
                   <div
                     className={`transition-all duration-500 rounded-full ${
                       isReached
-                        ? 'h-[2.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-gradient-to-r from-accent-primary via-accent-soft to-accent-primary shadow-[0_0_16px_rgba(227,106,106,1)] opacity-100'
+                        ? 'h-[2.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-gradient-to-r from-accent-primary via-accent-soft to-accent-primary opacity-100'
                         : 'h-[1.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-surface-border/60 border-t border-dashed border-surface-border opacity-35'
                     }`}
                   />
                   {isReached && (
-                    <span className="w-2 h-2 rounded-full bg-accent-primary -ml-1 shrink-0 animate-ping shadow-[0_0_8px_rgba(227,106,106,1)]" />
+                    <span className="w-2 h-2 rounded-full bg-accent-primary -ml-1 shrink-0 animate-ping" />
                   )}
                 </div>
 
@@ -394,15 +394,15 @@ export default function ExperienceTimeline() {
                   <div
                     className={`relative flex items-center justify-center rounded-2xl transition-all duration-500 hover:scale-110 ${
                       isReached
-                        ? 'w-9 h-9 sm:w-10 sm:h-10 bg-canvas border-2 border-accent-primary text-accent-primary shadow-[0_0_18px_rgba(227,106,106,0.65)] scale-105'
-                        : 'w-9 h-9 sm:w-10 sm:h-10 bg-surface/90 border border-surface-border text-ink-muted/70 shadow-soft-sm'
+                        ? 'w-9 h-9 sm:w-10 sm:h-10 bg-canvas border-2 border-accent-primary text-accent-primary scale-105'
+                        : 'w-9 h-9 sm:w-10 sm:h-10 bg-white shadow-card text-ink-muted/70'
                     }`}
                   >
                     {/* Milestone Sequential Pip */}
                     <span
-                      className={`absolute -top-1.5 -right-1 font-mono text-[8px] font-bold px-1.5 py-0.2 rounded-full border transition-all duration-300 ${
+                      className={`absolute -top-1.5 -right-1 text-xs font-bold px-1.5 py-0.2 rounded-full border transition-all duration-300 ${
                         isReached
-                          ? 'bg-accent-primary text-canvas border-accent-primary shadow-[0_0_8px_rgba(227,106,106,0.8)]'
+                          ? 'bg-accent-primary text-white border-accent-primary'
                           : 'bg-surface border-surface-border text-ink-subtle'
                       }`}
                     >
@@ -426,7 +426,7 @@ export default function ExperienceTimeline() {
                   <div
                     className={`hidden sm:block absolute left-full top-1/2 -translate-y-1/2 w-2.5 sm:w-3.5 transition-all duration-300 rounded-full ${
                       isReached
-                        ? 'h-[2px] bg-accent-primary shadow-[0_0_10px_rgba(227,106,106,0.9)] opacity-100'
+                        ? 'h-[2px] bg-accent-primary opacity-100'
                         : 'h-[1.5px] bg-surface-border opacity-40'
                     }`}
                   />
@@ -436,34 +436,34 @@ export default function ExperienceTimeline() {
               {/* Right Column: Modern 3D Floating Role Card */}
               <div className="flex-1 min-w-0 pl-2 sm:pl-4 w-full">
                 <div
-                  className={`relative overflow-hidden p-5 sm:p-6.5 rounded-3xl bg-surface/50 border transition-all duration-300 shadow-soft-sm space-y-4 transform-gpu hover:-translate-y-1 ${
+                  className={`relative overflow-hidden p-5 sm:p-6.5 rounded-2xl bg-white border transition-all duration-300 space-y-4 transform-gpu hover:-translate-y-1 ${
                     isReached
-                      ? 'border-accent-primary/60 bg-surface/75'
+                      ? 'border-accent-primary/60 bg-white'
                       : 'border-surface-border group-hover:border-accent-primary/40'
                   }`}
                 >
                   {/* Subtle Radiant Top Highlight Line */}
-                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-accent-primary via-amber-400 to-accent-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-accent-primary via-surf to-accent-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                   {/* Card Header: Role & Organization */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-surface-border/60 pb-3">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {item.highlightBadge && (
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent-soft/30 text-accent-primary border border-accent-soft/50">
+                          <span className="text-sm font-bold px-2 py-0.5 rounded-full bg-accent-soft/40 text-ink-primary border border-accent-soft/50">
                             {item.highlightBadge}
                           </span>
                         )}
                         {isCurrent && (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-canvas border border-emerald-500/30 text-[10px] font-mono font-semibold text-emerald-700 dark:text-emerald-400 shadow-soft-sm">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-canvas border border-accent-soft text-sm font-semibold text-ink-primary">
                             <span className="relative flex h-2 w-2">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-surf opacity-75" />
+                              <span className="relative inline-flex rounded-full h-2 w-2 bg-surf" />
                             </span>
                             <span>Current Focus</span>
                           </span>
                         )}
-                        <span className="text-[10px] font-mono text-ink-subtle px-2 py-0.5 rounded-full bg-canvas border border-surface-border">
+                        <span className="text-sm text-ink-subtle px-2 py-0.5 rounded-full bg-canvas border border-surface-border">
                           {item.organizationType}
                         </span>
                       </div>
@@ -472,29 +472,29 @@ export default function ExperienceTimeline() {
                         {item.role}
                       </h3>
 
-                      <p className="text-xs sm:text-sm font-semibold text-accent-primaryDark flex flex-wrap items-center gap-2">
+                      <p className="text-base font-semibold text-accent-primaryDark flex flex-wrap items-center gap-2">
                         <span>{item.organization}</span>
                         <span className="text-ink-subtle hidden sm:inline">·</span>
-                        <span className="text-xs font-normal text-ink-muted flex items-center gap-1">
+                        <span className="text-sm font-normal text-ink-muted flex items-center gap-1">
                           <MapPin className="w-3.5 h-3.5 text-accent-primary" /> {item.location}
                         </span>
                       </p>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvas border border-surface-border text-xs font-mono text-ink-primary shrink-0 self-start sm:self-auto shadow-soft-sm">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvas border border-surface-border text-sm text-ink-primary shrink-0 self-start sm:self-auto">
                       <Calendar className="w-3.5 h-3.5 text-accent-primary" />
                       <span>{item.period}</span>
                     </div>
                   </div>
 
                   {/* Justified Narrative Overview */}
-                  <p className="text-xs sm:text-sm text-ink-muted text-justify [text-justify:inter-word] leading-relaxed">
+                  <p className="text-base text-ink-muted leading-relaxed">
                     {item.overview}
                   </p>
 
                   {/* Key Deliverables & Technical Accomplishments */}
                   <div className="space-y-1.5 pt-1">
-                    <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink-primary flex items-center gap-1.5">
+                    <h4 className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-accent-primary" />
                       <span>Key Deliverables &amp; Technical Accomplishments</span>
                     </h4>
@@ -502,7 +502,7 @@ export default function ExperienceTimeline() {
                       {item.achievements.map((ach, aIdx) => (
                         <li
                           key={aIdx}
-                          className="flex items-start gap-2 text-xs text-ink-muted text-justify [text-justify:inter-word] leading-relaxed"
+                          className="flex items-start gap-2 text-sm text-ink-muted leading-relaxed"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5 text-accent-primary shrink-0 mt-0.5" />
                           <span>{ach}</span>
@@ -513,14 +513,14 @@ export default function ExperienceTimeline() {
 
                   {/* Compact Micro-Badges for Tech Stack */}
                   <div className="pt-2.5 border-t border-surface-border/60 space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold text-ink-subtle uppercase tracking-wider">
+                    <span className="text-sm font-bold text-ink-subtle">
                       Technologies Utilized
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {item.techStack.map((tech, tIdx) => (
                         <span
                           key={tIdx}
-                          className="px-2 py-0.5 rounded-md bg-canvas border border-surface-border hover:border-accent-primary hover:text-accent-primary text-[10px] font-mono font-medium text-ink-primary transition-all hover:scale-105 shadow-soft-sm cursor-default"
+                          className="px-2 py-0.5 rounded-full bg-canvas border border-surface-border hover:border-accent-primary hover:text-accent-primary text-sm font-medium text-ink-primary transition-all cursor-default"
                         >
                           {tech}
                         </span>
@@ -553,12 +553,12 @@ export default function ExperienceTimeline() {
               <div
                 className={`transition-all duration-500 rounded-full ${
                   activeStep >= 3
-                    ? 'h-[2.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-gradient-to-r from-accent-primary via-accent-soft to-accent-primary shadow-[0_0_16px_rgba(227,106,106,1)] opacity-100'
+                    ? 'h-[2.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-gradient-to-r from-accent-primary via-accent-soft to-accent-primary opacity-100'
                     : 'h-[1.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-surface-border/60 border-t border-dashed border-surface-border opacity-35'
                 }`}
               />
               {activeStep >= 3 && (
-                <span className="w-2 h-2 rounded-full bg-accent-primary -ml-1 shrink-0 animate-ping shadow-[0_0_8px_rgba(227,106,106,1)]" />
+                <span className="w-2 h-2 rounded-full bg-accent-primary -ml-1 shrink-0 animate-ping" />
               )}
             </div>
 
@@ -571,14 +571,14 @@ export default function ExperienceTimeline() {
               <div
                 className={`relative flex items-center justify-center rounded-2xl transition-all duration-500 hover:scale-110 ${
                   activeStep >= 3
-                    ? 'w-9 h-9 sm:w-10 sm:h-10 bg-canvas border-2 border-accent-primary text-accent-primary shadow-[0_0_18px_rgba(227,106,106,0.65)] scale-105'
-                    : 'w-9 h-9 sm:w-10 sm:h-10 bg-surface/90 border border-surface-border text-ink-muted/70 shadow-soft-sm'
+                    ? 'w-9 h-9 sm:w-10 sm:h-10 bg-canvas border-2 border-accent-primary text-accent-primary scale-105'
+                    : 'w-9 h-9 sm:w-10 sm:h-10 bg-white shadow-card text-ink-muted/70'
                 }`}
               >
                 <span
-                  className={`absolute -top-1.5 -right-1 font-mono text-[8px] font-bold px-1.5 py-0.2 rounded-full border transition-all duration-300 ${
+                  className={`absolute -top-1.5 -right-1 text-xs font-bold px-1.5 py-0.2 rounded-full border transition-all duration-300 ${
                     activeStep >= 3
-                      ? 'bg-accent-primary text-canvas border-accent-primary shadow-[0_0_8px_rgba(227,106,106,0.8)]'
+                      ? 'bg-accent-primary text-white border-accent-primary'
                       : 'bg-surface border-surface-border text-ink-subtle'
                   }`}
                 >
@@ -596,7 +596,7 @@ export default function ExperienceTimeline() {
               <div
                 className={`hidden sm:block absolute left-full top-1/2 -translate-y-1/2 w-2.5 sm:w-3.5 transition-all duration-300 rounded-full ${
                   activeStep >= 3
-                    ? 'h-[2px] bg-accent-primary shadow-[0_0_10px_rgba(227,106,106,0.9)] opacity-100'
+                    ? 'h-[2px] bg-accent-primary opacity-100'
                     : 'h-[1.5px] bg-surface-border opacity-40'
                 }`}
               />
@@ -606,15 +606,15 @@ export default function ExperienceTimeline() {
           {/* Right Column: Station 03 Header + 2-Column Modern 3D Bento Production Showcase */}
           <div className="flex-1 min-w-0 pl-2 sm:pl-4 w-full space-y-6">
             {/* Section Lead Banner */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-surface/40 border border-surface-border/80 space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft/30 border border-accent-soft/50 text-xs font-semibold text-accent-primary">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white shadow-card space-y-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft/40 border border-accent-soft/50 text-sm font-semibold text-ink-primary">
                 <Cpu className="w-3.5 h-3.5" />
                 <span>Commercial Production Systems</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-ink-primary tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-display font-bold text-ink-primary tracking-tight">
                 Featured Production Projects
               </h3>
-              <p className="text-xs sm:text-sm text-ink-muted text-justify [text-justify:inter-word] leading-relaxed">
+              <p className="text-base text-ink-muted leading-relaxed">
                 Commercial software platforms and production-grade architectures delivered across enterprise AI SaaS, voice agent pipelines, and on-premise retail desktop ERP environments.
               </p>
             </div>
@@ -628,21 +628,21 @@ export default function ExperienceTimeline() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: pIdx * 0.1 }}
-                  className="group relative overflow-hidden p-5 sm:p-6 rounded-3xl bg-surface/50 border border-surface-border hover:border-accent-primary/60 hover:bg-surface/80 transition-all duration-300 shadow-soft-sm hover:shadow-soft-md transform-gpu hover:-translate-y-1 flex flex-col justify-between space-y-4"
+                  className="group relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-white shadow-card hover:border-accent-primary/60 hover:bg-white transition-all duration-300 hover:shadow-soft-md transform-gpu hover:-translate-y-1 flex flex-col justify-between space-y-4"
                 >
                   {/* Subtle Radiant Top Highlight Line */}
-                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-accent-primary via-amber-400 to-accent-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-accent-primary via-surf to-accent-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                   <div className="space-y-3">
                     {/* Project Header */}
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 border-b border-surface-border/60 pb-3">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-soft/30 border border-accent-soft/50 text-[10px] font-mono font-bold text-accent-primary">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-soft/40 border border-accent-soft/50 text-sm font-bold text-ink-primary">
                             <Bot className="w-3 h-3" />
                             <span>{project.stats}</span>
                           </span>
-                          <span className="text-[10px] font-mono text-ink-subtle px-2 py-0.5 rounded-full bg-canvas border border-surface-border">
+                          <span className="text-sm text-ink-subtle px-2 py-0.5 rounded-full bg-canvas border border-surface-border">
                             {project.period}
                           </span>
                         </div>
@@ -651,25 +651,25 @@ export default function ExperienceTimeline() {
                           {project.title}
                         </h4>
 
-                        <p className="text-xs font-semibold text-accent-primaryDark">
+                        <p className="text-sm font-semibold text-accent-primaryDark">
                           {project.subtitle}
                         </p>
                       </div>
 
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-canvas border border-surface-border text-[10px] font-mono font-medium text-ink-subtle shrink-0 self-start sm:self-auto shadow-soft-sm">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-canvas border border-surface-border text-sm font-medium text-ink-subtle shrink-0 self-start sm:self-auto">
                         <span className="w-1.5 h-1.5 rounded-full bg-accent-primary/70" />
                         <span>Client System</span>
                       </div>
                     </div>
 
                     {/* Justified Narrative Description */}
-                    <p className="text-xs text-ink-muted text-justify [text-justify:inter-word] leading-relaxed">
+                    <p className="text-sm text-ink-muted leading-relaxed">
                       {project.description}
                     </p>
 
                     {/* Architecture & Technical Deliverables */}
                     <div className="space-y-1 pt-1">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink-primary flex items-center gap-1.5">
+                      <span className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-accent-primary" />
                         <span>Architecture &amp; Technical Deliverables</span>
                       </span>
@@ -677,7 +677,7 @@ export default function ExperienceTimeline() {
                         {project.highlights.map((h, idx) => (
                           <li
                             key={idx}
-                            className="text-xs text-ink-muted text-justify [text-justify:inter-word] leading-relaxed flex items-start gap-2"
+                            className="text-sm text-ink-muted leading-relaxed flex items-start gap-2"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 text-accent-primary shrink-0 mt-0.5" />
                             <span>{h}</span>
@@ -689,14 +689,14 @@ export default function ExperienceTimeline() {
 
                   {/* Compact Micro-Badges for Technology Stack */}
                   <div className="pt-2.5 border-t border-surface-border/60 space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold text-ink-subtle uppercase tracking-wider">
+                    <span className="text-sm font-bold text-ink-subtle">
                       Technology Stack
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {project.tech.map((t) => (
                         <span
                           key={t}
-                          className="px-2 py-0.5 rounded-md bg-canvas border border-surface-border text-[10px] font-mono font-medium text-ink-primary hover:border-accent-primary hover:text-accent-primary transition-colors cursor-default shadow-soft-sm"
+                          className="px-2 py-0.5 rounded-full bg-canvas border border-surface-border text-sm font-medium text-ink-primary hover:border-accent-primary hover:text-accent-primary transition-colors cursor-default"
                         >
                           {t}
                         </span>
@@ -716,16 +716,16 @@ export default function ExperienceTimeline() {
             >
               {/* Touchdown Status Micro-Pill */}
               <div
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono font-medium transition-all duration-500 shadow-soft-sm ${
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-sm font-medium transition-all duration-500 ${
                   activeStep >= 4
-                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600 dark:text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
-                    : 'bg-surface/80 border-surface-border text-ink-muted'
+                    ? 'bg-accent-softLight border-accent-soft text-ink-primary'
+                    : 'bg-white border-surface-border text-ink-muted'
                 }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full transition-colors duration-300 ${
                     activeStep >= 4
-                      ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.9)] animate-pulse'
+                      ? 'bg-surf animate-pulse'
                       : 'bg-surface-border'
                   }`}
                 />
@@ -738,7 +738,7 @@ export default function ExperienceTimeline() {
               <button
                 onClick={scrollToTop}
                 type="button"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-canvas border border-surface-border hover:border-accent-primary text-xs font-semibold text-ink-primary hover:text-accent-primary transition-all shadow-soft-sm hover:scale-105 active:scale-95 cursor-pointer group/btn"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-canvas border border-surface-border hover:border-accent-primary text-sm font-semibold text-ink-primary hover:text-accent-primary transition-all active:scale-95 cursor-pointer group/btn"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-accent-primary transition-transform duration-300 group-hover/btn:-rotate-90" />
                 <span>Re-launch to Departure Pad</span>

@@ -11,6 +11,7 @@ import {
   Globe,
   Sparkles,
 } from 'lucide-react';
+import CvLink from '@/components/ui/CvLink';
 import { profileData } from '@/data/profile';
 
 const mainNavItems = [
@@ -168,21 +169,21 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-surface-border/80 bg-surface/35 backdrop-blur-sm mt-12 sm:mt-16 transition-colors">
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 space-y-4">
+    <footer className="panel on-deep mb-2 bg-deep text-deep-text sm:mb-4">
+      <div className="mx-auto w-full max-w-[1320px] space-y-6 px-5 py-10 sm:px-8 lg:px-10">
         {/* Tier 1: Identity + Visit Counter & Top Countries + Horizontal Navigation + Back to Top */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-surface-border/60">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-6 border-b border-deep-line">
           {/* Identity & Visit Counter with Top Countries Popover */}
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
               prefetch={true}
-              className="flex items-center gap-2 group text-ink-primary"
+              className="flex items-center gap-2 group text-white"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-canvas border border-surface-border text-accent-primary font-bold text-xs shadow-soft-sm group-hover:border-accent-primary transition-colors">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-accent-primary font-bold text-sm group-hover:border-accent-primary transition-colors">
                 OH
               </span>
-              <span className="font-bold text-sm tracking-tight group-hover:text-accent-primary transition-colors">
+              <span className="font-display text-xl font-bold tracking-tight group-hover:text-accent-soft transition-colors">
                 {profileData.name}
               </span>
             </Link>
@@ -198,19 +199,19 @@ export default function Footer() {
                 onClick={() => setShowGeoCard(!showGeoCard)}
                 aria-expanded={showGeoCard}
                 aria-label="View visitor analytics and top countries"
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-canvas border border-surface-border hover:border-accent-primary/60 text-[11px] font-mono text-ink-primary shadow-soft-sm transition-all cursor-pointer select-none"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-canvas border border-surface-border hover:border-accent-primary/60 text-[13px] text-ink-primary transition-all cursor-pointer select-none"
               >
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-surf opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-surf" />
                 </span>
                 <span className="text-ink-subtle">Visits:</span>
                 <span className="font-semibold text-accent-primaryDark">
                   {visitCount !== null ? visitCount.toLocaleString() : '...'}
                 </span>
                 <span className="text-ink-subtle">·</span>
-                <span className="text-xs leading-none">{visitorGeo?.flag || '🇧🇩'}</span>
-                <span className="text-[10px] text-ink-subtle font-semibold uppercase">{visitorGeo?.code || 'BD'}</span>
+                <span className="text-sm leading-none">{visitorGeo?.flag || '🇧🇩'}</span>
+                <span className="text-[13px] text-ink-subtle font-semibold">{visitorGeo?.code || 'BD'}</span>
               </button>
 
               {/* Top 3 Countries Micro-Card Popover */}
@@ -221,15 +222,15 @@ export default function Footer() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.96 }}
                     transition={{ duration: 0.16, ease: 'easeOut' }}
-                    className="absolute bottom-full left-0 mb-2.5 z-50 w-64 p-3.5 rounded-2xl bg-canvas border border-surface-border shadow-soft-md space-y-2.5 text-xs select-none pointer-events-auto"
+                    className="absolute bottom-full left-0 mb-2.5 z-50 w-64 p-3.5 rounded-2xl bg-canvas border border-surface-border shadow-soft-md space-y-2.5 text-sm select-none pointer-events-auto"
                   >
                     <div className="flex items-center justify-between pb-2 border-b border-surface-border/60">
-                      <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink-subtle">
+                      <div className="flex items-center gap-1.5 text-[13px] font-bold text-ink-subtle">
                         <Globe className="w-3 h-3 text-accent-primary" />
                         <span>Top Visitor Hubs</span>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-emerald-600 bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-ink-primary bg-accent-softLight px-1.5 py-0.5 rounded-md border border-accent-soft">
+                        <span className="w-1.5 h-1.5 rounded-full bg-surf animate-pulse" />
                         Live IP
                       </span>
                     </div>
@@ -238,12 +239,12 @@ export default function Footer() {
                     <div className="space-y-2 pt-0.5">
                       {/* Rank 1: Bangladesh */}
                       <div className="space-y-1">
-                        <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center justify-between text-sm">
                           <span className="flex items-center gap-1.5 font-medium text-ink-primary">
                             <span>🇧🇩</span>
                             <span>Bangladesh</span>
                           </span>
-                          <span className="font-mono text-[11px] font-bold text-accent-primaryDark">
+                          <span className="text-[13px] font-bold text-accent-primaryDark">
                             58.4000%
                           </span>
                         </div>
@@ -254,12 +255,12 @@ export default function Footer() {
 
                       {/* Rank 2: United States */}
                       <div className="space-y-1">
-                        <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center justify-between text-sm">
                           <span className="flex items-center gap-1.5 font-medium text-ink-primary">
                             <span>🇺🇸</span>
                             <span>United States</span>
                           </span>
-                          <span className="font-mono text-[11px] font-bold text-accent-primaryDark">
+                          <span className="text-[13px] font-bold text-accent-primaryDark">
                             24.2000%
                           </span>
                         </div>
@@ -270,12 +271,12 @@ export default function Footer() {
 
                       {/* Rank 3: Canada */}
                       <div className="space-y-1">
-                        <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center justify-between text-sm">
                           <span className="flex items-center gap-1.5 font-medium text-ink-primary">
                             <span>🇨🇦</span>
                             <span>Canada</span>
                           </span>
-                          <span className="font-mono text-[11px] font-bold text-accent-primaryDark">
+                          <span className="text-[13px] font-bold text-accent-primaryDark">
                             9.6000%
                           </span>
                         </div>
@@ -286,9 +287,9 @@ export default function Footer() {
                     </div>
 
                     {/* Detected Visitor Regional Status */}
-                    <div className="pt-2 border-t border-surface-border/60 text-[11px] text-ink-muted flex items-center justify-between">
+                    <div className="pt-2 border-t border-surface-border/60 text-[13px] text-ink-muted flex items-center justify-between">
                       <span>Your network:</span>
-                      <span className="font-semibold text-ink-primary font-mono flex items-center gap-1">
+                      <span className="font-semibold text-ink-primary flex items-center gap-1">
                         <span>{visitorGeo?.flag || '🇧🇩'}</span>
                         <span>{visitorGeo?.country || 'Bangladesh'}</span>
                       </span>
@@ -300,18 +301,18 @@ export default function Footer() {
           </div>
 
           {/* Horizontal Navigation Links with Left-to-Right Hover Line */}
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
+          <nav className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-base">
             {mainNavItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 prefetch={true}
-                className="group relative inline-block font-medium text-ink-muted hover:text-ink-primary transition-colors py-0.5"
+                className="group relative inline-block font-medium text-deep-text hover:text-white transition-colors py-1.5"
               >
                 <span className="relative">
                   {item.name}
                   {/* Left-to-right line indicator animation */}
-                  <span className="absolute -bottom-0.5 left-0 w-full h-[1.5px] bg-accent-primary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
+                  <span className="absolute -bottom-0.5 left-0 w-full h-[2px] bg-surf transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
                 </span>
               </Link>
             ))}
@@ -322,42 +323,43 @@ export default function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="group relative inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-accent-primary transition-colors py-0.5 self-end lg:self-auto cursor-pointer"
+            className="group relative inline-flex items-center gap-1.5 text-base font-semibold text-deep-text hover:text-white transition-colors py-1.5 self-end lg:self-auto cursor-pointer"
           >
             <span className="relative">
               Top
               {/* Left-to-right line indicator animation */}
-              <span className="absolute -bottom-0.5 left-0 w-full h-[1.5px] bg-accent-primary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
+              <span className="absolute -bottom-0.5 left-0 w-full h-[2px] bg-surf transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
             </span>
             <ArrowUp className="w-3 h-3 group-hover:-translate-y-0.5 transition-transform duration-200" />
           </button>
         </div>
 
         {/* Tier 2: Meta, Timezone & Inline Socials */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-muted">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm">
           {/* Copyright & Location Timezone */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-subtle text-[11px] font-mono">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span>© {new Date().getFullYear()} Obaidul Haque</span>
             <span>·</span>
             <span className="inline-flex items-center gap-1">
-              <Globe className="w-3 h-3 text-accent-primary" />
+              <Globe className="w-4 h-4 text-accent-soft" />
               <span>Dhaka, BD (UTC+06:00)</span>
             </span>
           </div>
 
           {/* Inline Social Channels with Left-to-Right Hover Line */}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-base font-medium">
+            <CvLink className="py-1.5 text-deep-text hover:text-white hover:underline" />
             <a
               href={profileData.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center gap-1 text-ink-muted hover:text-ink-primary transition-colors py-0.5"
+              className="group relative inline-flex items-center gap-1 text-deep-text hover:text-white transition-colors py-1.5"
             >
-              <Github className="w-3 h-3 text-accent-primary" />
+              <Github className="w-4 h-4 text-accent-soft" />
               <span className="relative">
                 GitHub
                 {/* Left-to-right line indicator animation */}
-                <span className="absolute -bottom-0.5 left-0 w-full h-[1.5px] bg-accent-primary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
+                <span className="absolute -bottom-0.5 left-0 w-full h-[2px] bg-surf transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
               </span>
             </a>
 
@@ -365,39 +367,39 @@ export default function Footer() {
               href={profileData.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center gap-1 text-ink-muted hover:text-ink-primary transition-colors py-0.5"
+              className="group relative inline-flex items-center gap-1 text-deep-text hover:text-white transition-colors py-1.5"
             >
-              <Linkedin className="w-3 h-3 text-accent-primary" />
+              <Linkedin className="w-4 h-4 text-accent-soft" />
               <span className="relative">
                 LinkedIn
                 {/* Left-to-right line indicator animation */}
-                <span className="absolute -bottom-0.5 left-0 w-full h-[1.5px] bg-accent-primary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
+                <span className="absolute -bottom-0.5 left-0 w-full h-[2px] bg-surf transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
               </span>
             </a>
 
             <a
               href={`mailto:${profileData.socials.email}`}
-              className="group relative inline-flex items-center gap-1 text-ink-muted hover:text-ink-primary transition-colors py-0.5"
+              className="group relative inline-flex items-center gap-1 text-deep-text hover:text-white transition-colors py-1.5"
             >
-              <Mail className="w-3 h-3 text-accent-primary" />
+              <Mail className="w-4 h-4 text-accent-soft" />
               <span className="relative">
                 Email
                 {/* Left-to-right line indicator animation */}
-                <span className="absolute -bottom-0.5 left-0 w-full h-[1.5px] bg-accent-primary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
+                <span className="absolute -bottom-0.5 left-0 w-full h-[2px] bg-surf transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
               </span>
             </a>
 
             <a
-              href={`https://wa.me/${profileData.socials.phone.replace(/[^0-9]/g, '')}`}
+              href={`https://wa.me/${profileData.socials.phoneFormatted.replace(/[^0-9]/g, '')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center gap-1 text-ink-muted hover:text-ink-primary transition-colors py-0.5"
+              className="group relative inline-flex items-center gap-1 text-deep-text hover:text-white transition-colors py-1.5"
             >
-              <Sparkles className="w-3 h-3 text-accent-primary" />
+              <Sparkles className="w-4 h-4 text-accent-soft" />
               <span className="relative">
                 WhatsApp
                 {/* Left-to-right line indicator animation */}
-                <span className="absolute -bottom-0.5 left-0 w-full h-[1.5px] bg-accent-primary transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
+                <span className="absolute -bottom-0.5 left-0 w-full h-[2px] bg-surf transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
               </span>
             </a>
           </div>

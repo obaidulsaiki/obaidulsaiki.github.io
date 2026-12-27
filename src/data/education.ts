@@ -62,7 +62,7 @@ export const educationMilestones: EducationMilestone[] = [
     institution: 'International University of Business Agriculture and Technology (IUBAT)',
     institutionShort: 'IUBAT',
     location: 'Sector-10, Uttara, Dhaka, Bangladesh',
-    period: 'January 2022 – April 2026',
+    period: 'January 2022 – January 2026',
     status: 'Completed',
     gradeOrHonors: 'CGPA 3.89 / 4.00 (144 Total Credits)',
     description:

@@ -51,7 +51,7 @@ function AerospaceRocketCraft() {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="w-2.5 rounded-full bg-gradient-to-t from-accent-primary via-amber-400 to-transparent blur-[1px] shadow-[0_0_14px_rgba(227,106,106,0.95)]"
+          className="w-2.5 rounded-full bg-gradient-to-t from-accent-primary via-surf to-transparent blur-[1px]"
         />
         {/* Ambient atmospheric heat haze */}
         <div className="absolute inset-0 w-5 h-9 -top-1 rounded-full bg-accent-soft/40 blur-sm" />
@@ -64,16 +64,16 @@ function AerospaceRocketCraft() {
         viewBox="0 0 28 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-[0_4px_14px_rgba(227,106,106,0.6)]"
+        className="drop-shadow-[0_4px_14px_rgba(0,180,216,0.6)]"
       >
         {/* Thruster Nozzle at top */}
-        <path d="M11 6 L17 6 L16 9 L12 9 Z" fill="#374151" />
+        <path d="M11 6 L17 6 L16 9 L12 9 Z" fill="#03045E" />
 
         {/* Port Stabilizer Fin */}
         <path
           d="M8 17 L2 26 C2 29 4.5 29 7 27 L8 24 Z"
-          fill="#C94E4E"
-          stroke="#FFFBF1"
+          fill="#0077B6"
+          stroke="#FFFFFF"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
@@ -81,8 +81,8 @@ function AerospaceRocketCraft() {
         {/* Starboard Stabilizer Fin */}
         <path
           d="M20 17 L26 26 C26 29 23.5 29 21 27 L20 24 Z"
-          fill="#C94E4E"
-          stroke="#FFFBF1"
+          fill="#0077B6"
+          stroke="#FFFFFF"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
@@ -90,22 +90,22 @@ function AerospaceRocketCraft() {
         {/* Main Aerodynamic Fuselage Hull pointing down */}
         <path
           d="M14 38 C17.5 30 20.5 20 20.5 9 C20.5 7 17.5 6 14 6 C10.5 6 7.5 7 7.5 9 C7.5 20 10.5 30 14 38 Z"
-          fill="#E36A6A"
-          stroke="#FFFBF1"
+          fill="#00B4D8"
+          stroke="#FFFFFF"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
 
         {/* Central Fuselage Spine Accent */}
-        <path d="M14 7 L14 34" stroke="#FFFBF1" strokeWidth="1" strokeOpacity="0.5" strokeLinecap="round" />
+        <path d="M14 7 L14 34" stroke="#FFFFFF" strokeWidth="1" strokeOpacity="0.5" strokeLinecap="round" />
 
         {/* Cockpit Window Glint */}
-        <circle cx="14" cy="15" r="3.2" fill="#FFFBF1" stroke="#C94E4E" strokeWidth="1" />
-        <circle cx="14" cy="15" r="1.8" fill="#991B1B" opacity="0.65" />
+        <circle cx="14" cy="15" r="3.2" fill="#FFFFFF" stroke="#0077B6" strokeWidth="1" />
+        <circle cx="14" cy="15" r="1.8" fill="#03045E" opacity="0.65" />
         <circle cx="15" cy="14" r="0.8" fill="#FFFFFF" />
 
         {/* Downward Nose Beacon Tip */}
-        <circle cx="14" cy="36" r="1.2" fill="#FFFBF1" />
+        <circle cx="14" cy="36" r="1.2" fill="#FFFFFF" />
       </svg>
     </div>
   );
@@ -286,7 +286,7 @@ export default function EducationTimeline() {
   });
 
   return (
-    <div className="space-y-16">
+    <div className="wrap space-y-16 pb-20 pt-[4.5rem]">
       {/* Continuous Timeline & Runway Container Wrapping Degrees, Notes & Terminal Landing Pad */}
       <div ref={timelineRef} className="relative space-y-14 -ml-2 sm:-ml-4 lg:-ml-6 xl:-ml-8 pt-2">
         {/* Lane 1: Dedicated Rocket Flight Track (Positioned Far Left into Gutter) */}
@@ -297,7 +297,7 @@ export default function EducationTimeline() {
         >
           {/* Launch Beacon Origin Indicator */}
           <div className="absolute -top-2 left-1/2 -translate-x-1/2 flex items-center justify-center">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-primary border border-canvas shadow-[0_0_10px_rgba(227,106,106,1)]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-accent-primary border border-canvas" />
           </div>
 
           {/* Guide Wire Track (Background) */}
@@ -306,7 +306,7 @@ export default function EducationTimeline() {
           {/* Glowing Drawn Plasma Trail (Scroll Driven) */}
           <motion.div
             style={{ scaleY: smoothProgress, originY: 0 }}
-            className="absolute inset-0 w-1 mx-auto bg-gradient-to-b from-accent-primary via-amber-400 to-accent-primary shadow-[0_0_14px_rgba(227,106,106,0.95)] rounded-full origin-top"
+            className="absolute inset-0 w-1 mx-auto bg-gradient-to-b from-accent-primary via-surf to-accent-primary rounded-full origin-top"
           />
 
           {/* Moving Aerodynamic Rocket Craft with Bi-Directional Flip */}
@@ -334,7 +334,7 @@ export default function EducationTimeline() {
             <span
               className={`w-3 h-3 rounded-full border-2 transition-all duration-500 ${
                 activeStep >= 5
-                  ? 'bg-emerald-500 border-canvas shadow-[0_0_12px_rgba(16,185,129,1)] scale-110'
+                  ? 'bg-surf border-canvas scale-110'
                   : 'bg-canvas border-surface-border'
               }`}
             />
@@ -352,14 +352,14 @@ export default function EducationTimeline() {
           {/* Active glowing stem line that grows downwards tracking the rocket */}
           <motion.div
             style={{ scaleY: stemProgress, originY: 0 }}
-            className="absolute inset-0 w-1 -left-[1px] bg-gradient-to-b from-accent-primary via-accent-soft to-accent-primary shadow-[0_0_12px_rgba(227,106,106,0.9)] rounded-full origin-top"
+            className="absolute inset-0 w-1 -left-[1px] bg-gradient-to-b from-accent-primary via-accent-soft to-accent-primary rounded-full origin-top"
           />
 
           {/* Terminal Stem Base Pin */}
           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 flex items-center justify-center">
             <span
               className={`w-2 h-2 rounded-full transition-all duration-500 ${
-                activeStep >= 5 ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.9)]' : 'bg-surface-border'
+                activeStep >= 5 ? 'bg-surf' : 'bg-surface-border'
               }`}
             />
           </div>
@@ -391,12 +391,12 @@ export default function EducationTimeline() {
                   <div
                     className={`transition-all duration-500 rounded-full ${
                       isReached
-                        ? 'h-[2.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-gradient-to-r from-accent-primary via-accent-soft to-accent-primary shadow-[0_0_16px_rgba(227,106,106,1)] opacity-100'
+                        ? 'h-[2.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-gradient-to-r from-accent-primary via-accent-soft to-accent-primary opacity-100'
                         : 'h-[1.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-surface-border/60 border-t border-dashed border-surface-border opacity-35'
                     }`}
                   />
                   {isReached && (
-                    <span className="w-2 h-2 rounded-full bg-accent-primary -ml-1 shrink-0 animate-ping shadow-[0_0_8px_rgba(227,106,106,1)]" />
+                    <span className="w-2 h-2 rounded-full bg-accent-primary -ml-1 shrink-0 animate-ping" />
                   )}
                 </div>
 
@@ -409,15 +409,15 @@ export default function EducationTimeline() {
                   <div
                     className={`relative flex items-center justify-center rounded-2xl transition-all duration-500 hover:scale-110 ${
                       isReached
-                        ? 'w-9 h-9 sm:w-10 sm:h-10 bg-canvas border-2 border-accent-primary text-accent-primary shadow-[0_0_18px_rgba(227,106,106,0.65)] scale-105'
-                        : 'w-9 h-9 sm:w-10 sm:h-10 bg-surface/90 border border-surface-border text-ink-muted/70 shadow-soft-sm'
+                        ? 'w-9 h-9 sm:w-10 sm:h-10 bg-canvas border-2 border-accent-primary text-accent-primary scale-105'
+                        : 'w-9 h-9 sm:w-10 sm:h-10 bg-white shadow-card text-ink-muted/70'
                     }`}
                   >
                     {/* Milestone Sequential Pip */}
                     <span
-                      className={`absolute -top-1.5 -right-1 font-mono text-[8px] font-bold px-1.5 py-0.2 rounded-full border transition-all duration-300 ${
+                      className={`absolute -top-1.5 -right-1 text-xs font-bold px-1.5 py-0.2 rounded-full border transition-all duration-300 ${
                         isReached
-                          ? 'bg-accent-primary text-canvas border-accent-primary shadow-[0_0_8px_rgba(227,106,106,0.8)]'
+                          ? 'bg-accent-primary text-white border-accent-primary'
                           : 'bg-surface border-surface-border text-ink-subtle'
                       }`}
                     >
@@ -439,7 +439,7 @@ export default function EducationTimeline() {
                   <div
                     className={`hidden sm:block absolute left-full top-1/2 -translate-y-1/2 w-2.5 sm:w-3.5 transition-all duration-300 rounded-full ${
                       isReached
-                        ? 'h-[2px] bg-accent-primary shadow-[0_0_10px_rgba(227,106,106,0.9)] opacity-100'
+                        ? 'h-[2px] bg-accent-primary opacity-100'
                         : 'h-[1.5px] bg-surface-border opacity-40'
                     }`}
                   />
@@ -449,9 +449,9 @@ export default function EducationTimeline() {
               {/* Right Column: Expanded Milestone Card with 3D Depth */}
               <div className="flex-1 min-w-0 pl-2 sm:pl-4 w-full">
                 <div
-                  className={`p-5 sm:p-7 rounded-3xl bg-surface/50 border transition-all duration-300 shadow-soft-sm space-y-4 transform-gpu hover:-translate-y-0.5 ${
+                  className={`p-5 sm:p-7 rounded-2xl bg-white border transition-all duration-300 space-y-4 transform-gpu hover:-translate-y-0.5 ${
                     isReached
-                      ? 'border-accent-primary/60 bg-surface/75'
+                      ? 'border-accent-primary/60 bg-white'
                       : 'border-surface-border group-hover:border-accent-primary/40'
                   }`}
                 >
@@ -459,11 +459,11 @@ export default function EducationTimeline() {
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-surface-border/60 pb-3.5">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent-soft/40 text-accent-primary border border-accent-soft/60">
+                        <span className="text-sm font-bold px-2.5 py-0.5 rounded-full bg-accent-soft/40 text-ink-primary border border-accent-soft/60">
                           {item.institutionShort}
                         </span>
                         {item.gradeOrHonors && (
-                          <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-canvas border border-surface-border text-ink-primary shadow-soft-sm">
+                          <span className="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-canvas border border-surface-border text-ink-primary">
                             {item.gradeOrHonors}
                           </span>
                         )}
@@ -473,30 +473,30 @@ export default function EducationTimeline() {
                         {item.degree}
                       </h3>
 
-                      <p className="text-xs sm:text-sm font-semibold text-accent-primaryDark flex flex-wrap items-center gap-2">
+                      <p className="text-base font-semibold text-accent-primaryDark flex flex-wrap items-center gap-2">
                         <span>{item.institution}</span>
                         <span className="text-ink-subtle hidden sm:inline">·</span>
-                        <span className="text-xs font-normal text-ink-muted flex items-center gap-1">
+                        <span className="text-sm font-normal text-ink-muted flex items-center gap-1">
                           <MapPin className="w-3.5 h-3.5 text-accent-primary" /> {item.location}
                         </span>
                       </p>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvas border border-surface-border text-xs font-mono text-ink-primary shrink-0 self-start sm:self-auto shadow-soft-sm">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvas border border-surface-border text-sm text-ink-primary shrink-0 self-start sm:self-auto">
                       <Calendar className="w-3.5 h-3.5 text-accent-primary" />
                       <span>{item.period}</span>
                     </div>
                   </div>
 
                   {/* Justified Description */}
-                  <p className="text-xs sm:text-sm text-ink-muted text-justify [text-justify:inter-word] leading-relaxed">
+                  <p className="text-base text-ink-muted leading-relaxed">
                     {item.description}
                   </p>
 
                   {/* Academic Highlights */}
                   {item.highlights && item.highlights.length > 0 && (
                     <div className="space-y-1.5 pt-1">
-                      <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-ink-primary flex items-center gap-1.5">
+                      <h4 className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
                         <Award className="w-3.5 h-3.5 text-accent-primary" />
                         <span>Academic Highlights</span>
                       </h4>
@@ -504,7 +504,7 @@ export default function EducationTimeline() {
                         {item.highlights.map((highlight, hIdx) => (
                           <li
                             key={hIdx}
-                            className="flex items-start gap-2 text-xs text-ink-muted text-justify [text-justify:inter-word] leading-relaxed"
+                            className="flex items-start gap-2 text-sm text-ink-muted leading-relaxed"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 text-accent-primary shrink-0 mt-0.5" />
                             <span>{highlight}</span>
@@ -518,28 +518,28 @@ export default function EducationTimeline() {
                   {isBCSE && item.thesis && item.practicum && (
                     <div className="pt-3 space-y-3.5 border-t border-surface-border/60">
                       {/* Nested Capstone Thesis */}
-                      <div className="p-4 sm:p-5 rounded-2xl bg-canvas border border-accent-soft/70 shadow-soft-sm space-y-2.5">
+                      <div className="p-4 sm:p-5 rounded-2xl bg-canvas border border-accent-soft/70 space-y-2.5">
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-surface-border/50 pb-2">
                           <div className="flex items-center gap-2">
-                            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft/40 text-accent-primary border border-accent-soft">
+                            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft/40 text-ink-primary border border-accent-soft">
                               <span className="font-bold text-sm leading-none select-none font-sans">অ</span>
                             </div>
-                            <span className="font-mono text-xs font-bold text-ink-primary">
+                            <span className="text-sm font-bold text-ink-primary">
                               {item.thesis.title}
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-primary text-canvas">
+                          <span className="text-sm font-bold px-2 py-0.5 rounded-full bg-accent-primary text-white">
                             {item.thesis.code} · {item.thesis.grade} ({item.thesis.credits})
                           </span>
                         </div>
-                        <p className="text-xs text-ink-muted text-justify [text-justify:inter-word] leading-relaxed">
+                        <p className="text-sm text-ink-muted leading-relaxed">
                           {item.thesis.description}
                         </p>
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {item.thesis.tags.map((tag, tIdx) => (
                             <span
                               key={tIdx}
-                              className="px-2.5 py-0.5 rounded-md bg-surface border border-surface-border text-[11px] font-mono text-ink-primary font-medium"
+                              className="px-2.5 py-0.5 rounded-md bg-surface border border-surface-border text-sm text-ink-primary font-medium"
                             >
                               {tag}
                             </span>
@@ -548,28 +548,28 @@ export default function EducationTimeline() {
                       </div>
 
                       {/* Nested Engineering Practicum & Practice */}
-                      <div className="p-4 sm:p-5 rounded-2xl bg-canvas border border-surface-border shadow-soft-sm space-y-2.5">
+                      <div className="p-4 sm:p-5 rounded-2xl bg-canvas border border-surface-border space-y-2.5">
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-surface-border/50 pb-2">
                           <div className="flex items-center gap-2">
-                            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface border border-surface-border text-accent-primary">
+                            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface border border-surface-border text-ink-primary">
                               <Briefcase className="w-4 h-4" />
                             </div>
-                            <span className="font-mono text-xs font-bold text-ink-primary">
+                            <span className="text-sm font-bold text-ink-primary">
                               {item.practicum.title}
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-surface border border-surface-border text-ink-primary">
+                          <span className="text-sm font-semibold px-2 py-0.5 rounded-full bg-surface border border-surface-border text-ink-primary">
                             {item.practicum.code} · {item.practicum.grade} ({item.practicum.credits})
                           </span>
                         </div>
-                        <p className="text-xs text-ink-muted text-justify [text-justify:inter-word] leading-relaxed">
+                        <p className="text-sm text-ink-muted leading-relaxed">
                           {item.practicum.description}
                         </p>
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {item.practicum.tags.map((tag, pIdx) => (
                             <span
                               key={pIdx}
-                              className="px-2.5 py-0.5 rounded-md bg-surface border border-surface-border text-[11px] font-mono text-ink-primary font-medium"
+                              className="px-2.5 py-0.5 rounded-md bg-surface border border-surface-border text-sm text-ink-primary font-medium"
                             >
                               {tag}
                             </span>
@@ -604,12 +604,12 @@ export default function EducationTimeline() {
               <div
                 className={`transition-all duration-500 rounded-full ${
                   activeStep >= 4
-                    ? 'h-[2.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-gradient-to-r from-accent-primary via-accent-soft to-accent-primary shadow-[0_0_16px_rgba(227,106,106,1)] opacity-100'
+                    ? 'h-[2.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-gradient-to-r from-accent-primary via-accent-soft to-accent-primary opacity-100'
                     : 'h-[1.5px] w-[52px] sm:w-[72px] md:w-[84px] lg:w-[96px] bg-surface-border/60 border-t border-dashed border-surface-border opacity-35'
                 }`}
               />
               {activeStep >= 4 && (
-                <span className="w-2 h-2 rounded-full bg-accent-primary -ml-1 shrink-0 animate-ping shadow-[0_0_8px_rgba(227,106,106,1)]" />
+                <span className="w-2 h-2 rounded-full bg-accent-primary -ml-1 shrink-0 animate-ping" />
               )}
             </div>
 
@@ -622,14 +622,14 @@ export default function EducationTimeline() {
               <div
                 className={`relative flex items-center justify-center rounded-2xl transition-all duration-500 hover:scale-110 ${
                   activeStep >= 4
-                    ? 'w-9 h-9 sm:w-10 sm:h-10 bg-canvas border-2 border-accent-primary text-accent-primary shadow-[0_0_18px_rgba(227,106,106,0.65)] scale-105'
-                    : 'w-9 h-9 sm:w-10 sm:h-10 bg-surface/90 border border-surface-border text-ink-muted/70 shadow-soft-sm'
+                    ? 'w-9 h-9 sm:w-10 sm:h-10 bg-canvas border-2 border-accent-primary text-accent-primary scale-105'
+                    : 'w-9 h-9 sm:w-10 sm:h-10 bg-white shadow-card text-ink-muted/70'
                 }`}
               >
                 <span
-                  className={`absolute -top-1.5 -right-1 font-mono text-[8px] font-bold px-1.5 py-0.2 rounded-full border transition-all duration-300 ${
+                  className={`absolute -top-1.5 -right-1 text-xs font-bold px-1.5 py-0.2 rounded-full border transition-all duration-300 ${
                     activeStep >= 4
-                      ? 'bg-accent-primary text-canvas border-accent-primary shadow-[0_0_8px_rgba(227,106,106,0.8)]'
+                      ? 'bg-accent-primary text-white border-accent-primary'
                       : 'bg-surface border-surface-border text-ink-subtle'
                   }`}
                 >
@@ -647,7 +647,7 @@ export default function EducationTimeline() {
               <div
                 className={`hidden sm:block absolute left-full top-1/2 -translate-y-1/2 w-2.5 sm:w-3.5 transition-all duration-300 rounded-full ${
                   activeStep >= 4
-                    ? 'h-[2px] bg-accent-primary shadow-[0_0_10px_rgba(227,106,106,0.9)] opacity-100'
+                    ? 'h-[2px] bg-accent-primary opacity-100'
                     : 'h-[1.5px] bg-surface-border opacity-40'
                 }`}
               />
@@ -657,15 +657,15 @@ export default function EducationTimeline() {
           {/* Right Column: Topic Notes Section with 3 Cards and Compact Terminal Landing Pad */}
           <div className="flex-1 min-w-0 pl-2 sm:pl-4 w-full space-y-6">
             {/* Section Header */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-surface/40 border border-surface-border/80 space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft/30 border border-accent-soft/50 text-xs font-semibold text-accent-primary">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white shadow-card space-y-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft/40 border border-accent-soft/50 text-sm font-semibold text-ink-primary">
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Academic Knowledge Repositories</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-ink-primary tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-display font-bold text-ink-primary tracking-tight">
                 Topic-Wise Academic Notes
               </h3>
-              <p className="text-xs sm:text-sm text-ink-muted text-justify [text-justify:inter-word] leading-relaxed">
+              <p className="text-base text-ink-muted leading-relaxed">
                 Curated technical notes, algorithmic paradigms, mathematical backbones, and reproducible code repositories organized topic-wise with direct access to GitHub code and Google Drive document archives.
               </p>
             </div>
@@ -682,26 +682,26 @@ export default function EducationTimeline() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.35, delay: nIdx * 0.08 }}
-                    className="group h-full p-4 sm:p-4.5 rounded-2xl sm:rounded-3xl bg-surface/50 border border-surface-border hover:border-accent-primary/60 hover:bg-surface/80 transition-all duration-300 shadow-soft-sm flex flex-col justify-between space-y-3 transform-gpu hover:-translate-y-0.5"
+                    className="group h-full p-4 sm:p-4.5 rounded-2xl sm:rounded-2xl bg-white shadow-card hover:border-accent-primary/60 hover:bg-white transition-all duration-300 flex flex-col justify-between space-y-3 transform-gpu hover:-translate-y-0.5"
                   >
                     <div className="space-y-2.5">
                       {/* Card Header & Badge */}
                       <div className="flex items-center justify-between gap-2 border-b border-surface-border/60 pb-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-canvas border border-surface-border text-accent-primary group-hover:scale-105 group-hover:border-accent-primary transition-all shadow-soft-sm">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-canvas border border-surface-border text-accent-primary group-hover:scale-105 group-hover:border-accent-primary transition-all">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <span className="text-[9px] uppercase tracking-wider font-mono font-bold px-2 py-0.5 rounded-full bg-canvas border border-surface-border text-ink-subtle">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-canvas border border-surface-border text-ink-subtle">
                           {note.category}
                         </span>
                       </div>
 
                       {/* Title */}
-                      <h4 className="text-sm sm:text-base font-bold text-ink-primary group-hover:text-accent-primary transition-colors leading-snug">
+                      <h4 className="text-base font-bold text-ink-primary group-hover:text-accent-primary transition-colors leading-snug">
                         {note.topic}
                       </h4>
 
                       {/* Justified Description */}
-                      <p className="text-xs text-ink-muted text-justify [text-justify:inter-word] leading-relaxed line-clamp-3">
+                      <p className="text-sm text-ink-muted leading-relaxed line-clamp-3">
                         {note.description}
                       </p>
 
@@ -711,7 +711,7 @@ export default function EducationTimeline() {
                           {note.keyConcepts.slice(0, 3).map((concept, cIdx) => (
                             <span
                               key={cIdx}
-                              className="px-2 py-0.5 rounded-md bg-canvas border border-surface-border text-[10px] font-mono text-ink-primary"
+                              className="px-2 py-0.5 rounded-full bg-canvas border border-surface-border text-sm text-ink-primary"
                             >
                               {concept}
                             </span>
@@ -727,7 +727,7 @@ export default function EducationTimeline() {
                           href={note.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/link flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-canvas border border-surface-border hover:border-accent-primary text-xs font-semibold text-ink-primary hover:text-accent-primary transition-all shadow-soft-sm w-full"
+                          className="group/link flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-canvas border border-surface-border hover:border-accent-primary text-sm font-semibold text-ink-primary hover:text-accent-primary transition-all w-full"
                         >
                           <Github className="w-3.5 h-3.5 text-accent-primary" />
                           <span className="relative">
@@ -741,7 +741,7 @@ export default function EducationTimeline() {
                           href={note.driveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/link flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-canvas border border-surface-border hover:border-accent-primary text-xs font-semibold text-ink-primary hover:text-accent-primary transition-all shadow-soft-sm w-full"
+                          className="group/link flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-canvas border border-surface-border hover:border-accent-primary text-sm font-semibold text-ink-primary hover:text-accent-primary transition-all w-full"
                         >
                           <HardDrive className="w-3.5 h-3.5 text-accent-primary" />
                           <span className="relative">
@@ -766,16 +766,16 @@ export default function EducationTimeline() {
             >
               {/* Touchdown Status Micro-Pill */}
               <div
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono font-medium transition-all duration-500 shadow-soft-sm ${
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-sm font-medium transition-all duration-500 ${
                   activeStep >= 5
-                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600 dark:text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
-                    : 'bg-surface/80 border-surface-border text-ink-muted'
+                    ? 'bg-accent-softLight border-accent-soft text-ink-primary'
+                    : 'bg-white border-surface-border text-ink-muted'
                 }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full transition-colors duration-300 ${
                     activeStep >= 5
-                      ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.9)] animate-pulse'
+                      ? 'bg-surf animate-pulse'
                       : 'bg-surface-border'
                   }`}
                 />
@@ -788,7 +788,7 @@ export default function EducationTimeline() {
               <button
                 onClick={scrollToTop}
                 type="button"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-canvas border border-surface-border hover:border-accent-primary text-xs font-semibold text-ink-primary hover:text-accent-primary transition-all shadow-soft-sm hover:scale-105 active:scale-95 cursor-pointer group/btn"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-canvas border border-surface-border hover:border-accent-primary text-sm font-semibold text-ink-primary hover:text-accent-primary transition-all active:scale-95 cursor-pointer group/btn"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-accent-primary transition-transform duration-300 group-hover/btn:-rotate-90" />
                 <span>Re-launch to Departure Pad</span>

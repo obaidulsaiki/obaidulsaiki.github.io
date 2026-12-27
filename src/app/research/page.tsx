@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
@@ -12,7 +12,8 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-import { researchPublications, publicationOverviewStats } from '@/data/research';
+import { describeRank, researchPublications, publicationOverviewStats } from '@/data/research';
+import { researchAreas } from '@/data/researchAreas';
 import PublicationCard from '@/components/research/PublicationCard';
 import AuthorLeaderboard, { getAuthorRelationship } from '@/components/research/AuthorLeaderboard';
 import ResearchFilterToolbar, { FilterState } from '@/components/research/ResearchFilterToolbar';
@@ -26,8 +27,20 @@ export default function ResearchPage() {
     publisher: 'all',
     level: 'all',
     author: null,
+    firstAuthorOnly: false,
     collaboratorRole: 'all',
   });
+
+  // Links such as /research/?area=signals or /research/?first=1 open a filtered list.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const area = researchAreas.find((item) => item.id === params.get('area'));
+    setFilters((prev) => ({
+      ...prev,
+      domain: area?.category ?? prev.domain,
+      firstAuthorOnly: params.get('first') === '1',
+    }));
+  }, []);
 
   const [currentPage, setCurrentPage] = useState<number>(1);
   const PAGE_SIZE = 10;
@@ -57,6 +70,8 @@ export default function ResearchPage() {
           paper.publisher,
           paper.category,
           paper.level,
+          describeRank(paper),
+          ...(paper.metrics ?? []).map((metric) => `${metric.label} ${metric.value}`),
           paper.status,
           paper.year.toString(),
           paper.pid || '',
@@ -114,6 +129,10 @@ export default function ResearchPage() {
         if (!authorMatch) return false;
       }
 
+      if (filters.firstAuthorOnly && paper.authorPosition !== '1st Author') {
+        return false;
+      }
+
       // 8. Collaborator Relationship Role filter
       if (filters.collaboratorRole !== 'all') {
         const matchesRole = paper.authorList.some((author) => {
@@ -141,6 +160,7 @@ export default function ResearchPage() {
       publisher: 'all',
       level: 'all',
       author: null,
+      firstAuthorOnly: false,
       collaboratorRole: 'all',
     });
     setCurrentPage(1);
@@ -174,7 +194,9 @@ export default function ResearchPage() {
   };
 
   return (
-    <div className="space-y-12 py-4 w-full max-w-7xl mx-auto">
+    <>
+      <h1 className="sr-only">Research Publications</h1>
+      <div className="wrap space-y-14 pb-20 pt-8">
       {/* 1. Header & Command Filter Toolbar */}
       <ResearchFilterToolbar
         filters={filters}
@@ -186,27 +208,27 @@ export default function ResearchPage() {
       />
 
       {/* 2. Publication Metrics Overview Banner */}
-      <div className="p-6 sm:p-7 rounded-3xl bg-surface/50 border border-surface-border shadow-soft-sm grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <div className="p-6 sm:p-7 rounded-2xl bg-white shadow-card grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-accent-primary">
             <BookOpen className="w-4 h-4" />
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider">Total Papers</span>
+            <span className="text-sm font-bold">Total Papers</span>
           </div>
-          <p className="text-2xl sm:text-3xl font-extrabold text-ink-primary">
+          <p className="text-2xl sm:text-3xl font-bold text-ink-primary">
             {publicationOverviewStats.totalPapers}
           </p>
-          <p className="text-[11px] font-mono text-ink-muted">ACM · IEEE · Springer Nature</p>
+          <p className="text-sm text-ink-muted">ACM · IEEE · Springer Nature</p>
         </div>
 
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-accent-primary">
             <Award className="w-4 h-4" />
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider">Lead &amp; Core Authorship</span>
+            <span className="text-sm font-bold">Lead &amp; Core Authorship</span>
           </div>
-          <p className="text-2xl sm:text-3xl font-extrabold text-ink-primary">
+          <p className="text-2xl sm:text-3xl font-bold text-ink-primary">
             {publicationOverviewStats.primaryContributorCount}/{publicationOverviewStats.totalPapers}
           </p>
-          <p className="text-[11px] font-mono text-ink-muted">
+          <p className="text-sm text-ink-muted">
             {publicationOverviewStats.firstAuthorCount} 1st Author · {publicationOverviewStats.primaryContributorCount} Core Lead (60%+)
           </p>
         </div>
@@ -214,13 +236,13 @@ export default function ResearchPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-accent-primary">
             <Sparkles className="w-4 h-4" />
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider">Published &amp; Presented</span>
+            <span className="text-sm font-bold">Published &amp; Presented</span>
           </div>
-          <p className="text-2xl sm:text-3xl font-extrabold text-ink-primary">
+          <p className="text-2xl sm:text-3xl font-bold text-ink-primary">
             {parseInt(publicationOverviewStats.publishedCount) +
               parseInt(publicationOverviewStats.presentedCount)}
           </p>
-          <p className="text-[11px] font-mono text-ink-muted">
+          <p className="text-sm text-ink-muted">
             {publicationOverviewStats.publishedCount} Published · {publicationOverviewStats.presentedCount} Presented
           </p>
         </div>
@@ -228,28 +250,28 @@ export default function ResearchPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-accent-primary">
             <Layers className="w-4 h-4" />
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider">Under Review</span>
+            <span className="text-sm font-bold">Under Review</span>
           </div>
-          <p className="text-2xl sm:text-3xl font-extrabold text-ink-primary">
+          <p className="text-2xl sm:text-3xl font-bold text-ink-primary">
             {publicationOverviewStats.underReviewCount}
           </p>
-          <p className="text-[11px] font-mono text-ink-muted">Discover Neuroscience (Q2)</p>
+          <p className="text-sm text-ink-muted">Discover Neuroscience (Q2 journal)</p>
         </div>
       </div>
 
       {/* 3. Flattened & Compacted Publication Cards List with Strict 10-per-Page Pagination */}
-      <section id="papers-ledger" className="space-y-4 scroll-mt-24">
+      <section id="papers-ledger" className="mx-auto max-w-[940px] space-y-4 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-border/60 pb-3">
           <div className="flex items-center gap-2">
-            <h2 className="text-xl sm:text-2xl font-bold text-ink-primary tracking-tight">
+            <h2 className="title-lg">
               Research Publication Ledger
             </h2>
-            <span className="text-xs font-mono font-normal text-ink-subtle">
+            <span className="text-sm font-normal text-ink-subtle">
               ({filteredPapers.length} results)
             </span>
           </div>
 
-          <div className="text-xs font-mono text-ink-muted">
+          <div className="text-sm text-ink-muted">
             Showing{' '}
             <span className="text-accent-primary font-bold">
               {filteredPapers.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}
@@ -263,22 +285,22 @@ export default function ResearchPage() {
         </div>
 
         {filteredPapers.length === 0 ? (
-          <div className="p-10 rounded-3xl bg-surface/40 border border-surface-border text-center space-y-3">
+          <div className="p-10 rounded-2xl bg-white shadow-card text-center space-y-3">
             <FileQuestion className="w-8 h-8 text-accent-primary mx-auto" />
             <h3 className="text-base font-bold text-ink-primary">No matching publications found</h3>
-            <p className="text-xs text-ink-muted max-w-md mx-auto">
+            <p className="text-sm text-ink-muted max-w-md mx-auto">
               No papers matched your current filter criteria. Try clearing some filters or searching for broader terms.
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
-              className="px-4 py-2 rounded-full bg-accent-primary hover:bg-accent-primaryDark text-canvas text-xs font-semibold shadow-soft-sm transition-all cursor-pointer"
+              className="px-4 py-2 rounded-full bg-accent-primary hover:bg-accent-primaryDark text-white text-sm font-semibold transition-all cursor-pointer"
             >
               Reset All Filters
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-5">
             {paginatedPapers.map((paper, index) => (
               <PublicationCard
                 key={paper.id}
@@ -293,7 +315,7 @@ export default function ResearchPage() {
         {/* Strict 10-per-Page Numbered Pagination Navigation */}
         {totalPages > 1 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-surface-border/60">
-            <span className="text-xs font-mono text-ink-muted text-center sm:text-left">
+            <span className="text-sm text-ink-muted text-center sm:text-left">
               Page <span className="font-bold text-ink-primary">{currentPage}</span> of{' '}
               <span className="font-bold text-ink-primary">{totalPages}</span> (10 papers / page)
             </span>
@@ -304,7 +326,7 @@ export default function ResearchPage() {
                 type="button"
                 disabled={currentPage === 1}
                 onClick={() => goToPage(currentPage - 1)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-surface-border bg-canvas text-xs font-semibold text-ink-primary hover:border-accent-primary hover:text-accent-primary disabled:opacity-35 disabled:pointer-events-none transition-all shadow-soft-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-surface-border bg-canvas text-sm font-semibold text-ink-primary hover:border-accent-primary hover:text-accent-primary disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
@@ -318,9 +340,9 @@ export default function ResearchPage() {
                     key={pageNum}
                     type="button"
                     onClick={() => goToPage(pageNum)}
-                    className={`w-8 h-8 rounded-xl font-mono text-xs font-bold transition-all shadow-soft-sm cursor-pointer ${
+                    className={`w-8 h-8 rounded-xl text-sm font-bold transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-accent-primary text-canvas border border-accent-primary shadow-[0_0_12px_rgba(227,106,106,0.4)] scale-105'
+                        ? 'bg-accent-primary text-white border border-accent-primary scale-105'
                         : 'bg-canvas border border-surface-border text-ink-muted hover:border-accent-primary hover:text-ink-primary'
                     }`}
                   >
@@ -334,7 +356,7 @@ export default function ResearchPage() {
                 type="button"
                 disabled={currentPage === totalPages}
                 onClick={() => goToPage(currentPage + 1)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-surface-border bg-canvas text-xs font-semibold text-ink-primary hover:border-accent-primary hover:text-accent-primary disabled:opacity-35 disabled:pointer-events-none transition-all shadow-soft-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-surface-border bg-canvas text-sm font-semibold text-ink-primary hover:border-accent-primary hover:text-accent-primary disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -356,27 +378,28 @@ export default function ResearchPage() {
       />
 
       {/* 5. Navigation Footer Card */}
-      <div className="pt-8 border-t border-surface-border/80 flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-3xl bg-surface/40 border border-surface-border shadow-soft-sm">
+      <div className="pt-8 border-t border-surface-border/80 flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-2xl bg-white shadow-card">
         <div className="space-y-1 text-center sm:text-left">
-          <span className="text-xs font-semibold text-accent-primary uppercase tracking-wider">
+          <span className="text-sm font-semibold text-accent-primary">
             Next Section
           </span>
           <h4 className="text-base font-bold text-ink-primary">
             Explore Extracurricular &amp; Leadership
           </h4>
-          <p className="text-xs text-ink-muted text-justify sm:text-left [text-justify:inter-word]">
+          <p className="text-sm text-ink-muted sm:text-left">
             Discover competitive programming contest records, student leadership, and community organizing initiatives.
           </p>
         </div>
         <Link
           href="/extracurricular/"
           prefetch={true}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-primary hover:bg-accent-primaryDark text-canvas font-medium text-sm transition-all duration-200 shadow-soft-sm hover:scale-105 active:scale-95 shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-primary hover:bg-accent-primaryDark text-white font-medium text-sm transition-all duration-200 active:scale-95 shrink-0"
         >
           <span>View Extracurricular</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
