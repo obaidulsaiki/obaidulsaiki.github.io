@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Bot, Check, Lock } from 'lucide-react';
+import SystemMap from '@/components/ui/SystemMap';
 import { featuredProjects, openSourceProjects } from '@/data/experience';
 
 
@@ -29,6 +30,9 @@ export default function FeaturedProjects() {
             <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h3>
             <p className="mt-1 text-lg font-semibold">{project.subtitle}</p>
             <p className="mt-4 text-ink-secondary">{project.description}</p>
+            <div className="mt-6">
+              <SystemMap projectId={project.id} />
+            </div>
             <ul className="mt-5 space-y-2">
               {project.facts.map((fact) => (
                 <li key={fact} className="flex gap-2.5">

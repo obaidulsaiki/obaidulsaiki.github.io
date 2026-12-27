@@ -37,6 +37,7 @@ export interface ProfileData {
     phoneFormatted: string;
     website: string;
     scholar: string;
+    orcid: string;
   };
 }
 
@@ -98,6 +99,7 @@ export const profileData: ProfileData = {
     phone: '01883440377',
     phoneFormatted: '+880 1883-440377',
     website: 'https://obaidulhaque.me',
-    scholar: 'https://scholar.google.com/citations?view_op=search_authors&mauthors=Obaidul+Haque',
+    scholar: 'https://scholar.google.com/citations?user=6Lv0Xn4AAAAJ&hl=en',
+    orcid: 'https://orcid.org/0009-0008-6808-8877',
   },
 };

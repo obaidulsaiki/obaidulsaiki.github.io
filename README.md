@@ -10,7 +10,7 @@ Personal portfolio and academic research website of **Obaidul Haque**, AI Engine
 
 ## Technical Skills & Expertise
 
-The portfolio documents 35 specialized skills, models, languages, and frameworks categorized across 5 core domains from [`src/data/skills.ts`](file:///d:/Projects/obaidulsaiki.github.io/src/data/skills.ts):
+The portfolio documents 35 specialized skills, models, languages, and frameworks categorized across 5 core domains from [`src/data/skills.ts`](src/data/skills.ts):
 
 ### 1. AI, Models & Deep Learning Frameworks
 
@@ -78,10 +78,10 @@ The portfolio documents 35 specialized skills, models, languages, and frameworks
 
 The portfolio's interactive skills showcase is implemented via:
 
-- **Data Source** ([`src/data/skills.ts`](file:///d:/Projects/obaidulsaiki.github.io/src/data/skills.ts)): Defines the `SkillItem` interface, color palettes, and full skill registry.
-- **Brand SVG Icons** ([`src/components/icons/TechIcons.tsx`](file:///d:/Projects/obaidulsaiki.github.io/src/components/icons/TechIcons.tsx)): Custom branded vector icons for each technology (PyTorch, Mamba, BanglaBERT, Spring, Docker, etc.).
-- **Interactive Filtering** ([`src/components/animations/MotionPrimitives.tsx`](file:///d:/Projects/obaidulsaiki.github.io/src/components/animations/MotionPrimitives.tsx)): `SlidingFilterTabs` with magnetic hover pills and animated active pills.
-- **Modular Cards** ([`src/components/home/SkillCard.tsx`](file:///d:/Projects/obaidulsaiki.github.io/src/components/home/SkillCard.tsx)): Displays individual skills with experience pills, proficiency badges, icon color coding, and hover elevation.
+- **Data Source** ([`src/data/skills.ts`](src/data/skills.ts)): Defines the `SkillItem` interface, color palettes, and full skill registry.
+- **Brand SVG Icons** ([`src/components/icons/TechIcons.tsx`](src/components/icons/TechIcons.tsx)): Custom branded vector icons for each technology (PyTorch, Mamba, BanglaBERT, Spring, Docker, etc.).
+- **Interactive Filtering** ([`src/components/animations/MotionPrimitives.tsx`](src/components/animations/MotionPrimitives.tsx)): `SlidingFilterTabs` with magnetic hover pills and animated active pills.
+- **Modular Cards** ([`src/components/home/SkillCard.tsx`](src/components/home/SkillCard.tsx)): Displays individual skills with experience pills, proficiency badges, icon color coding, and hover elevation.
 
 ---
 
@@ -101,7 +101,7 @@ The portfolio's interactive skills showcase is implemented via:
 
 ## Interactive Travel Map Engine ("I Travelled")
 
-The portfolio features a custom-built, high-performance vector cartography engine on the `/hobby` route ([`src/components/hobby/TravelMapSection.tsx`](file:///d:/Projects/obaidulsaiki.github.io/src/components/hobby/TravelMapSection.tsx)), engineered with direct DOM manipulation to maintain continuous 60fps gesture response without React state churn.
+The portfolio features a custom-built, high-performance vector cartography engine on the `/hobby` route ([`src/components/hobby/TravelMapSection.tsx`](src/components/hobby/TravelMapSection.tsx)), engineered with direct DOM manipulation to maintain continuous 60fps gesture response without React state churn.
 
 ### 1. Architectural Principles & Specifications
 
@@ -234,7 +234,7 @@ During development, 5 core **AI Agent Skills & Frameworks** are used by coding a
 5. **`graphify`** — Codebase knowledge graph, community detection, and architectural queries
 
 > [!NOTE]
-> Tooling directories (`.agents/`, `.zoo/`, `.planning/`, `graphify-out/`, and `skills-lock.json`) are intentionally included in [`.gitignore`](file:///d:/Projects/obaidulsaiki.github.io/.gitignore) (and untracked from Git). This keeps the public portfolio repository lightweight and clean while preserving complete AI agent configurations locally on disk.
+> Tooling directories (`.agents/`, `.zoo/`, `.planning/`, `graphify-out/`, and `skills-lock.json`) are intentionally included in [`.gitignore`](.gitignore) (and untracked from Git). This keeps the public portfolio repository lightweight and clean while preserving complete AI agent configurations locally on disk.
 
 ---
 
@@ -255,7 +255,7 @@ During development, 5 core **AI Agent Skills & Frameworks** are used by coding a
 #### 1. `gravitas` — Engineering Reliability Runtime
 
 - **Role**: Model-agnostic engineering reliability runtime that prevents regressions, hallucinations, and unverified assumptions.
-- **Locked Reference** ([`skills-lock.json`](file:///d:/Projects/obaidulsaiki.github.io/skills-lock.json)):
+- **Locked Reference** (`skills-lock.json`):
   - Source: `udaysharmadev/Gravitas` (GitHub)
   - Hash: `5d80d2ba5e74b151cff1ce9b4d1409019b22939154d82a938ad280554c447695`
 - **The 6 Invariants Enforced**:
@@ -314,7 +314,7 @@ During development, 5 core **AI Agent Skills & Frameworks** are used by coding a
   - `graphify-out/graph.json`: Machine-readable node and edge graph for GraphRAG queries.
   - `graphify-out/graph.html`: Interactive, searchable visual graph of codebase communities.
   - `graphify-out/GRAPH_REPORT.md`: Comprehensive markdown architecture summary.
-- **Automated Rule** ([`.agents/rules/graphify.md`](file:///d:/Projects/obaidulsaiki.github.io/.agents/rules/graphify.md)):
+- **Automated Rule** (`.agents/rules/graphify.md`):
   - Mandates consulting the graph first before broad file grep/searches.
   - Automatically runs `graphify update .` after code edits (AST-only, zero LLM API cost).
 - **Key CLI Commands**:
@@ -412,7 +412,7 @@ coderabbit review --diff
 
 #### Step 7: Verify Git Exclusions
 
-Confirm that [`.gitignore`](file:///d:/Projects/obaidulsaiki.github.io/.gitignore) keeps all agent tooling local so it is never pushed to GitHub Pages:
+Confirm that [`.gitignore`](.gitignore) keeps all agent tooling local so it is never pushed to GitHub Pages:
 
 ```gitignore
 # Graphify & AI tooling / non-portfolio workspace files
@@ -443,7 +443,7 @@ obaidulsaiki.github.io/
 │   │   ├── education/page.tsx  # Timeline, CGPA 3.89, coursework & transcript
 │   │   ├── experience/page.tsx # Full Stack AI Developer & Frontend roles
 │   │   ├── extracurricular/page.tsx # Competitive programming & leadership
-│   │   ├── hobby/page.tsx      # Acoustic soundscapes, street photography, chess
+│   │   ├── hobby/page.tsx      # Travel map, anime, manga, manhwa & films
 │   │   ├── research/page.tsx   # 27 papers, DOI links, publication filters
 │   │   ├── layout.tsx          # Root HTML layout with Navbar & Footer
 │   │   ├── not-found.tsx       # 404 custom error page
@@ -476,7 +476,7 @@ obaidulsaiki.github.io/
 │       ├── education.ts         # Degree specs, semesters, grades, and courses
 │       ├── experience.ts        # Saask Task & AKS Global roles, featured apps
 │       ├── extracurricular.ts   # Codeforces/LeetCode metrics, leadership roles
-│       ├── hobbies.ts           # Acoustic tracks, street photography galleries
+│       ├── hobbies.ts           # Anime, manga, manhwa & film lists
 │       ├── profile.ts           # Core profile data, bio, stats, and socials
 │       ├── research.ts          # 27 publications, DOI links, publication stats
 │       ├── skills.ts            # Detailed skill taxonomy, brand colors, icons
@@ -534,3 +534,5 @@ If you ever fork or re-create this repository on GitHub:
 - **Website**: [https://obaidulhaque.me](https://obaidulhaque.me)
 - **GitHub**: [github.com/obaidulsaiki](https://github.com/obaidulsaiki)
 - **LinkedIn**: [linkedin.com/in/obaidul-haque47](https://www.linkedin.com/in/obaidul-haque47/)
+- **Google Scholar**: [Obaidul Haque](https://scholar.google.com/citations?user=6Lv0Xn4AAAAJ&hl=en)
+- **ORCID**: [0009-0008-6808-8877](https://orcid.org/0009-0008-6808-8877)

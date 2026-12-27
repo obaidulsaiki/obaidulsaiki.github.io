@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
@@ -8,42 +8,57 @@ import {
   Sparkles,
   Layers,
   ArrowRight,
+  ArrowUpRight,
   FileQuestion,
   ChevronLeft,
   ChevronRight,
+  Download,
 } from 'lucide-react';
+import { profileData } from '@/data/profile';
 import { describeRank, researchPublications, publicationOverviewStats } from '@/data/research';
-import { researchAreas } from '@/data/researchAreas';
 import PublicationCard from '@/components/research/PublicationCard';
 import AuthorLeaderboard, { getAuthorRelationship } from '@/components/research/AuthorLeaderboard';
+import PageHeader from '@/components/ui/PageHeader';
+import { bibtexCitation } from '@/lib/citations';
+import { defaultFilters, readFilters, sortOptions, sortPapers, writeFilters, type SortId } from '@/lib/researchFilters';
 import ResearchFilterToolbar, { FilterState } from '@/components/research/ResearchFilterToolbar';
 
 export default function ResearchPage() {
-  const [filters, setFilters] = useState<FilterState>({
-    searchQuery: '',
-    status: 'all',
-    type: 'all',
-    domain: 'all',
-    publisher: 'all',
-    level: 'all',
-    author: null,
-    firstAuthorOnly: false,
-    collaboratorRole: 'all',
-  });
+  const [filters, setFilters] = useState<FilterState>(defaultFilters);
+  const [sort, setSort] = useState<SortId>('default');
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [linkedPaper, setLinkedPaper] = useState<string | null>(null);
+  const [hasReadLink, setHasReadLink] = useState(false);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const PAGE_SIZE = 10;
 
-  // Links such as /research/?area=signals or /research/?first=1 open a filtered list.
+  // Links such as /research/?area=signals open a filtered list, and /research/?paper=... opens one paper.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const area = researchAreas.find((item) => item.id === params.get('area'));
-    setFilters((prev) => ({
-      ...prev,
-      domain: area?.category ?? prev.domain,
-      firstAuthorOnly: params.get('first') === '1',
-    }));
+    const paperIndex = researchPublications.findIndex((paper) => paper.id === params.get('paper'));
+    if (paperIndex >= 0) {
+      setLinkedPaper(researchPublications[paperIndex].id);
+      setCurrentPage(Math.floor(paperIndex / PAGE_SIZE) + 1);
+    } else {
+      const link = readFilters(params);
+      setFilters(link.filters);
+      setSort(link.sort);
+    }
+    setHasReadLink(true);
   }, []);
 
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const PAGE_SIZE = 10;
+  // Keep the address in step with the list, so it can be copied and shared.
+  useEffect(() => {
+    if (!hasReadLink) return;
+    const params = writeFilters(filters, sort);
+    if (linkedPaper) params.set('paper', linkedPaper);
+    const query = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+  }, [filters, sort, linkedPaper, hasReadLink]);
+
+  useEffect(() => {
+    if (linkedPaper) document.getElementById(linkedPaper)?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [linkedPaper]);
 
   const availableDomains = useMemo(() => {
     const set = new Set<string>();
@@ -53,7 +68,7 @@ export default function ResearchPage() {
 
   // Smart multi-field filter
   const filteredPapers = useMemo(() => {
-    return researchPublications.filter((paper) => {
+    const matches = researchPublications.filter((paper) => {
       // 1. Multi-term Smart Search Query filter (matches title, authors, authorList, abstract, keywords, tags, venue, publisher, category, level, year, PID)
       if (filters.searchQuery.trim() !== '') {
         const query = filters.searchQuery.toLowerCase().trim();
@@ -144,36 +159,23 @@ export default function ResearchPage() {
 
       return true;
     });
-  }, [filters]);
+    return sortPapers(matches, sort);
+  }, [filters, sort]);
 
   const handleFilterChange = (updater: (prev: FilterState) => FilterState) => {
     setFilters(updater);
     setCurrentPage(1);
+    setLinkedPaper(null);
   };
 
-  const handleResetFilters = () => {
-    setFilters({
-      searchQuery: '',
-      status: 'all',
-      type: 'all',
-      domain: 'all',
-      publisher: 'all',
-      level: 'all',
-      author: null,
-      firstAuthorOnly: false,
-      collaboratorRole: 'all',
-    });
-    setCurrentPage(1);
-  };
+  const handleResetFilters = () => handleFilterChange(() => defaultFilters);
 
   const handleAuthorClick = (authorName: string) => {
-    setFilters((prev) => ({
+    handleFilterChange((prev) => ({
       ...prev,
       author: prev.author === authorName ? null : authorName,
     }));
-    setCurrentPage(1);
-    // Scroll smoothly to filter toolbar
-    window.scrollTo({ top: 380, behavior: 'smooth' });
+    toolbarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   // Strictly 10 papers per pagination page
@@ -182,6 +184,15 @@ export default function ResearchPage() {
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE
   );
+
+  const downloadBibtex = () => {
+    const file = new Blob([`${filteredPapers.map(bibtexCitation).join('\n\n')}\n`], { type: 'text/plain;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = 'obaidul-haque-papers.bib';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
 
   const goToPage = (page: number) => {
     setCurrentPage(page);
@@ -195,19 +206,25 @@ export default function ResearchPage() {
 
   return (
     <>
-      <h1 className="sr-only">Research Publications</h1>
-      <div className="wrap space-y-14 pb-20 pt-8">
-      {/* 1. Header & Command Filter Toolbar */}
-      <ResearchFilterToolbar
-        filters={filters}
-        onChange={handleFilterChange}
-        onReset={handleResetFilters}
-        totalCount={researchPublications.length}
-        filteredCount={filteredPapers.length}
-        availableDomains={availableDomains}
-      />
-
-      {/* 2. Publication Metrics Overview Banner */}
+      <PageHeader
+        title="Research Publications"
+        intro={`${publicationOverviewStats.totalPapers} papers on medical imaging, biomedical signals and Bangla language, with ACM, IEEE and Springer Nature.`}
+        sections={[
+          ['Papers', 'papers-ledger'],
+          ['Co-authors', 'co-authors'],
+        ]}
+      >
+        {[
+          { label: 'Google Scholar', href: profileData.socials.scholar },
+          { label: 'ORCID', href: profileData.socials.orcid },
+        ].map(({ label, href }) => (
+          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[44px]">
+            {label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        ))}
+      </PageHeader>
+      <div className="wrap space-y-10 pb-20 pt-4 sm:space-y-12">
+      {/* 1. Publication Metrics Overview Banner */}
       <div className="p-6 sm:p-7 rounded-2xl bg-white shadow-card grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-accent-primary">
@@ -259,6 +276,18 @@ export default function ResearchPage() {
         </div>
       </div>
 
+      {/* 2. Command Filter Toolbar */}
+      <div ref={toolbarRef}>
+      <ResearchFilterToolbar
+        filters={filters}
+        onChange={handleFilterChange}
+        onReset={handleResetFilters}
+        totalCount={researchPublications.length}
+        filteredCount={filteredPapers.length}
+        availableDomains={availableDomains}
+      />
+      </div>
+
       {/* 3. Flattened & Compacted Publication Cards List with Strict 10-per-Page Pagination */}
       <section id="papers-ledger" className="mx-auto max-w-[940px] space-y-4 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-border/60 pb-3">
@@ -284,6 +313,37 @@ export default function ResearchPage() {
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <label className="flex items-center gap-2 text-[15px] font-semibold">
+            Sort by
+            <select
+              value={sort}
+              onChange={(e) => {
+                setSort(e.target.value as SortId);
+                setCurrentPage(1);
+                setLinkedPaper(null);
+              }}
+              className="min-h-[44px] cursor-pointer rounded-full border border-surface-border bg-white px-4 font-medium outline-none focus:border-accent-primary"
+            >
+              {sortOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {filteredPapers.length > 0 && (
+            <button
+              type="button"
+              onClick={downloadBibtex}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-surface px-4 text-[15px] font-semibold transition-colors hover:bg-surface-hover"
+            >
+              <Download className="h-4 w-4 text-accent-primary" aria-hidden="true" />
+              Download BibTeX ({filteredPapers.length})
+            </button>
+          )}
+        </div>
+
         {filteredPapers.length === 0 ? (
           <div className="p-10 rounded-2xl bg-white shadow-card text-center space-y-3">
             <FileQuestion className="w-8 h-8 text-accent-primary mx-auto" />
@@ -306,6 +366,7 @@ export default function ResearchPage() {
                 key={paper.id}
                 paper={paper}
                 index={index}
+                isLinked={paper.id === linkedPaper}
                 onAuthorClick={handleAuthorClick}
               />
             ))}
@@ -372,8 +433,8 @@ export default function ResearchPage() {
         selectedAuthor={filters.author}
         searchQuery={filters.searchQuery}
         onSelectAuthor={(author) => {
-          setFilters((prev) => ({ ...prev, author }));
-          setCurrentPage(1);
+          handleFilterChange((prev) => ({ ...prev, author }));
+          toolbarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
       />
 

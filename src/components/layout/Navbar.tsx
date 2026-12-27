@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, LayoutGroup, MotionConfig } from 'framer-motion';
 import { Menu, X, Sparkles } from 'lucide-react';
+import ThemeToggle from '@/components/layout/ThemeToggle';
+import SiteSearch from '@/components/layout/SiteSearch';
 import { MagneticPull } from '@/components/animations/MotionPrimitives';
 import { openContactWithBunny, triggerBunnyHello } from '@/components/common/BunnyPageFlip';
 
@@ -58,7 +60,7 @@ export default function Navbar() {
   return (
     <MotionConfig reducedMotion="user">
     <header className="pointer-events-none sticky top-0 z-50 w-full px-2 pt-2 sm:px-4 sm:pt-3">
-      <div className="pointer-events-auto mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-3 rounded-full bg-white/85 pl-3 pr-3 shadow-bar backdrop-blur-xl sm:pl-4">
+      <div className="pointer-events-auto mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-2 rounded-full sm:gap-3 bg-white/85 pl-3 pr-3 shadow-bar backdrop-blur-xl sm:pl-4">
         {/* Brand / Logo */}
         <MagneticPull strength={0.18}>
           <Link
@@ -101,7 +103,7 @@ export default function Navbar() {
                     onMouseEnter={() => setHoveredHref(item.href)}
                     onFocus={() => setHoveredHref(item.href)}
                     onBlur={() => setHoveredHref(null)}
-                    className={`relative block whitespace-nowrap px-3 xl:px-4 py-2 text-[15px] font-medium rounded-full transition-colors duration-150 select-none ${
+                    className={`relative block whitespace-nowrap px-1.5 xl:px-3.5 py-2 text-[14.5px] xl:text-[15px] font-medium rounded-full transition-colors duration-150 select-none ${
                       active
                         ? 'text-ink-primary font-semibold'
                         : 'text-ink-muted hover:text-ink-primary'
@@ -138,7 +140,9 @@ export default function Navbar() {
         </LayoutGroup>
 
         {/* Action Button & Mobile Toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <SiteSearch />
+          <ThemeToggle />
           <MagneticPull strength={0.24} className="hidden sm:inline-flex">
             <Link
               href="/contact/"

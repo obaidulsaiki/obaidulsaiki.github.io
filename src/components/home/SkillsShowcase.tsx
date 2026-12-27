@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Wrench, Sparkles, Filter } from 'lucide-react';
 import { skillsData, skillCategories } from '@/data/skills';
@@ -11,13 +11,19 @@ export default function SkillsShowcase() {
   // Default to AI, Models and Frameworks on Home to anchor primary identity
   const [selectedCategory, setSelectedCategory] = useState<string>('ai-models-tools');
 
+  // Search results link to /?tools=backend#tools and so on.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('tools');
+    if (skillCategories.some((category) => category.id === wanted)) setSelectedCategory(wanted!);
+  }, []);
+
   const filteredSkills =
     selectedCategory === 'all'
       ? skillsData
       : skillsData.filter((skill) => skill.category === selectedCategory);
 
   return (
-    <section className="wrap space-y-7 py-20 sm:py-28">
+    <section id="tools" className="wrap space-y-7 py-20 sm:py-28">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-1">
         <div className="space-y-1.5">
@@ -54,7 +60,7 @@ export default function SkillsShowcase() {
       />
 
       {/* Robust Animated Skills Grid */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={selectedCategory}
           initial={{ opacity: 0, y: 8, scale: 0.99 }}

@@ -1,8 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
-  // The site has one light theme. 'class' keeps stray `dark:` variants from
-  // switching on by themselves for visitors whose system is in dark mode.
+  // Light is the default. ThemeToggle adds the class for visitors who choose dark.
   darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -14,24 +13,24 @@ const config: Config = {
       colors: {
         // Brand palette: Molten Lava #780000, Brick Red #C1121F, Papaya Whip #FDF0D5,
         // Deep Space Blue #003049, Steel Blue #669BBC.
-        // Every other value here is a lighter or in-between shade of those five.
+        // Colours that change between light and dark are variables, set in globals.css.
         canvas: {
-          DEFAULT: '#FFFBF4',
-          50: '#FFFFFF',
-          100: '#FFFBF4',
-          200: '#FEF6E6',
+          DEFAULT: 'rgb(var(--canvas) / <alpha-value>)',
+          50: 'rgb(var(--canvas-50) / <alpha-value>)',
+          100: 'rgb(var(--canvas) / <alpha-value>)',
+          200: 'rgb(var(--canvas-200) / <alpha-value>)',
         },
         surface: {
-          DEFAULT: '#FDF0D5',
-          hover: '#F8E3BB',
-          border: '#EFE0C2',
-          muted: '#FEF5E4',
+          DEFAULT: 'rgb(var(--surface) / <alpha-value>)',
+          hover: 'rgb(var(--surface-hover) / <alpha-value>)',
+          border: 'rgb(var(--surface-border) / <alpha-value>)',
+          muted: 'rgb(var(--surface-muted) / <alpha-value>)',
         },
         // Steel Blue, for large fields and shapes. Too light for small text.
         surf: '#669BBC',
         accent: {
           soft: '#B5CEDD',
-          softLight: '#FDF0D5',
+          softLight: 'rgb(var(--accent-wash) / <alpha-value>)',
           primary: '#C1121F',
           primaryDark: '#780000',
         },
@@ -42,11 +41,23 @@ const config: Config = {
           text: '#FDF0D5',
         },
         ink: {
-          primary: '#003049',
-          secondary: '#1C4560',
-          muted: '#3E5A6C',
-          subtle: '#4F6676',
+          primary: 'rgb(var(--ink) / <alpha-value>)',
+          secondary: 'rgb(var(--ink-secondary) / <alpha-value>)',
+          muted: 'rgb(var(--ink-muted) / <alpha-value>)',
+          subtle: 'rgb(var(--ink-subtle) / <alpha-value>)',
         },
+      },
+      // As backgrounds, these need other dark values than they do as text.
+      backgroundColor: {
+        white: 'rgb(var(--card) / <alpha-value>)',
+        surf: 'rgb(var(--fill-surf) / <alpha-value>)',
+        accent: { soft: 'rgb(var(--fill-soft) / <alpha-value>)' },
+        ink: { primary: 'rgb(var(--fill-ink) / <alpha-value>)' },
+      },
+      textColor: {
+        // Only used on dark buttons, in both themes.
+        canvas: '#FFFBF4',
+        accent: { primary: 'rgb(var(--accent-text) / <alpha-value>)', primaryDark: 'rgb(var(--accent-text-strong) / <alpha-value>)' },
       },
       fontFamily: {
         sans: ['var(--font-body)', 'system-ui', 'sans-serif'],

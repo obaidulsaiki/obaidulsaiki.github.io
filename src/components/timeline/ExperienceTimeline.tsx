@@ -271,7 +271,7 @@ export default function ExperienceTimeline() {
   });
 
   return (
-    <div className="wrap space-y-16 pb-20 pt-4">
+    <div className="wrap space-y-16 pb-20 pt-14">
       {/* Continuous Runway Container Wrapping Roles, Commercial Deliverables & Terminal Landing Pad */}
       <div ref={timelineRef} className="relative space-y-14 -ml-2 sm:-ml-4 lg:-ml-6 xl:-ml-8 pt-2">
         {/* Lane 1: Dedicated Rocket Flight Track (Positioned Far Left into Gutter) */}
@@ -358,7 +358,8 @@ export default function ExperienceTimeline() {
           return (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
+              id={index === 0 ? 'roles' : undefined}
+              initial={{ y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.1 }}
@@ -535,7 +536,8 @@ export default function ExperienceTimeline() {
 
         {/* 2. Station 03: Featured Production Projects (Commercial Deliverables) */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          id="client-projects"
+          initial={{ y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -624,7 +626,7 @@ export default function ExperienceTimeline() {
               {featuredProjects.map((project, pIdx) => (
                 <motion.div
                   key={project.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: pIdx * 0.1 }}

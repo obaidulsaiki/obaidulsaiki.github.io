@@ -21,6 +21,7 @@ import {
   RotateCcw,
   ArrowUp,
 } from 'lucide-react';
+import SystemMap from '@/components/ui/SystemMap';
 import { educationMilestones, topicNotes } from '@/data/education';
 
 const topicIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -173,7 +174,10 @@ export default function EducationTimeline() {
         endScroll = Math.max(150, timelineTop + timelineRef.current.offsetHeight - windowHeight * 0.7);
       }
 
-      const progress = Math.max(0, Math.min(1, currentScroll / endScroll));
+      // The rocket waits on its pad until the timeline comes into view.
+      const timelineTop = timelineRef.current.getBoundingClientRect().top + window.scrollY;
+      const startScroll = Math.max(0, timelineTop - windowHeight * 0.6);
+      const progress = Math.max(0, Math.min(1, (currentScroll - startScroll) / Math.max(1, endScroll - startScroll)));
       rawProgress.set(progress);
     };
 
@@ -373,7 +377,8 @@ export default function EducationTimeline() {
           return (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
+              id={item.id}
+              initial={{ y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.1 }}
@@ -532,6 +537,8 @@ export default function EducationTimeline() {
                             {item.thesis.code} · {item.thesis.grade} ({item.thesis.credits})
                           </span>
                         </div>
+                        <div className="grid gap-x-6 gap-y-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
+                        <div className="space-y-3">
                         <p className="text-sm text-ink-muted leading-relaxed">
                           {item.thesis.description}
                         </p>
@@ -544,6 +551,9 @@ export default function EducationTimeline() {
                               {tag}
                             </span>
                           ))}
+                        </div>
+                        </div>
+                        <SystemMap projectId="thesis" />
                         </div>
                       </div>
 
@@ -562,6 +572,8 @@ export default function EducationTimeline() {
                             {item.practicum.code} · {item.practicum.grade} ({item.practicum.credits})
                           </span>
                         </div>
+                        <div className="grid gap-x-6 gap-y-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
+                        <div className="space-y-3">
                         <p className="text-sm text-ink-muted leading-relaxed">
                           {item.practicum.description}
                         </p>
@@ -575,6 +587,9 @@ export default function EducationTimeline() {
                             </span>
                           ))}
                         </div>
+                        </div>
+                        <SystemMap projectId="edumaster" />
+                        </div>
                       </div>
                     </div>
                   )}
@@ -586,7 +601,8 @@ export default function EducationTimeline() {
 
         {/* 2. Topic-Wise Academic Notes (Station 04) with Touchdown Landing Pad */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          id="notes"
+          initial={{ y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
@@ -678,7 +694,7 @@ export default function EducationTimeline() {
                 return (
                   <motion.div
                     key={note.id}
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.35, delay: nIdx * 0.08 }}

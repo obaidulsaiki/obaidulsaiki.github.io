@@ -8,6 +8,7 @@ import {
   Check,
   Copy,
   FileText,
+  Fingerprint,
   FlaskConical,
   Github,
   GraduationCap,
@@ -68,6 +69,14 @@ const TRACKS: Record<
 
 const field =
   'w-full rounded-xl border-[1.5px] border-surface-border bg-white px-4 py-3 text-base text-ink-primary transition placeholder:text-ink-subtle/80 hover:border-ink-subtle focus:border-accent-primary focus:outline-none focus:ring-4 focus:ring-accent-primary/10';
+
+/** True when the text holds something I can reply to: an email, a phone number or a profile link. */
+function isReachable(contact: string) {
+  const hasEmail = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(contact);
+  const hasLink = /(https?:\/\/|www\.)\S+\.\S+|[\w-]+(\.[\w-]+)+\/\S+/i.test(contact);
+  const hasPhone = /\+?\d(?:[\s().-]*\d){6,}/.test(contact);
+  return hasEmail || hasLink || hasPhone;
+}
 
 function Label({
   htmlFor,
@@ -221,6 +230,10 @@ Inquiry Type: ${activeReason}`;
       setErrorMessage('Please enter your email or contact info so I can reply to you.');
       return;
     }
+    if (!isReachable(senderContact)) {
+      setErrorMessage('Please check your contact info. Enter a full email address, a phone number or a profile link.');
+      return;
+    }
     if (!messageBody.trim()) {
       setErrorMessage('Please write a brief message or describe your inquiry.');
       return;
@@ -283,6 +296,7 @@ Inquiry Type: ${activeReason}`;
     { name: 'LinkedIn', href: profileData.socials.linkedin, icon: Linkedin },
     { name: 'GitHub', href: profileData.socials.github, icon: Github },
     { name: 'Google Scholar', href: profileData.socials.scholar, icon: GraduationCap },
+    { name: 'ORCID', href: profileData.socials.orcid, icon: Fingerprint },
     { name: 'View my CV (PDF)', href: profileData.cvUrl, icon: FileText },
   ];
 
@@ -347,7 +361,7 @@ Inquiry Type: ${activeReason}`;
               </div>
             </dl>
 
-            <ul className="mt-5 grid grid-cols-2 gap-2">
+            <ul className="mt-5 grid grid-cols-2 gap-2 [&>li:last-child:nth-child(odd)]:col-span-2">
               {profiles.map(({ name, href, icon: Icon }) => (
                 <li key={name}>
                   <a

@@ -11,6 +11,7 @@ import {
   Copy,
   Database,
   ExternalLink,
+  Link2,
   MapPin,
   Quote,
   Sparkles,
@@ -22,6 +23,8 @@ import { apaCitation, bibtexCitation, citationText, ieeeCitation } from '@/lib/c
 interface Props {
   paper: ResearchPublication;
   index: number;
+  /** True when the visitor followed a link to this paper. */
+  isLinked?: boolean;
   onAuthorClick?: (author: string) => void;
 }
 
@@ -29,15 +32,15 @@ type CitationFormat = 'apa' | 'ieee' | 'bibtex';
 
 const statusStyles: Record<ResearchPublication['status'], { label: string; classes: string }> = {
   published: { label: 'Published', classes: 'bg-deep text-white' },
-  presented: { label: 'Presented', classes: 'bg-[#B5CEDD] text-ink-primary' },
-  accepted: { label: 'Accepted', classes: 'bg-[#B5CEDD] text-ink-primary' },
-  'under review': { label: 'Under Review', classes: 'bg-[#FDF0D5] text-ink-primary' },
-  submitted: { label: 'Submitted / Running', classes: 'bg-[#FDF0D5] text-ink-primary' },
+  presented: { label: 'Presented', classes: 'bg-accent-soft text-ink-primary' },
+  accepted: { label: 'Accepted', classes: 'bg-accent-soft text-ink-primary' },
+  'under review': { label: 'Under Review', classes: 'bg-surface text-ink-primary' },
+  submitted: { label: 'Submitted / Running', classes: 'bg-surface text-ink-primary' },
   working: { label: 'Working Draft', classes: 'bg-surface-muted text-ink-primary' },
 };
 
 const action =
-  'inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-surface px-4 text-[15px] font-semibold text-ink-primary transition-colors hover:bg-surface-hover md:min-h-[36px]';
+  'inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-surface px-3 text-[15px] font-semibold text-ink-primary transition-colors hover:bg-surface-hover sm:px-4 md:min-h-[36px]';
 
 /** Where the paper, or its journal, can be found, plus the journal's own figures. */
 function IndexedBox({ paper }: { paper: ResearchPublication }) {
@@ -77,9 +80,16 @@ function IndexedBox({ paper }: { paper: ResearchPublication }) {
   );
 }
 
-export default function PublicationCard({ paper, index, onAuthorClick }: Props) {
+export default function PublicationCard({ paper, index, isLinked, onAuthorClick }: Props) {
   const [openPanel, setOpenPanel] = useState<'cite' | 'abstract' | null>(null);
   const [copiedFormat, setCopiedFormat] = useState<CitationFormat | null>(null);
+
+  const [copiedLink, setCopiedLink] = useState(false);
+  const copyLink = () => {
+    navigator.clipboard.writeText(`${window.location.origin}/research/?paper=${paper.id}`);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 1800);
+  };
 
   const status = statusStyles[paper.status];
   const isPublished = paper.status === 'published';
@@ -111,10 +121,13 @@ export default function PublicationCard({ paper, index, onAuthorClick }: Props) 
 
   return (
     <motion.article
+      id={paper.id}
       initial={{ y: 14 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.3) }}
-      className="group rounded-3xl bg-white p-2.5 shadow-card transition-shadow duration-300 hover:shadow-card-hover"
+      className={`group rounded-3xl bg-white p-2.5 shadow-card transition-shadow duration-300 hover:shadow-card-hover ${
+        isLinked ? 'outline outline-[3px] outline-accent-primary' : ''
+      }`}
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:gap-5">
         <div className="flex min-w-0 flex-1 flex-col gap-4 md:flex-row md:gap-5">
@@ -124,6 +137,7 @@ export default function PublicationCard({ paper, index, onAuthorClick }: Props) 
           />
 
           <div className="flex min-w-0 flex-1 flex-col px-2 pb-1 md:px-0 md:py-1.5">
+            <div className="flex items-start justify-between gap-2">
             <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] font-semibold">
               <span className={`rounded-full px-3 py-0.5 ${status.classes}`}>{status.label}</span>
               {describeRank(paper)}
@@ -132,6 +146,21 @@ export default function PublicationCard({ paper, index, onAuthorClick }: Props) 
                 {paper.contributionShare === '60%+' && ', 60%+ core contribution'}
               </span>
             </p>
+            <button
+              type="button"
+              onClick={copyLink}
+              aria-label="Copy a link to this paper"
+              title={copiedLink ? 'Link copied' : 'Copy a link to this paper'}
+              className="-my-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-subtle transition-colors hover:bg-surface hover:text-ink-primary"
+            >
+              {copiedLink ? (
+                <Check className="h-[18px] w-[18px] text-accent-primary" strokeWidth={3} aria-hidden="true" />
+              ) : (
+                <Link2 className="h-[18px] w-[18px]" aria-hidden="true" />
+              )}
+              <span className="sr-only" aria-live="polite">{copiedLink && 'Link copied'}</span>
+            </button>
+            </div>
 
             <h3 className="mt-2 font-display text-xl font-bold leading-[1.2] tracking-tight">{paper.title}</h3>
 
@@ -187,7 +216,7 @@ export default function PublicationCard({ paper, index, onAuthorClick }: Props) 
                   rel="noopener noreferrer"
                   className={
                     isPublished
-                      ? 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-accent-primary px-4 text-[15px] font-semibold text-white transition-colors hover:bg-accent-primaryDark md:min-h-[36px]'
+                      ? 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-accent-primary px-3 text-[15px] sm:px-4 font-semibold text-white transition-colors hover:bg-accent-primaryDark md:min-h-[36px]'
                       : action
                   }
                 >

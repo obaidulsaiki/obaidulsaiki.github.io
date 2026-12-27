@@ -34,7 +34,7 @@ export const experienceData: ExperienceItem[] = [
     organizationType: 'SaaS & AI Integration',
     location: 'Remote, Canada',
     period: 'March 2026 – August 2026',
-    status: 'Current',
+    status: 'Completed',
     highlightBadge: 'AI SaaS & Full Stack',
     overview:
       'Engineered full-stack SaaS production architectures for the SAASk platform, building an intelligent real-time AI Voice Assistant pipeline and fine-tuning domain-specific LLM architectures to deliver intelligent enterprise workflow automation.',

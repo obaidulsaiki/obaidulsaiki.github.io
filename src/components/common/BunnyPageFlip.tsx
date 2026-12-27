@@ -98,7 +98,7 @@ export default function BunnyPageFlip() {
   const isPulling = phase === 'flip' || phase === 'reveal';
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[99999] overflow-hidden select-none">
+    <div className="theme-light fixed inset-0 pointer-events-none z-[99999] overflow-hidden select-none">
       <AnimatePresence mode="wait">
         {isActive && (
           <motion.div

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Crown, Filter, ChevronDown, ChevronUp } from 'lucide-react';
+import CoAuthorMap from '@/components/research/CoAuthorMap';
 import { ResearchPublication } from '@/data/research';
 
 interface Props {
@@ -218,7 +219,7 @@ export default function AuthorLeaderboard({
   if (authorStats.length === 0) return null;
 
   return (
-    <section className="space-y-6 pt-6 border-t border-surface-border/80">
+    <section id="co-authors" className="space-y-6 pt-6 border-t border-surface-border/80">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-surface-border/60 pb-4">
         <div className="space-y-1">
@@ -245,6 +246,8 @@ export default function AuthorLeaderboard({
           </button>
         )}
       </div>
+
+      <CoAuthorMap papers={papers} selectedAuthor={selectedAuthor} onSelectAuthor={onSelectAuthor} />
 
       {/* Collaborator Role Filter Tabs */}
       <div className="space-y-2">
@@ -305,7 +308,7 @@ export default function AuthorLeaderboard({
           return (
             <motion.div
               key={author.name}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.4) }}
@@ -348,7 +351,7 @@ export default function AuthorLeaderboard({
 
                   {/* King Crown or Collaborator Tag */}
                   {isKing ? (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-accent-softLight via-accent-soft to-accent-softLight border border-surf text-ink-primary text-sm font-bold animate-pulse">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-accent-softLight via-accent-soft to-accent-softLight dark:bg-none dark:bg-accent-soft border border-surf text-ink-primary text-sm font-bold animate-pulse">
                       <Crown className="w-4 h-4 text-ink-primary fill-surf" />
                       <span>KING Lead</span>
                     </div>

@@ -20,6 +20,7 @@ import {
   Users,
 } from 'lucide-react';
 import NextPage from '@/components/ui/NextPage';
+import PageHeader from '@/components/ui/PageHeader';
 import {
   basisExecutiveSpotlight,
   conferenceCertificateInfo,
@@ -121,14 +122,24 @@ function CertificateLink({ href, label, className = 'btn-outline' }: { href: str
 export default function ExtracurricularPage() {
   return (
     <>
-      <h1 className="sr-only">Extracurricular &amp; Leadership</h1>
+      <PageHeader
+        title="Extracurricular & Leadership"
+        intro="Teaching, student events and programming contests alongside my degree."
+        sections={[
+          ['Mentorship', 'mentorship'],
+          ['Student forum', 'student-forum'],
+          ['Competitive programming', 'competitive-programming'],
+          ['Certificates', 'certificates'],
+          ['Campus activities', 'campus'],
+        ]}
+      />
 
-      <div className="wrap space-y-24 pb-20 pt-10 sm:pt-14">
+      <div className="wrap space-y-20 pb-20 pt-8 sm:space-y-24">
         {/* 1. Academic mentorship */}
-        <section>
+        <section id="mentorship">
           <SectionTitle icon={GraduationCap} title="Academic Mentorship at IUBAT" note="Summer 2023" />
           <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
-            <div className="rise flex flex-col justify-between gap-8 rounded-3xl bg-accent-soft p-7 sm:p-10 lg:col-span-6">
+            <div className="rise flex flex-col justify-between gap-8 rounded-3xl bg-surface p-7 sm:p-10 lg:col-span-6">
               <div>
                 <h3 className="font-display text-3xl font-bold leading-tight tracking-tight">
                   English &amp; C++ Academic Mentor
@@ -164,7 +175,7 @@ export default function ExtracurricularPage() {
         </section>
 
         {/* 2. BASIS Student Forum */}
-        <section>
+        <section id="student-forum">
           <SectionTitle icon={Building2} title={basisExecutiveSpotlight.title} note={basisExecutiveSpotlight.period} />
           <div className="rounded-3xl bg-surface p-5 sm:p-10">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -198,7 +209,7 @@ export default function ExtracurricularPage() {
       </div>
 
       {/* 3. Competitive programming */}
-      <section className="panel on-deep bg-deep text-deep-text">
+      <section id="competitive-programming" className="panel on-deep bg-deep text-deep-text">
         <div className="mx-auto w-full max-w-[1320px] px-4 py-14 sm:px-8 sm:py-24 lg:px-10">
           <h2 className="title-lg flex items-start gap-4 text-white">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-deep-raised text-accent-soft">
@@ -209,15 +220,13 @@ export default function ExtracurricularPage() {
           <p className="mt-4 text-lg">Codeforces · LeetCode · HackerRank · VJudge</p>
 
           <ul className="mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {platformProfiles.map((profile, index) => (
+            {platformProfiles.map((profile) => (
               <li key={profile.platform}>
                 <a
                   href={profile.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group flex h-full flex-col justify-between gap-7 rounded-2xl p-5 transition-colors sm:p-7 ${
-                    index === 0 ? 'bg-surf text-ink-primary' : 'bg-deep-raised text-white hover:bg-deep-line'
-                  }`}
+                  className="group flex h-full flex-col justify-between gap-7 rounded-2xl bg-deep-raised p-5 text-white transition-colors hover:bg-deep-line sm:p-7"
                 >
                   <span className="flex items-center justify-between gap-2 text-lg font-semibold">
                     {profile.platform}
@@ -302,7 +311,7 @@ export default function ExtracurricularPage() {
 
       <div className="wrap space-y-24 pb-20 pt-20">
         {/* 4. Training and 5. conference certificates */}
-        <section>
+        <section id="certificates">
           <SectionTitle icon={Award} title="Professional Training & Certifications" />
           <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
             {extracurricularActivities.map((activity) => (
@@ -328,7 +337,7 @@ export default function ExtracurricularPage() {
               </article>
             ))}
 
-            <article className="rise flex flex-col rounded-3xl bg-surf p-7 sm:p-10 lg:col-span-5">
+            <article className="rise flex flex-col rounded-3xl bg-surface p-7 sm:p-10 lg:col-span-5">
               <h3 className="font-display text-3xl font-bold leading-tight tracking-tight">
                 {conferenceCertificateInfo.title}
               </h3>
@@ -353,7 +362,7 @@ export default function ExtracurricularPage() {
         </section>
 
         {/* 6. Other campus activities */}
-        <section>
+        <section id="campus">
           <SectionTitle icon={Layers} title="Other Campus Activities & Involvements" />
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-6">
             {otherCampusActivities.map((activity, index) => {

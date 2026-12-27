@@ -1,12 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   Briefcase,
+  Fingerprint,
   Github,
   GraduationCap,
   Linkedin,
@@ -15,16 +15,15 @@ import {
   Microscope,
 } from 'lucide-react';
 import { MagneticPull } from '@/components/animations/MotionPrimitives';
+import ScanPortrait from '@/components/home/ScanPortrait';
+import CountUp from '@/components/ui/CountUp';
 import CvLink from '@/components/ui/CvLink';
 import { profileData, type HeroStatItem } from '@/data/profile';
 
-const statStyles: Record<
-  HeroStatItem['id'],
-  { icon: React.ComponentType<{ className?: string }>; tile: string; badge: string }
-> = {
-  papers: { icon: BookOpen, tile: 'bg-surf text-ink-primary lg:col-span-4', badge: 'bg-white/90 text-ink-primary' },
-  experience: { icon: Briefcase, tile: 'bg-accent-soft text-ink-primary lg:col-span-4', badge: 'bg-white/90 text-ink-primary' },
-  cgpa: { icon: GraduationCap, tile: 'on-deep bg-deep text-white lg:col-span-4', badge: 'bg-white/15 text-white' },
+const statIcons: Record<HeroStatItem['id'], React.ComponentType<{ className?: string }>> = {
+  papers: BookOpen,
+  experience: Briefcase,
+  cgpa: GraduationCap,
 };
 
 const profiles = [
@@ -32,6 +31,7 @@ const profiles = [
   { name: 'LinkedIn', href: profileData.socials.linkedin, icon: Linkedin },
   { name: 'Email', href: `mailto:${profileData.socials.email}`, icon: Mail },
   { name: 'Google Scholar', href: profileData.socials.scholar, icon: GraduationCap },
+  { name: 'ORCID', href: profileData.socials.orcid, icon: Fingerprint },
 ];
 
 export default function Hero() {
@@ -95,15 +95,7 @@ export default function Hero() {
         {/* The portrait looks to the left, so it sits on the right and faces the text. */}
         <div className="relative order-first w-full pr-3 sm:pr-5 md:order-none md:ml-auto md:max-w-[500px]">
           <div aria-hidden="true" className="absolute bottom-0 left-3 right-0 top-3 translate-y-3 rounded-3xl bg-surf sm:left-5 sm:top-5 sm:translate-y-5" />
-          <div className="group relative aspect-[8/7] overflow-hidden sm:aspect-[3/2] md:aspect-[4/5] rounded-3xl bg-[#B5CEDD] lg:aspect-[5/6]">
-            <Image
-              src="/images/portrait.webp"
-              alt="Portrait of Obaidul Haque in glasses and a light blue shirt"
-              fill
-              priority
-              sizes="(min-width: 768px) 480px, 100vw"
-              className="object-cover object-[50%_14%] transition-transform duration-700 group-hover:scale-[1.04]"
-            />
+          <ScanPortrait>
             <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-white/90 py-2.5 pl-4 pr-2.5 backdrop-blur-md">
               <p className="flex items-center gap-1.5 text-[15px] font-semibold leading-tight">
                 <MapPin className="h-4 w-4 shrink-0 text-accent-primary" aria-hidden="true" />
@@ -113,30 +105,30 @@ export default function Hero() {
                 {profileData.universityShort}
               </p>
             </div>
-          </div>
+          </ScanPortrait>
         </div>
       </div>
 
-      <ul className="mt-14 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-4 lg:grid-cols-12">
+      <ul className="card mt-14 grid divide-y divide-surface-border overflow-hidden sm:mt-16 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         {profileData.stats.map((stat) => {
-          const { icon: Icon, tile, badge } = statStyles[stat.id];
+          const Icon = statIcons[stat.id];
           return (
-            <li key={stat.id} className={`rounded-2xl ${tile} ${stat.id === 'papers' ? 'sm:col-span-2' : ''}`}>
-              <Link href={stat.href} className="group flex h-full flex-col justify-between gap-6 p-6 sm:p-7">
+            <li key={stat.id}>
+              <Link href={stat.href} className="group flex h-full flex-col justify-between gap-4 p-6 transition-colors hover:bg-surface-muted sm:gap-6 sm:p-8">
                 <span className="flex items-start justify-between gap-4">
-                  <span className="whitespace-nowrap font-display text-[2.75rem] font-bold leading-none tracking-tight xl:text-5xl">{stat.value}</span>
+                  <span className="whitespace-nowrap font-display text-[2.75rem] font-bold leading-none tracking-tight xl:text-5xl"><CountUp text={stat.value} /></span>
                   <ArrowUpRight
-                    className="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    className="h-6 w-6 shrink-0 text-accent-primary transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </span>
                 <span>
                   <span className="flex items-center gap-2 text-lg font-semibold">
-                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" /> {stat.label}
+                    <Icon className="h-5 w-5 shrink-0 text-accent-primary" aria-hidden="true" /> {stat.label}
                   </span>
                   <span className="mt-3 flex flex-wrap gap-2">
                     {stat.badges.map((item) => (
-                      <span key={item.text} className={`rounded-full px-3 py-1 text-sm font-semibold ${badge}`}>
+                      <span key={item.text} className="rounded-full bg-surface px-3 py-1 text-sm font-semibold">
                         {item.text}
                       </span>
                     ))}

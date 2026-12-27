@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { Search, X, Filter, RotateCcw, ArrowRight, Layers } from 'lucide-react';
+import React, { useState } from 'react';
+import { Search, X, RotateCcw, ArrowRight, ChevronDown, Layers, SlidersHorizontal } from 'lucide-react';
 import { ResearchPublication } from '@/data/research';
 
 export interface FilterState {
@@ -42,6 +42,12 @@ export default function ResearchFilterToolbar({
 
   const publishers = ['all', 'IEEE', 'ACM', 'Springer Nature'];
   const levels = ['all', 'Q1', 'Q2', 'A', 'B', 'C'];
+
+  // On phones the detailed filters stay folded, so the papers are close to the top.
+  const [showFilters, setShowFilters] = useState(false);
+  const activeCount = [filters.status, filters.type, filters.domain, filters.publisher, filters.level, filters.collaboratorRole].filter(
+    (value) => value !== 'all'
+  ).length;
 
   const isFiltered =
     filters.searchQuery.trim() !== '' ||
@@ -110,6 +116,20 @@ export default function ResearchFilterToolbar({
           </div>
         </div>
 
+        <button
+          type="button"
+          onClick={() => setShowFilters(!showFilters)}
+          aria-expanded={showFilters}
+          aria-controls="paper-filters"
+          className="flex min-h-[44px] w-full items-center gap-2 rounded-xl bg-surface px-4 text-[15px] font-semibold sm:hidden"
+        >
+          <SlidersHorizontal className="h-4 w-4 text-accent-primary" aria-hidden="true" />
+          {showFilters ? 'Hide filters' : 'More filters'}
+          {activeCount > 0 && ` (${activeCount} on)`}
+          <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${showFilters ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+
+        <div id="paper-filters" className={`space-y-4 sm:block ${showFilters ? '' : 'hidden'}`}>
         {/* Row B: Paper Status Lifecycle Pipeline */}
         <div className="space-y-1.5 pt-1">
           <div className="flex items-center justify-between text-sm font-bold text-ink-primary">
@@ -255,6 +275,8 @@ export default function ResearchFilterToolbar({
               <option value="Friends">Friends</option>
             </select>
           </div>
+        </div>
+
         </div>
 
         {/* Row D: Filter Status & Active Pills */}

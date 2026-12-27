@@ -3,6 +3,73 @@
 @tailwind utilities;
 
 @layer base {
+  /* .theme-light keeps artwork as it is in both themes, and dark blue panels always use light controls. */
+  :root,
+  .theme-light,
+  .dark .on-deep {
+    --canvas: 255 251 244;
+    --canvas-50: 255 255 255;
+    --canvas-200: 254 246 230;
+    --surface: 253 240 213;
+    --surface-hover: 248 227 187;
+    --surface-border: 239 224 194;
+    --surface-muted: 254 245 228;
+    --ink: 0 48 73;
+    --ink-secondary: 28 69 96;
+    --ink-muted: 62 90 108;
+    --ink-subtle: 79 102 118;
+    --accent-wash: 253 240 213;
+    --card: 255 255 255;
+    --fill-ink: 0 48 73;
+    --fill-soft: 181 206 221;
+    --fill-surf: 102 155 188;
+    --accent-text: 193 18 31;
+    --accent-text-strong: 120 0 0;
+    --map-water: 213 227 235;
+    --map-land: 255 251 244;
+    --map-land-hover: 254 245 228;
+    --map-border: 217 200 166;
+    --map-unvisited: 242 216 174;
+    --map-dim: 250 235 208;
+    --map-dim-line: 239 224 194;
+    --map-label: 62 90 108;
+    --map-water-label: 42 95 128;
+  }
+
+  .dark {
+    --canvas: 0 20 31;
+    --canvas-50: 10 44 62;
+    --canvas-200: 11 44 61;
+    --surface: 13 51 71;
+    --surface-hover: 22 72 97;
+    --surface-border: 29 74 97;
+    --surface-muted: 10 44 62;
+    --ink: 246 237 220;
+    --ink-secondary: 211 221 226;
+    --ink-muted: 171 190 200;
+    --ink-subtle: 147 169 181;
+    --accent-wash: 13 51 71;
+    --card: 7 40 58;
+    --fill-ink: 31 94 126;
+    --fill-soft: 43 86 112;
+    --fill-surf: 59 113 146;
+    --accent-text: 255 138 143;
+    --accent-text-strong: 255 166 169;
+    --map-water: 0 27 42;
+    --map-land: 15 58 80;
+    --map-land-hover: 26 76 102;
+    --map-border: 47 95 121;
+    --map-unvisited: 53 89 109;
+    --map-dim: 20 59 79;
+    --map-dim-line: 36 80 106;
+    --map-label: 157 180 192;
+    --map-water-label: 127 176 204;
+  }
+
+  .theme-light {
+    color: rgb(var(--ink));
+  }
+
   html {
     color-scheme: light;
     scroll-behavior: smooth;
@@ -10,8 +77,13 @@
     @apply bg-canvas;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-canvas text-ink-primary font-sans text-base leading-relaxed;
+    /* No background here: LivingBackground sits behind the body, over the colour of the html element. */
+    @apply text-ink-primary font-sans text-base leading-relaxed;
     overflow-x: clip;
   }
 
@@ -78,7 +150,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors duration-150;
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-5 text-base sm:px-6 font-semibold transition-colors duration-150;
   }
 
   .btn-primary {
@@ -126,10 +198,59 @@
   }
 }
 
+/* ThemeToggle draws its own reveal, so the browser's default crossfade is off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The words of a headline light up one after another as it scrolls into place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes light-up {
+      from {
+        opacity: 0.14;
+      }
+    }
+
+    .lit-word {
+      animation: light-up linear both;
+      animation-timeline: view();
+      animation-range: cover calc(8% + var(--word) * 2%) cover calc(16% + var(--word) * 2%);
+    }
+  }
+}
+
 /* Pixel-art sprites: slide the frame strip in hard steps. */
 @keyframes pixel-frames {
   to {
     transform: translateX(-100%);
+  }
+}
+
+/* A project map is a drawing, or a list of steps when its box is narrow. */
+.system-map {
+  container-type: inline-size;
+}
+
+.system-map-drawing {
+  display: none;
+}
+
+@container (min-width: 236px) {
+  svg.system-map-drawing {
+    display: block;
+  }
+
+  p.system-map-drawing {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .system-map-list {
+    display: none;
   }
 }
 

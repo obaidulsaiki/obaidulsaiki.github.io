@@ -17,7 +17,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       whileHover={{ y: -3 }}
@@ -61,7 +61,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
           <h3
             className="font-bold text-base tracking-tight truncate transition-colors duration-150"
             style={{
-              color: '#003049',
+              color: 'rgb(var(--ink))',
             }}
           >
             {skill.name}

@@ -70,7 +70,7 @@ export default function AboutMe() {
 
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-6">
           {pillars.map(({ id, icon: Icon, badge, title, summary, href }) => (
-            <Link key={id} href={href} className="card card-link rise group flex flex-col justify-between gap-10 p-6 sm:p-7">
+            <Link key={id} href={href} className="card card-link rise group flex flex-col justify-between gap-5 p-6 sm:gap-10 sm:p-7">
               <span className="flex items-start justify-between gap-3">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-softLight text-ink-primary transition-colors group-hover:bg-accent-primary group-hover:text-white">
                   <Icon className="h-6 w-6" aria-hidden="true" />

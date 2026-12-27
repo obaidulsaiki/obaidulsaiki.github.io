@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import BanglaReviews from '@/components/home/BanglaReviews';
 import CtSlice from '@/components/home/CtSlice';
+import EcgMonitor from '@/components/home/EcgMonitor';
 import { countPapers } from '@/data/researchAreas';
 import { heartbeatPath } from '@/lib/ecg';
 
@@ -28,26 +30,6 @@ function EcgFigure() {
   );
 }
 
-function BanglaFigure() {
-  return (
-    <div role="img" aria-label="A Bangla review. Service is linked to good, and delivery is linked to late.">
-      <div aria-hidden="true" className="font-bangla flex flex-wrap items-end gap-x-4 gap-y-3 text-2xl font-semibold sm:text-[1.75rem]">
-        <span className="border-b-4 border-surf pb-1">সেবা ভালো</span>
-        <span className="pb-2 text-ink-subtle">কিন্তু</span>
-        <span className="border-b-4 border-accent-primary pb-1">ডেলিভারি অনেক দেরিতে</span>
-      </div>
-      <div aria-hidden="true" className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-        <span>
-          Service: <strong className="font-semibold text-ink-primary">positive</strong>
-        </span>
-        <span>
-          Delivery: <strong className="font-semibold text-accent-primary">negative</strong>
-        </span>
-      </div>
-    </div>
-  );
-}
-
 function AreaLink({ area, count, deep }: { area: string; count: number; deep?: boolean }) {
   return (
     <Link
@@ -62,7 +44,13 @@ function AreaLink({ area, count, deep }: { area: string; count: number; deep?: b
 export default function ResearchAreas() {
   return (
     <section className="wrap py-16 sm:py-24">
-      <h2 className="title-lg max-w-[18ch]">Three kinds of data, one question: can we trust the model?</h2>
+      <h2 className="title-xl max-w-[16ch]">
+        {'Three kinds of data, one question: can we trust the model?'.split(' ').map((word, index) => (
+          <span key={index} className="lit-word" style={{ '--word': index } as React.CSSProperties}>
+            {word}{' '}
+          </span>
+        ))}
+      </h2>
       <p className="mt-5 max-w-[62ch] text-lg text-ink-muted">
         Most of my work is in health and language, where a wrong answer matters. So I pair accuracy with
         explanations of what the model looked at.
@@ -84,7 +72,9 @@ export default function ResearchAreas() {
         <div className="grid gap-3 sm:gap-4 lg:col-span-5">
           <article className="rise on-deep flex flex-col rounded-3xl bg-deep text-deep-text">
             <div className="overflow-hidden rounded-t-3xl">
-              <EcgFigure />
+              <EcgMonitor>
+                <EcgFigure />
+              </EcgMonitor>
             </div>
             <div className="p-5 sm:p-7">
               <h3 className="title-md text-white">Biomedical signals</h3>
@@ -94,7 +84,7 @@ export default function ResearchAreas() {
           </article>
 
           <article className="flex flex-col rise justify-between rounded-3xl bg-surface p-5 sm:p-7">
-            <BanglaFigure />
+            <BanglaReviews />
             <div className="mt-7">
               <h3 className="title-md">Bangla language and speech</h3>
               <p className="mt-2 text-ink-muted">Sentiment, emotion, spam, summaries and speech, mostly with BanglaBERT and T5.</p>

@@ -29,7 +29,7 @@ const pages = [
   },
   {
     title: 'Hobbies & Interests',
-    desc: 'Lo-Fi acoustic soundscapes, street geometry photography, chess tactics, and reading AI research preprints.',
+    desc: 'An interactive map of my travels around Bangladesh, plus my favourite anime, manga, manhwa and films.',
     href: '/hobby/',
     icon: Compass,
   },
