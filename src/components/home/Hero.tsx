@@ -41,8 +41,8 @@ export default function Hero() {
         <div>
           <p className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-card sm:text-[15px]">
             <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00B4D8] opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#00B4D8]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#669BBC] opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#669BBC]" />
             </span>
             {profileData.status}
           </p>
@@ -95,7 +95,7 @@ export default function Hero() {
         {/* The portrait looks to the left, so it sits on the right and faces the text. */}
         <div className="relative order-first w-full pr-3 sm:pr-5 md:order-none md:ml-auto md:max-w-[500px]">
           <div aria-hidden="true" className="absolute bottom-0 left-3 right-0 top-3 translate-y-3 rounded-3xl bg-surf sm:left-5 sm:top-5 sm:translate-y-5" />
-          <div className="group relative aspect-[8/7] overflow-hidden sm:aspect-[3/2] md:aspect-[4/5] rounded-3xl bg-[#90E0EF] lg:aspect-[5/6]">
+          <div className="group relative aspect-[8/7] overflow-hidden sm:aspect-[3/2] md:aspect-[4/5] rounded-3xl bg-[#B5CEDD] lg:aspect-[5/6]">
             <Image
               src="/images/portrait.webp"
               alt="Portrait of Obaidul Haque in glasses and a light blue shirt"

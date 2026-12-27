@@ -26,11 +26,11 @@ export default function SkillCard({ skill }: SkillCardProps) {
       onMouseLeave={() => setIsHovered(false)}
       className="group relative p-3 sm:p-3.5 rounded-2xl bg-white border transition-all duration-200 flex items-center gap-3.5 cursor-pointer overflow-hidden"
       style={{
-        borderColor: isHovered ? '#00B4D8' : 'transparent',
+        borderColor: isHovered ? '#669BBC' : 'transparent',
         
         boxShadow: isHovered
-          ? '0 2px 4px rgba(3, 4, 94, 0.05), 0 24px 48px -24px rgba(3, 4, 94, 0.35)'
-          : '0 1px 2px rgba(3, 4, 94, 0.05), 0 20px 44px -28px rgba(3, 4, 94, 0.28)',
+          ? '0 2px 4px rgba(0, 48, 73, 0.05), 0 24px 48px -24px rgba(0, 48, 73, 0.35)'
+          : '0 1px 2px rgba(0, 48, 73, 0.05), 0 20px 44px -28px rgba(0, 48, 73, 0.28)',
       }}
     >
       {/* Dynamic Hover Flash Radial Aura */}
@@ -38,7 +38,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
         className="absolute inset-0 pointer-events-none transition-opacity duration-300"
         style={{
           opacity: isHovered ? 1 : 0,
-          background: 'radial-gradient(ellipse at 30% 50%, rgba(144, 224, 239, 0.35) 0%, transparent 75%)',
+          background: 'radial-gradient(ellipse at 30% 50%, rgba(102, 155, 188, 0.35) 0%, transparent 75%)',
         }}
       />
 
@@ -46,8 +46,8 @@ export default function SkillCard({ skill }: SkillCardProps) {
       <div
         className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-200 relative z-10"
         style={{
-          backgroundColor: isHovered ? '#CAF0F8' : '#E6F7FB',
-          borderColor: isHovered ? '#00B4D8' : '#C9E8F2',
+          backgroundColor: isHovered ? '#FDF0D5' : '#FEF6E6',
+          borderColor: isHovered ? '#669BBC' : '#EFE0C2',
           transform: isHovered ? 'scale(1.08)' : 'scale(1)',
           
         }}
@@ -61,7 +61,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
           <h3
             className="font-bold text-base tracking-tight truncate transition-colors duration-150"
             style={{
-              color: '#03045E',
+              color: '#003049',
             }}
           >
             {skill.name}

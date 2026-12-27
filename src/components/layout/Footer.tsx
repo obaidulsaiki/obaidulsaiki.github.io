@@ -11,6 +11,7 @@ import {
   Globe,
   Sparkles,
 } from 'lucide-react';
+import { openContactWithBunny } from '@/components/common/BunnyPageFlip';
 import CvLink from '@/components/ui/CvLink';
 import { profileData } from '@/data/profile';
 
@@ -307,6 +308,7 @@ export default function Footer() {
                 key={item.href}
                 href={item.href}
                 prefetch={true}
+                onClick={item.href === '/contact/' ? openContactWithBunny : undefined}
                 className="group relative inline-block font-medium text-deep-text hover:text-white transition-colors py-1.5"
               >
                 <span className="relative">

@@ -12,40 +12,40 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand palette: Deep Twilight #03045E, Bright Teal Blue #0077B6,
-        // Turquoise Surf #00B4D8, Frosted Blue #90E0EF, Light Cyan #CAF0F8.
+        // Brand palette: Molten Lava #780000, Brick Red #C1121F, Papaya Whip #FDF0D5,
+        // Deep Space Blue #003049, Steel Blue #669BBC.
         // Every other value here is a lighter or in-between shade of those five.
         canvas: {
-          DEFAULT: '#F4FBFE',
+          DEFAULT: '#FFFBF4',
           50: '#FFFFFF',
-          100: '#F4FBFE',
-          200: '#E6F7FB',
+          100: '#FFFBF4',
+          200: '#FEF6E6',
         },
         surface: {
-          DEFAULT: '#CAF0F8',
-          hover: '#ADE7F3',
-          border: '#C9E8F2',
-          muted: '#E0F5FA',
+          DEFAULT: '#FDF0D5',
+          hover: '#F8E3BB',
+          border: '#EFE0C2',
+          muted: '#FEF5E4',
         },
-        // Turquoise Surf, for large fields and shapes. Too light for small text.
-        surf: '#00B4D8',
+        // Steel Blue, for large fields and shapes. Too light for small text.
+        surf: '#669BBC',
         accent: {
-          soft: '#90E0EF',
-          softLight: '#CAF0F8',
-          primary: '#0077B6',
-          primaryDark: '#03045E',
+          soft: '#B5CEDD',
+          softLight: '#FDF0D5',
+          primary: '#C1121F',
+          primaryDark: '#780000',
         },
         deep: {
-          DEFAULT: '#03045E',
-          raised: '#12177A',
-          line: '#2A3392',
-          text: '#CAF0F8',
+          DEFAULT: '#003049',
+          raised: '#0B4263',
+          line: '#2B5B78',
+          text: '#FDF0D5',
         },
         ink: {
-          primary: '#03045E',
-          secondary: '#1E2669',
-          muted: '#3F4A7D',
-          subtle: '#525E8C',
+          primary: '#003049',
+          secondary: '#1C4560',
+          muted: '#3E5A6C',
+          subtle: '#4F6676',
         },
       },
       fontFamily: {
@@ -61,12 +61,12 @@ const config: Config = {
         '3xl': '2.25rem',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(3, 4, 94, 0.05), 0 20px 44px -28px rgba(3, 4, 94, 0.28)',
-        'card-hover': '0 2px 4px rgba(3, 4, 94, 0.05), 0 28px 56px -26px rgba(3, 4, 94, 0.38)',
-        bar: '0 1px 2px rgba(3, 4, 94, 0.06), 0 12px 32px -14px rgba(3, 4, 94, 0.28)',
-        'soft-sm': '0 1px 2px rgba(3, 4, 94, 0.05)',
-        'soft-md': '0 6px 20px -6px rgba(3, 4, 94, 0.16)',
-        'soft-lg': '0 16px 40px -12px rgba(3, 4, 94, 0.22)',
+        card: '0 1px 2px rgba(0, 48, 73, 0.05), 0 20px 44px -28px rgba(0, 48, 73, 0.28)',
+        'card-hover': '0 2px 4px rgba(0, 48, 73, 0.05), 0 28px 56px -26px rgba(0, 48, 73, 0.38)',
+        bar: '0 1px 2px rgba(0, 48, 73, 0.06), 0 12px 32px -14px rgba(0, 48, 73, 0.28)',
+        'soft-sm': '0 1px 2px rgba(0, 48, 73, 0.05)',
+        'soft-md': '0 6px 20px -6px rgba(0, 48, 73, 0.16)',
+        'soft-lg': '0 16px 40px -12px rgba(0, 48, 73, 0.22)',
       },
     },
   },

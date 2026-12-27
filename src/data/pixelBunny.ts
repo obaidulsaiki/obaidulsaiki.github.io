@@ -3,21 +3,21 @@
  * palette gives its colour and '.' is transparent. Edit a row to redraw a frame.
  */
 export const bunnyPalette: Record<string, string> = {
-  o: '#03045E',
+  o: '#003049',
   w: '#FFFFFF',
-  s: '#CAE4F0',
-  p: '#90E0EF',
-  c: '#90E0EF',
-  r: '#00B4D8',
-  R: '#0077B6',
-  e: '#03045E',
+  s: '#DCE6EC',
+  p: '#F0B9B4',
+  c: '#F0B9B4',
+  r: '#C1121F',
+  R: '#780000',
+  e: '#003049',
   h: '#FFFFFF',
-  n: '#00B4D8',
-  b: '#00B4D8',
-  g: '#0077B6',
-  a: '#00B4D8',
-  A: '#0077B6',
-  y: '#00B4D8',
+  n: '#C1121F',
+  b: '#669BBC',
+  g: '#669BBC',
+  a: '#C1121F',
+  A: '#780000',
+  y: '#669BBC',
 };
 
 export const bunnyFrames = {

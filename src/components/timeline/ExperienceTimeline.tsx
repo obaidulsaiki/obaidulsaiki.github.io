@@ -52,15 +52,15 @@ function AerospaceRocketCraft() {
         viewBox="0 0 28 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-[0_4px_14px_rgba(0,180,216,0.6)]"
+        className="drop-shadow-[0_4px_14px_rgba(102,155,188,0.6)]"
       >
         {/* Thruster Nozzle at top */}
-        <path d="M11 6 L17 6 L16 9 L12 9 Z" fill="#03045E" />
+        <path d="M11 6 L17 6 L16 9 L12 9 Z" fill="#003049" />
 
         {/* Port Stabilizer Fin */}
         <path
           d="M8 17 L2 26 C2 29 4.5 29 7 27 L8 24 Z"
-          fill="#0077B6"
+          fill="#C1121F"
           stroke="#FFFFFF"
           strokeWidth="1.2"
           strokeLinejoin="round"
@@ -69,7 +69,7 @@ function AerospaceRocketCraft() {
         {/* Starboard Stabilizer Fin */}
         <path
           d="M20 17 L26 26 C26 29 23.5 29 21 27 L20 24 Z"
-          fill="#0077B6"
+          fill="#C1121F"
           stroke="#FFFFFF"
           strokeWidth="1.2"
           strokeLinejoin="round"
@@ -78,7 +78,7 @@ function AerospaceRocketCraft() {
         {/* Main Aerodynamic Fuselage Hull pointing down */}
         <path
           d="M14 38 C17.5 30 20.5 20 20.5 9 C20.5 7 17.5 6 14 6 C10.5 6 7.5 7 7.5 9 C7.5 20 10.5 30 14 38 Z"
-          fill="#00B4D8"
+          fill="#669BBC"
           stroke="#FFFFFF"
           strokeWidth="1.5"
           strokeLinejoin="round"
@@ -88,8 +88,8 @@ function AerospaceRocketCraft() {
         <path d="M14 7 L14 34" stroke="#FFFFFF" strokeWidth="1" strokeOpacity="0.5" strokeLinecap="round" />
 
         {/* Cockpit Window Glint */}
-        <circle cx="14" cy="15" r="3.2" fill="#FFFFFF" stroke="#0077B6" strokeWidth="1" />
-        <circle cx="14" cy="15" r="1.8" fill="#03045E" opacity="0.65" />
+        <circle cx="14" cy="15" r="3.2" fill="#FFFFFF" stroke="#C1121F" strokeWidth="1" />
+        <circle cx="14" cy="15" r="1.8" fill="#003049" opacity="0.65" />
         <circle cx="15" cy="14" r="0.8" fill="#FFFFFF" />
 
         {/* Downward Nose Beacon Tip */}

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, LayoutGroup, MotionConfig } from 'framer-motion';
 import { Menu, X, Sparkles } from 'lucide-react';
 import { MagneticPull } from '@/components/animations/MotionPrimitives';
-import { triggerBunnyHello } from '@/components/common/BunnyPageFlip';
+import { openContactWithBunny, triggerBunnyHello } from '@/components/common/BunnyPageFlip';
 
 interface NavItem {
   name: string;
@@ -94,7 +94,10 @@ export default function Navbar() {
                   <Link
                     href={item.href}
                     prefetch={true}
-                    onClick={() => setOptimisticHref(item.href)}
+                    onClick={(e) => {
+                      setOptimisticHref(item.href);
+                      if (item.href === '/contact/') openContactWithBunny(e);
+                    }}
                     onMouseEnter={() => setHoveredHref(item.href)}
                     onFocus={() => setHoveredHref(item.href)}
                     onBlur={() => setHoveredHref(null)}
@@ -181,9 +184,10 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     prefetch={true}
-                    onClick={() => {
+                    onClick={(e) => {
                       setOptimisticHref(item.href);
                       setMobileMenuOpen(false);
+                      if (item.href === '/contact/') openContactWithBunny(e);
                     }}
                     className={`flex items-center px-4 py-3 rounded-xl text-base font-medium transition-all ${
                       active

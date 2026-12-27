@@ -12,7 +12,7 @@ const qrs = [0, 1, 2].map((beat) => ((beat + 0.392) * ECG_WIDTH) / 3);
 function EcgFigure() {
   return (
     <svg viewBox={`0 0 ${ECG_WIDTH} 160`} role="img" aria-label="Drawing of an ECG with the sharp peaks highlighted" className="block w-full">
-      <g stroke="#12177A" strokeWidth="1">
+      <g stroke="#0B4263" strokeWidth="1">
         {Array.from({ length: 23 }, (_, i) => (
           <path key={`v${i}`} d={`M${(i + 1) * 20} 0V160`} />
         ))}
@@ -21,9 +21,9 @@ function EcgFigure() {
         ))}
       </g>
       {qrs.map((x) => (
-        <rect key={x} x={(x - 15).toFixed(1)} y="14" width="30" height="132" rx="6" fill="#00B4D8" opacity="0.38" />
+        <rect key={x} x={(x - 15).toFixed(1)} y="14" width="30" height="132" rx="6" fill="#C1121F" opacity="0.6" />
       ))}
-      <path d={ecg} fill="none" stroke="#CAF0F8" strokeWidth="3" strokeLinejoin="round" />
+      <path d={ecg} fill="none" stroke="#FDF0D5" strokeWidth="3" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -34,14 +34,14 @@ function BanglaFigure() {
       <div aria-hidden="true" className="font-bangla flex flex-wrap items-end gap-x-4 gap-y-3 text-2xl font-semibold sm:text-[1.75rem]">
         <span className="border-b-4 border-surf pb-1">সেবা ভালো</span>
         <span className="pb-2 text-ink-subtle">কিন্তু</span>
-        <span className="border-b-4 border-ink-primary pb-1">ডেলিভারি অনেক দেরিতে</span>
+        <span className="border-b-4 border-accent-primary pb-1">ডেলিভারি অনেক দেরিতে</span>
       </div>
       <div aria-hidden="true" className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
         <span>
-          Service: <strong className="font-semibold text-accent-primary">positive</strong>
+          Service: <strong className="font-semibold text-ink-primary">positive</strong>
         </span>
         <span>
-          Delivery: <strong className="font-semibold text-ink-primary">negative</strong>
+          Delivery: <strong className="font-semibold text-accent-primary">negative</strong>
         </span>
       </div>
     </div>

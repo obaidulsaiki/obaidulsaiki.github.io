@@ -29,10 +29,10 @@ type CitationFormat = 'apa' | 'ieee' | 'bibtex';
 
 const statusStyles: Record<ResearchPublication['status'], { label: string; classes: string }> = {
   published: { label: 'Published', classes: 'bg-deep text-white' },
-  presented: { label: 'Presented', classes: 'bg-[#90E0EF] text-ink-primary' },
-  accepted: { label: 'Accepted', classes: 'bg-[#90E0EF] text-ink-primary' },
-  'under review': { label: 'Under Review', classes: 'bg-[#CAF0F8] text-ink-primary' },
-  submitted: { label: 'Submitted / Running', classes: 'bg-[#CAF0F8] text-ink-primary' },
+  presented: { label: 'Presented', classes: 'bg-[#B5CEDD] text-ink-primary' },
+  accepted: { label: 'Accepted', classes: 'bg-[#B5CEDD] text-ink-primary' },
+  'under review': { label: 'Under Review', classes: 'bg-[#FDF0D5] text-ink-primary' },
+  submitted: { label: 'Submitted / Running', classes: 'bg-[#FDF0D5] text-ink-primary' },
   working: { label: 'Working Draft', classes: 'bg-surface-muted text-ink-primary' },
 };
 

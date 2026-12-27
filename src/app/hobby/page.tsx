@@ -49,13 +49,13 @@ function PosterCard({
   return (
     <div
       key={poster.rank}
-      className="group relative rounded-xl overflow-hidden bg-canvas border border-[#90E0EF]/30 hover:border-[#0077B6] transition-all shadow-soft-sm hover:shadow-[0_6px_20px_rgba(3, 4, 94,0.14)] flex flex-col justify-between"
+      className="group relative rounded-xl overflow-hidden bg-canvas border border-[#B5CEDD]/30 hover:border-[#C1121F] transition-all shadow-soft-sm hover:shadow-[0_6px_20px_rgba(0,48,73,0.14)] flex flex-col justify-between"
     >
       {/* Aspect 2/3 Poster Container */}
       <div className="relative aspect-[2/3] w-full bg-surface-muted overflow-hidden">
         {/* Animated Anime Cartoon Loading GIF Placeholder */}
         {!isLoaded && (
-          <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-[#0077B6]/10 to-[#90E0EF]/15 select-none pointer-events-none">
+          <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-[#C1121F]/10 to-[#B5CEDD]/15 select-none pointer-events-none">
             <img
               src="/images/anime-loading.gif"
               alt="Loading animation"
@@ -90,14 +90,14 @@ function PosterCard({
 
         {/* Rank Number Badge pinned on top-left of photo */}
         <div className="absolute top-1.5 left-1.5 z-10">
-          <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#0077B6] text-white text-sm font-bold">
+          <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#C1121F] text-white text-sm font-bold">
             #{poster.rank}
           </span>
         </div>
 
         {/* Status badge, clear of the rank number */}
         <div className="absolute bottom-1.5 left-1.5 z-10">
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-deep/85 backdrop-blur-sm text-white border border-[#0077B6]/50 text-xs font-bold shadow-sm">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-deep/85 backdrop-blur-sm text-white border border-[#C1121F]/50 text-xs font-bold shadow-sm">
             <span
               className={`w-1.5 h-1.5 rounded-full ${
                 poster.status === 'Reading' || poster.status === 'Watching'
@@ -116,7 +116,7 @@ function PosterCard({
       {/* Name / Title */}
       <div className="p-2 sm:p-2.5 bg-canvas/95 flex-1 flex items-center">
         <p
-          className="text-xs sm:text-xs font-bold text-ink-primary leading-tight line-clamp-2 group-hover:text-[#0077B6] transition-colors"
+          className="text-xs sm:text-xs font-bold text-ink-primary leading-tight line-clamp-2 group-hover:text-[#C1121F] transition-colors"
           title={poster.title}
         >
           {poster.title}
@@ -146,9 +146,9 @@ function ConsumingCardThumbnail({
   if (!imageUrl) return null;
 
   return (
-    <div className="relative w-20 sm:w-24 aspect-[2/3] rounded-xl overflow-hidden shadow-md shrink-0 border border-[#90E0EF]/40 bg-surface-muted">
+    <div className="relative w-20 sm:w-24 aspect-[2/3] rounded-xl overflow-hidden shadow-md shrink-0 border border-[#B5CEDD]/40 bg-surface-muted">
       {!isLoaded && (
-        <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-1 bg-gradient-to-br from-[#0077B6]/10 to-[#90E0EF]/15 select-none pointer-events-none">
+        <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-1 bg-gradient-to-br from-[#C1121F]/10 to-[#B5CEDD]/15 select-none pointer-events-none">
           <img
             src="/images/anime-loading.gif"
             alt="Loading animation"
@@ -190,27 +190,27 @@ export default function HobbyPage() {
               {/* Category Header */}
               <div className="flex items-center justify-between gap-2 border-b border-surface-border/60 pb-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-[#0077B6] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="w-7 h-7 rounded-lg bg-[#C1121F] text-white flex items-center justify-center shrink-0 shadow-sm">
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <h2 className="title-lg">
                     {item.name}
                   </h2>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#CAF0F8] border border-[#90E0EF] text-ink-primary">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#FDF0D5] border border-[#B5CEDD] text-ink-primary">
                   {item.badge}
                 </span>
               </div>
 
               {/* Wide Card: 1 Row, Full-Width (Option B) or 2 Columns */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-[#CAF0F8]/20 border border-[#90E0EF]/40 hover:border-[#0077B6] transition-all shadow-soft-sm hover:shadow-[0_8px_30px_rgba(3, 4, 94,0.14)] space-y-4">
+              <div className="p-5 sm:p-6 rounded-3xl bg-[#FDF0D5]/20 border border-[#B5CEDD]/40 hover:border-[#C1121F] transition-all shadow-soft-sm hover:shadow-[0_8px_30px_rgba(0,48,73,0.14)] space-y-4">
                 {item.currentlyConsuming ? (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                     {/* Left Column: Top 10 Posters (Photo + Number + Name) */}
                     <div className="lg:col-span-8 space-y-2.5">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold  text-ink-primary flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0077B6]"></span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#C1121F]"></span>
                           <span>Top 10 {item.name} (Ranked)</span>
                         </span>
                         <span className="text-xs text-ink-muted">10 Favorites</span>
@@ -231,17 +231,17 @@ export default function HobbyPage() {
 
                     {/* Right Column: Currently Watching / Reading */}
                     <div className="lg:col-span-4 flex flex-col">
-                      <div className="p-4 sm:p-5 rounded-2xl bg-canvas/95 border border-[#90E0EF]/50 flex flex-col justify-between space-y-4 h-full shadow-soft-sm relative overflow-hidden group">
+                      <div className="p-4 sm:p-5 rounded-2xl bg-canvas/95 border border-[#B5CEDD]/50 flex flex-col justify-between space-y-4 h-full shadow-soft-sm relative overflow-hidden group">
                         {/* Top Accent Gradient Bar */}
-                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0077B6] via-[#0077B6] to-[#90E0EF]"></div>
+                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#C1121F] via-[#C1121F] to-[#B5CEDD]"></div>
 
                         <div className="space-y-3 pt-1">
                           <div className="flex items-center justify-between gap-1 flex-wrap">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0077B6]/10 border border-[#0077B6]/40 text-xs font-bold text-ink-primary">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#0077B6]"></span>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C1121F]/10 border border-[#C1121F]/40 text-xs font-bold text-ink-primary">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#C1121F]"></span>
                               {item.currentlyConsuming.status}
                             </span>
-                            <Flame className="w-3.5 h-3.5 text-[#0077B6]" />
+                            <Flame className="w-3.5 h-3.5 text-[#C1121F]" />
                           </div>
 
                           {/* Media Thumbnail + Title Info */}
@@ -256,10 +256,10 @@ export default function HobbyPage() {
                               <span className="text-xs font-semibold text-ink-subtle">
                                 {item.type === 'watch' ? 'Current Watchlist' : 'Current Read'}
                               </span>
-                              <h3 className="text-base sm:text-lg font-extrabold text-ink-primary group-hover:text-[#0077B6] transition-colors leading-snug">
+                              <h3 className="text-base sm:text-lg font-extrabold text-ink-primary group-hover:text-[#C1121F] transition-colors leading-snug">
                                 {item.currentlyConsuming.title}
                               </h3>
-                              <p className="text-xs font-semibold text-[#0077B6]">
+                              <p className="text-xs font-semibold text-[#C1121F]">
                                 {item.currentlyConsuming.genre}
                               </p>
                               {item.currentlyConsuming.note && (
@@ -271,17 +271,17 @@ export default function HobbyPage() {
                           </div>
 
                           {item.id === 'anime' && (
-                            <div className="pt-3 border-t border-[#90E0EF]/30 space-y-2.5">
+                            <div className="pt-3 border-t border-[#B5CEDD]/30 space-y-2.5">
                               {/* MAL Header: Title + Profile Link */}
                               <div className="flex items-center justify-between text-xs">
-                                <span className="font-extrabold text-[#0077B6]">
+                                <span className="font-extrabold text-[#C1121F]">
                                   Anime Stats
                                 </span>
                                 <a
                                   href="https://myanimelist.net/profile/obaidulsaiki"
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-xs text-ink-subtle hover:text-[#0077B6] transition-colors inline-flex items-center gap-1"
+                                  className="text-xs text-ink-subtle hover:text-[#C1121F] transition-colors inline-flex items-center gap-1"
                                 >
                                   <span>All Anime Stats</span>
                                   <ExternalLink className="w-2.5 h-2.5" />
@@ -303,27 +303,27 @@ export default function HobbyPage() {
                               {/* Multi-segment Progress Bar matching MAL */}
                               <div className="w-full h-2 rounded-full overflow-hidden flex bg-surface-border/50">
                                 <div
-                                  className="bg-[#00B4D8] h-full"
+                                  className="bg-[#669BBC] h-full"
                                   style={{ width: `${(animeMalStats.watching / animeMalStats.totalEntries) * 100}%` }}
                                   title={`Watching: ${animeMalStats.watching}`}
                                 />
                                 <div
-                                  className="bg-[#03045E] h-full"
+                                  className="bg-[#003049] h-full"
                                   style={{ width: `${(animeMalStats.completed / animeMalStats.totalEntries) * 100}%` }}
                                   title={`Completed: ${animeMalStats.completed}`}
                                 />
                                 <div
-                                  className="bg-[#90E0EF] h-full"
+                                  className="bg-[#F2D8AE] h-full"
                                   style={{ width: `${(animeMalStats.onHold / animeMalStats.totalEntries) * 100}%` }}
                                   title={`On-Hold: ${animeMalStats.onHold}`}
                                 />
                                 <div
-                                  className="bg-[#0077B6] h-full"
+                                  className="bg-[#C1121F] h-full"
                                   style={{ width: `${(animeMalStats.dropped / animeMalStats.totalEntries) * 100}%` }}
                                   title={`Dropped: ${animeMalStats.dropped}`}
                                 />
                                 <div
-                                  className="bg-[#B7D3E0] h-full"
+                                  className="bg-[#CBD5DB] h-full"
                                   style={{ width: `${(animeMalStats.planToWatch / animeMalStats.totalEntries) * 100}%` }}
                                   title={`Plan to Watch: ${animeMalStats.planToWatch}`}
                                 />
@@ -337,9 +337,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/animelist/obaidulsaiki?status=1"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#00B4D8] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#00B4D8] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#669BBC] shrink-0" />
                                       <span>Watching</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{animeMalStats.watching}</span>
@@ -350,9 +350,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/animelist/obaidulsaiki?status=2"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#03045E] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#03045E] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#003049] shrink-0" />
                                       <span>Completed</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{animeMalStats.completed}</span>
@@ -363,9 +363,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/animelist/obaidulsaiki?status=3"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#90E0EF] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#90E0EF] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#F2D8AE] shrink-0" />
                                       <span>On-Hold</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{animeMalStats.onHold}</span>
@@ -376,9 +376,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/animelist/obaidulsaiki?status=4"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#0077B6] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#C1121F] transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#0077B6] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#C1121F] shrink-0" />
                                       <span>Dropped</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{animeMalStats.dropped}</span>
@@ -389,9 +389,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/animelist/obaidulsaiki?status=6"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#B7D3E0] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#B7D3E0] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#CBD5DB] shrink-0" />
                                       <span>Plan to Watch</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{animeMalStats.planToWatch.toLocaleString()}</span>
@@ -417,17 +417,17 @@ export default function HobbyPage() {
                           )}
 
                           {item.id === 'manga' && (
-                            <div className="pt-3 border-t border-[#90E0EF]/30 space-y-2.5">
+                            <div className="pt-3 border-t border-[#B5CEDD]/30 space-y-2.5">
                               {/* MAL Header: Title + Profile Link */}
                               <div className="flex items-center justify-between text-xs">
-                                <span className="font-extrabold text-[#0077B6]">
+                                <span className="font-extrabold text-[#C1121F]">
                                   Manga Stats
                                 </span>
                                 <a
                                   href="https://myanimelist.net/mangalist/obaidulsaiki"
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-xs text-ink-subtle hover:text-[#0077B6] transition-colors inline-flex items-center gap-1"
+                                  className="text-xs text-ink-subtle hover:text-[#C1121F] transition-colors inline-flex items-center gap-1"
                                 >
                                   <span>All Manga Stats</span>
                                   <ExternalLink className="w-2.5 h-2.5" />
@@ -449,27 +449,27 @@ export default function HobbyPage() {
                               {/* Multi-segment Progress Bar matching MAL */}
                               <div className="w-full h-2 rounded-full overflow-hidden flex bg-surface-border/50">
                                 <div
-                                  className="bg-[#00B4D8] h-full"
+                                  className="bg-[#669BBC] h-full"
                                   style={{ width: `${(mangaMalStats.reading / mangaMalStats.totalEntries) * 100}%` }}
                                   title={`Reading: ${mangaMalStats.reading}`}
                                 />
                                 <div
-                                  className="bg-[#03045E] h-full"
+                                  className="bg-[#003049] h-full"
                                   style={{ width: `${(mangaMalStats.completed / mangaMalStats.totalEntries) * 100}%` }}
                                   title={`Completed: ${mangaMalStats.completed}`}
                                 />
                                 <div
-                                  className="bg-[#90E0EF] h-full"
+                                  className="bg-[#F2D8AE] h-full"
                                   style={{ width: `${(mangaMalStats.onHold / mangaMalStats.totalEntries) * 100}%` }}
                                   title={`On-Hold: ${mangaMalStats.onHold}`}
                                 />
                                 <div
-                                  className="bg-[#0077B6] h-full"
+                                  className="bg-[#C1121F] h-full"
                                   style={{ width: `${(mangaMalStats.dropped / mangaMalStats.totalEntries) * 100}%` }}
                                   title={`Dropped: ${mangaMalStats.dropped}`}
                                 />
                                 <div
-                                  className="bg-[#B7D3E0] h-full"
+                                  className="bg-[#CBD5DB] h-full"
                                   style={{ width: `${(mangaMalStats.planToRead / mangaMalStats.totalEntries) * 100}%` }}
                                   title={`Plan to Read: ${mangaMalStats.planToRead}`}
                                 />
@@ -483,9 +483,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/mangalist/obaidulsaiki?status=1"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#00B4D8] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#00B4D8] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#669BBC] shrink-0" />
                                       <span>Reading</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{mangaMalStats.reading}</span>
@@ -496,9 +496,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/mangalist/obaidulsaiki?status=2"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#03045E] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#03045E] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#003049] shrink-0" />
                                       <span>Completed</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{mangaMalStats.completed}</span>
@@ -509,9 +509,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/mangalist/obaidulsaiki?status=3"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#90E0EF] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#90E0EF] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#F2D8AE] shrink-0" />
                                       <span>On-Hold</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{mangaMalStats.onHold}</span>
@@ -522,9 +522,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/mangalist/obaidulsaiki?status=4"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#0077B6] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#C1121F] transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#0077B6] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#C1121F] shrink-0" />
                                       <span>Dropped</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{mangaMalStats.dropped}</span>
@@ -535,9 +535,9 @@ export default function HobbyPage() {
                                       href="https://myanimelist.net/mangalist/obaidulsaiki?status=6"
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-[#B7D3E0] transition-colors"
+                                      className="flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary transition-colors"
                                     >
-                                      <span className="w-2 h-2 rounded-full bg-[#B7D3E0] shrink-0" />
+                                      <span className="w-2 h-2 rounded-full bg-[#CBD5DB] shrink-0" />
                                       <span>Plan to Read</span>
                                     </a>
                                     <span className="font-extrabold text-ink-primary">{mangaMalStats.planToRead.toLocaleString()}</span>
@@ -571,7 +571,7 @@ export default function HobbyPage() {
                           <span className="text-ink-muted">
                             {item.id === 'anime' || item.id === 'manga' ? 'MyAnimeList Tracker' : `${item.name} Spotlight`}
                           </span>
-                          <span className="text-[#0077B6] font-bold">Category #{idx + 1}</span>
+                          <span className="text-[#C1121F] font-bold">Category #{idx + 1}</span>
                         </div>
                       </div>
                     </div>
@@ -581,7 +581,7 @@ export default function HobbyPage() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold  text-ink-primary flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0077B6]"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#C1121F]"></span>
                         <span>Top 10 {item.name} (Ranked)</span>
                       </span>
                       <span className="text-xs text-ink-muted">10 All-Time Masterpieces</span>

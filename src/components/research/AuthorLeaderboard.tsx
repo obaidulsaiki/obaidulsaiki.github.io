@@ -314,7 +314,7 @@ export default function AuthorLeaderboard({
                 isSelected
                   ? 'border-accent-primary bg-white ring-2 ring-accent-primary/40'
                   : isKing
-                  ? 'border-surf bg-gradient-to-b from-accent-softLight via-surface/60 to-surface/80 hover:border-surf shadow-[0_4px_20px_rgba(0,180,216,0.18)]'
+                  ? 'border-surf bg-gradient-to-b from-accent-softLight via-surface/60 to-surface/80 hover:border-surf shadow-[0_4px_20px_rgba(102,155,188,0.18)]'
                   : 'border-surface-border bg-white hover:border-accent-primary/60 hover:bg-white'
               }`}
             >

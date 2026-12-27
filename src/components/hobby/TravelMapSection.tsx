@@ -402,7 +402,7 @@ export default function TravelMapSection() {
 
           {/* Large Highlighted Score: 34 / 64 */}
           <div className="text-right shrink-0">
-            <span className="text-3xl sm:text-5xl font-black text-[#0077B6] tracking-tight">
+            <span className="text-3xl sm:text-5xl font-black text-[#C1121F] tracking-tight">
               34
             </span>
             <span className="text-base sm:text-xl font-bold text-ink-subtle ml-1">
@@ -414,7 +414,7 @@ export default function TravelMapSection() {
         {/* 2. Unified High-Performance Map Canvas (Direct DOM 60fps Pan & Zoom) */}
         <div
           ref={mapContainerRef}
-          className="relative w-full aspect-[16/9] max-h-[600px] rounded-2xl bg-[#CAF0F8] overflow-hidden flex items-center justify-center select-none shadow-inner border border-[#ADE7F3]"
+          className="relative w-full aspect-[16/9] max-h-[600px] rounded-2xl bg-[#D5E3EB] overflow-hidden flex items-center justify-center select-none shadow-inner border border-[#B5CEDD]"
         >
           <svg
             ref={svgRef}
@@ -442,10 +442,10 @@ export default function TravelMapSection() {
 
               {/* Radiant emerald glow radiating outwards from Dhaka across Bangladesh */}
               <radialGradient id="dhaka-glow-gradient" cx="750.571" cy="183.925" r="9.0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#90E0EF" stopOpacity="1.0" />
-                <stop offset="35%" stopColor="#00B4D8" stopOpacity="0.85" />
-                <stop offset="70%" stopColor="#0077B6" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#03045E" stopOpacity="0.2" />
+                <stop offset="0%" stopColor="#F2D8AE" stopOpacity="1.0" />
+                <stop offset="35%" stopColor="#669BBC" stopOpacity="0.85" />
+                <stop offset="70%" stopColor="#C1121F" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#780000" stopOpacity="0.2" />
               </radialGradient>
             </defs>
 
@@ -455,7 +455,7 @@ export default function TravelMapSection() {
               y="-500"
               width="2000"
               height="1500"
-              fill="#CAF0F8"
+              fill="#D5E3EB"
               onPointerEnter={() => {
                 setHoveredCountry(null);
                 setHoveredDistrict(null);
@@ -489,7 +489,7 @@ export default function TravelMapSection() {
                     data-country-id={country.id}
                     data-country-name={country.name}
                     d={country.path}
-                    fill={isHovered ? '#E0F5FA' : '#F4FBFE'}
+                    fill={isHovered ? '#FEF5E4' : '#FFFBF4'}
                     stroke="none"
                     onPointerEnter={handleEnter}
                     onPointerOver={handleEnter}
@@ -507,7 +507,7 @@ export default function TravelMapSection() {
             <path
               d={worldBordersSvgPath}
               fill="none"
-              stroke="#9CC9DA"
+              stroke="#D9C8A6"
               strokeWidth="0.08"
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
@@ -530,7 +530,7 @@ export default function TravelMapSection() {
                     fontWeight="700"
                     fontStyle={item.isWater ? 'italic' : 'normal'}
                     letterSpacing={item.isWater ? '0.12px' : '0.08px'}
-                    fill={item.isWater ? '#0077B6' : '#3F4A7D'}
+                    fill={item.isWater ? '#2A5F80' : '#3E5A6C'}
                     opacity={item.isWater ? 0.9 : 0.85}
                   >
                     {item.name}
@@ -541,7 +541,7 @@ export default function TravelMapSection() {
                       y={item.y + 0.6}
                       fontSize="0.34px"
                       fontWeight="600"
-                      fill="#525E8C"
+                      fill="#4F6676"
                       opacity={0.8}
                     >
                       {item.sub}
@@ -558,17 +558,17 @@ export default function TravelMapSection() {
                 const isHovered = hoveredDistrict?.id === district.id;
 
                 // Visited districts are bright teal blue, unvisited are frosted blue
-                let fillColor = district.isVisited ? '#0077B6' : '#90E0EF';
+                let fillColor = district.isVisited ? '#C1121F' : '#F2D8AE';
                 let strokeColor = '#FFFFFF';
                 let strokeWidth = '0.035';
 
                 if (isHovered) {
-                  fillColor = district.isVisited ? '#03045E' : '#00B4D8';
-                  strokeColor = '#03045E';
+                  fillColor = district.isVisited ? '#780000' : '#669BBC';
+                  strokeColor = '#003049';
                   strokeWidth = '0.07';
                 } else if (!isMatch) {
-                  fillColor = '#E0F5FA';
-                  strokeColor = '#C9E8F2';
+                  fillColor = '#FAEBD0';
+                  strokeColor = '#EFE0C2';
                 }
 
                 return (
@@ -640,14 +640,14 @@ export default function TravelMapSection() {
                 >
                   {/* Outer radiant glow ring (covers Bangladesh in World View, shrinks to Dhaka) */}
                   <circle r="12.0" fill="url(#dhaka-glow-gradient)" opacity="0.65" />
-                  <circle r="7.5" fill="#90E0EF" opacity="0.5" className="animate-pulse" />
+                  <circle r="7.5" fill="#B5CEDD" opacity="0.5" className="animate-pulse" />
                   {/* Mid radiant ring */}
-                  <circle r="4.2" fill="#00B4D8" opacity="0.75" />
+                  <circle r="4.2" fill="#669BBC" opacity="0.75" />
                   {/* Inner radiant halo */}
-                  <circle r="2.2" fill="#0077B6" opacity="0.9" />
+                  <circle r="2.2" fill="#C1121F" opacity="0.9" />
                   {/* Dhaka bright core */}
                   <circle r="1.1" fill="#FFFFFF" opacity="0.95" />
-                  <circle r="0.6" fill="#03045E" />
+                  <circle r="0.6" fill="#003049" />
                 </g>
               </g>
             </g>
@@ -664,7 +664,7 @@ export default function TravelMapSection() {
                     <g key={`pin-${district.id}`} transform={`translate(${x}, ${y})`}>
                       <circle
                         r={isHovered ? 0.22 : 0.13}
-                        fill="#03045E"
+                        fill="#003049"
                         stroke="#FFFFFF"
                         strokeWidth="0.03"
                         className="drop-shadow-sm transition-all"
@@ -677,11 +677,11 @@ export default function TravelMapSection() {
             {/* Layer 9: Live User Location Pin & Pulsing Radar Wave */}
             {userLocation && (
               <g id="user-location-marker" transform={`translate(${userLocation.x}, ${userLocation.y})`}>
-                <circle r="1.4" fill="#00B4D8" opacity="0.35" className="animate-ping" />
-                <circle r="0.7" fill="#00B4D8" opacity="0.45" />
+                <circle r="1.4" fill="#669BBC" opacity="0.35" className="animate-ping" />
+                <circle r="0.7" fill="#669BBC" opacity="0.45" />
                 <circle
                   r="0.3"
-                  fill="#03045E"
+                  fill="#003049"
                   stroke="#FFFFFF"
                   strokeWidth="0.08"
                   className="drop-shadow-md"
@@ -696,7 +696,7 @@ export default function TravelMapSection() {
               type="button"
               onClick={() => stepZoom(0.75)}
               title="Zoom In (or Scroll to Zoom)"
-              className="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-ink-secondary shadow-md border border-[#C9E8F2] flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
+              className="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-ink-secondary shadow-md border border-[#EFE0C2] flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -704,7 +704,7 @@ export default function TravelMapSection() {
               type="button"
               onClick={() => stepZoom(1.33)}
               title="Zoom Out (or Scroll to Zoom)"
-              className="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-ink-secondary shadow-md border border-[#C9E8F2] flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
+              className="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-ink-secondary shadow-md border border-[#EFE0C2] flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
             >
               <Minus className="w-4 h-4" />
             </button>
@@ -712,7 +712,7 @@ export default function TravelMapSection() {
               type="button"
               onClick={resetView}
               title="Reset to Bangladesh"
-              className="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-ink-secondary shadow-md border border-[#C9E8F2] flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
+              className="w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-ink-secondary shadow-md border border-[#EFE0C2] flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
             >
               <Compass className="w-4 h-4" />
             </button>
@@ -748,11 +748,11 @@ export default function TravelMapSection() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="absolute top-3 right-3 min-w-[180px] max-w-xs p-3 rounded-2xl bg-white/95 backdrop-blur-md border border-[#C9E8F2] shadow-soft-lg space-y-1 z-20 pointer-events-none"
+                className="absolute top-3 right-3 min-w-[180px] max-w-xs p-3 rounded-2xl bg-white/95 backdrop-blur-md border border-[#EFE0C2] shadow-soft-lg space-y-1 z-20 pointer-events-none"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#0077B6]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#C1121F]" />
                     <span>{hoveredDistrict.name}</span>
                   </span>
                   <span
@@ -782,11 +782,11 @@ export default function TravelMapSection() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="absolute top-3 right-3 min-w-[180px] max-w-xs p-3 rounded-2xl bg-white/95 backdrop-blur-md border border-[#C9E8F2] shadow-soft-lg space-y-1 z-20 pointer-events-none"
+                className="absolute top-3 right-3 min-w-[180px] max-w-xs p-3 rounded-2xl bg-white/95 backdrop-blur-md border border-[#EFE0C2] shadow-soft-lg space-y-1 z-20 pointer-events-none"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
-                    <Globe2 className="w-3.5 h-3.5 text-[#0077B6]" />
+                    <Globe2 className="w-3.5 h-3.5 text-[#C1121F]" />
                     <span>{hoveredCountry.name}</span>
                   </span>
                   <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-canvas-200 text-ink-muted">
@@ -804,14 +804,14 @@ export default function TravelMapSection() {
         </div>
 
         {/* 3. Bottom Progress Bar & Travel Status (100% Pure English) */}
-        <div className="space-y-2 pt-1 border-t border-[#C9E8F2]/70">
+        <div className="space-y-2 pt-1 border-t border-[#EFE0C2]/70">
           {/* Green Progress Bar */}
-          <div className="w-full h-2 rounded-full bg-[#90E0EF] overflow-hidden relative">
+          <div className="w-full h-2 rounded-full bg-[#FDF0D5] overflow-hidden relative">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${travelStats.percentage}%` }}
               transition={{ duration: 1.2, ease: [0.32, 0.72, 0, 1], delay: 0.2 }}
-              className="h-full rounded-full bg-[#0077B6]"
+              className="h-full rounded-full bg-[#C1121F]"
             />
           </div>
 
@@ -835,7 +835,7 @@ export default function TravelMapSection() {
             </div>
 
             {/* Travel Emblem */}
-            <div className="w-7 h-7 rounded-full bg-[#0077B6] flex items-center justify-center text-white shadow-sm">
+            <div className="w-7 h-7 rounded-full bg-[#C1121F] flex items-center justify-center text-white shadow-sm">
               <Plane className="w-3.5 h-3.5 -rotate-45" />
             </div>
           </div>
@@ -854,7 +854,7 @@ export default function TravelMapSection() {
               placeholder="Search district (e.g. Cox's Bazar, Sylhet)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-canvas border border-surface-border text-xs text-ink-primary placeholder:text-ink-subtle focus:outline-none focus:border-[#0077B6] transition-all"
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-canvas border border-surface-border text-xs text-ink-primary placeholder:text-ink-subtle focus:outline-none focus:border-[#C1121F] transition-all"
             />
           </div>
 
@@ -864,7 +864,7 @@ export default function TravelMapSection() {
               type="button"
               onClick={moveToLocation}
               disabled={isLocating}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0077B6] text-white hover:bg-[#03045E] active:scale-[0.98] text-xs font-semibold transition-all shadow-soft-sm cursor-pointer disabled:opacity-75 disabled:cursor-wait"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#C1121F] text-white hover:bg-[#780000] active:scale-[0.98] text-xs font-semibold transition-all shadow-soft-sm cursor-pointer disabled:opacity-75 disabled:cursor-wait"
             >
               {isLocating ? (
                 <>
@@ -892,7 +892,7 @@ export default function TravelMapSection() {
             onClick={() => setSelectedDivision('All')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-all shrink-0 cursor-pointer text-xs ${
               selectedDivision === 'All'
-                ? 'bg-[#0077B6] text-white shadow-soft-xs font-bold'
+                ? 'bg-[#C1121F] text-white shadow-soft-xs font-bold'
                 : 'bg-canvas-200 text-ink-muted hover:bg-surface'
             }`}
           >
@@ -907,7 +907,7 @@ export default function TravelMapSection() {
                 onClick={() => setSelectedDivision(isSelected ? 'All' : div.name)}
                 className={`px-2.5 py-1 rounded-lg font-medium transition-all shrink-0 cursor-pointer text-xs flex items-center gap-1.5 ${
                   isSelected
-                    ? 'bg-[#0077B6] text-white shadow-soft-xs font-bold'
+                    ? 'bg-[#C1121F] text-white shadow-soft-xs font-bold'
                     : 'bg-canvas-200 text-ink-muted hover:bg-surface'
                 }`}
               >

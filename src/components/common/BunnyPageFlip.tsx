@@ -13,6 +13,16 @@ export function triggerBunnyHello() {
   }
 }
 
+/**
+ * Click handler for Contact links: the bunny brings the page in.
+ * Ctrl, Shift or Cmd clicks still open the link in a new tab or window.
+ */
+export function openContactWithBunny(e: React.MouseEvent) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  triggerBunnyHello();
+}
+
 export default function BunnyPageFlip() {
   const router = useRouter();
   const pathname = usePathname();
@@ -141,7 +151,7 @@ export default function BunnyPageFlip() {
                       className="absolute left-full top-1/2 -ml-1 h-5 w-4 -translate-y-1/2"
                       aria-hidden="true"
                     >
-                      <path d="M0 0h2v1h1v1h1v1h-1v1h-1v1h-2z" fill="#03045E" />
+                      <path d="M0 0h2v1h1v1h1v1h-1v1h-1v1h-2z" fill="#003049" />
                       <path d="M0 1h2v1h1v1h-1v1h-2z" fill="#FFFFFF" />
                     </svg>
                   </motion.div>
@@ -152,17 +162,17 @@ export default function BunnyPageFlip() {
             </div>
 
             {/* 2. The page sheet: covers the screen, then slides away to show the Contact Hub */}
-            <div className="relative flex h-full w-full items-center justify-center bg-deep shadow-[-25px_0_45px_rgba(3,4,94,0.35)]">
+            <div className="relative flex h-full w-full items-center justify-center bg-deep shadow-[-25px_0_45px_rgba(0,48,73,0.35)]">
               {/* Blocky edges, like a torn strip of pixels */}
-              <div className="absolute inset-y-0 -left-4 w-4 bg-[repeating-linear-gradient(to_bottom,#03045E_0_16px,transparent_16px_32px)]" />
+              <div className="absolute inset-y-0 -left-4 w-4 bg-[repeating-linear-gradient(to_bottom,#003049_0_16px,transparent_16px_32px)]" />
               <div className="absolute inset-y-0 left-0 w-2 bg-surf" />
-              <div className="absolute inset-y-0 -right-4 w-4 bg-[repeating-linear-gradient(to_bottom,transparent_0_16px,#03045E_16px_32px)]" />
+              <div className="absolute inset-y-0 -right-4 w-4 bg-[repeating-linear-gradient(to_bottom,transparent_0_16px,#003049_16px_32px)]" />
               <div className="absolute inset-y-0 right-0 w-2 bg-surf" />
 
               <div className="flex flex-col items-center px-4 text-center">
                 <PixelSprite action="hop" frameMs={110} className="-translate-x-5" />
                 {/* Pixel grass for it to hop on */}
-                <div className="h-2 w-56 bg-[repeating-linear-gradient(to_right,#00B4D8_0_8px,#90E0EF_8px_16px)]" />
+                <div className="h-2 w-56 bg-[repeating-linear-gradient(to_right,#C1121F_0_8px,#B5CEDD_8px_16px)]" />
                 <div className="mt-7 flex items-center gap-3">
                   <PixelSprite action="carrot" />
                   <span className="font-pixel text-2xl text-white sm:text-3xl">Hopping to Contact Hub...</span>

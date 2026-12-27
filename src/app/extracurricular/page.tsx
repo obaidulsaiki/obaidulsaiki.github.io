@@ -170,7 +170,7 @@ export default function ExtracurricularPage() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <h3 className="font-display text-3xl font-bold tracking-tight">{basisExecutiveSpotlight.role}</h3>
               <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 font-semibold">
-                <span className="h-2 w-2 rounded-full bg-[#00B4D8]" aria-hidden="true" /> Active Forum
+                <span className="h-2 w-2 rounded-full bg-[#669BBC]" aria-hidden="true" /> Active Forum
               </span>
             </div>
             <p className="mt-1 font-semibold">
