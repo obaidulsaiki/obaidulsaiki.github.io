@@ -210,7 +210,7 @@ export default function ExtracurricularPage() {
 
       {/* 3. Competitive programming */}
       <section id="competitive-programming" className="panel on-deep bg-deep text-deep-text">
-        <div className="mx-auto w-full max-w-[82.5rem] px-4 py-14 sm:px-8 sm:py-24 lg:px-10">
+        <div className="mx-auto w-full max-w-[90rem] px-4 py-14 sm:px-8 sm:py-24 lg:px-10">
           <h2 className="title-lg flex items-start gap-4 text-white">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-deep-raised text-accent-soft">
               <Trophy className="h-6 w-6" aria-hidden="true" />

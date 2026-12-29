@@ -61,7 +61,7 @@ export default function Navbar() {
   return (
     <MotionConfig reducedMotion="user">
     <header className="pointer-events-none sticky top-0 z-50 w-full px-2 pt-2 sm:px-4 sm:pt-3">
-      <div className="pointer-events-auto mx-auto flex h-[4.25rem] max-w-[82.5rem] items-center justify-between gap-2 rounded-full sm:gap-3 bg-white/85 pl-3 pr-3 shadow-bar backdrop-blur-xl sm:pl-4">
+      <div className="pointer-events-auto mx-auto flex h-[4.25rem] max-w-[90rem] items-center justify-between gap-2 rounded-full sm:gap-3 bg-white/85 pl-3 pr-3 shadow-bar backdrop-blur-xl sm:pl-4">
         {/* Brand / Logo */}
         <MagneticPull strength={0.18}>
           <Link
@@ -179,7 +179,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="pointer-events-auto mx-auto mt-2 max-w-[82.5rem] overflow-hidden rounded-2xl bg-white p-3 shadow-bar min-[1100px]:hidden"
+            className="pointer-events-auto mx-auto mt-2 max-w-[90rem] overflow-hidden rounded-2xl bg-white p-3 shadow-bar min-[1100px]:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {navItems.map((item) => {

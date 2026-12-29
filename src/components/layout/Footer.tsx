@@ -172,7 +172,7 @@ export default function Footer() {
 
   return (
     <footer className="panel on-deep mb-2 bg-deep text-deep-text sm:mb-4">
-      <div className="mx-auto w-full max-w-[82.5rem] space-y-6 px-5 py-10 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[90rem] space-y-6 px-5 py-10 sm:px-8 lg:px-10">
         {/* Tier 1: Identity + Visit Counter & Top Countries + Horizontal Navigation + Back to Top */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-6 border-b border-deep-line">
           {/* Identity & Visit Counter with Top Countries Popover */}

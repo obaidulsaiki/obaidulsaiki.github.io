@@ -84,6 +84,12 @@
     }
   }
 
+  @media (min-width: 1024px) {
+    html {
+      font-size: 80%;
+    }
+  }
+
   html.dark {
     color-scheme: dark;
   }
@@ -119,7 +125,7 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[82.5rem] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-8;
   }
 
   .title-xl {

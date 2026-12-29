@@ -302,7 +302,7 @@ Inquiry Type: ${activeReason}`;
 
   return (
     <div className="px-2 pb-16 pt-3 sm:px-4">
-      <div className="mx-auto grid max-w-[82.5rem] overflow-clip rounded-3xl bg-white shadow-card lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+      <div className="mx-auto grid max-w-[90rem] overflow-clip rounded-3xl bg-white shadow-card lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
         {/* Who you are writing to, and every direct way to reach me */}
         <aside className="on-deep bg-deep text-deep-text">
           <div className="px-6 py-10 sm:px-10 sm:py-14 lg:sticky lg:top-14">
