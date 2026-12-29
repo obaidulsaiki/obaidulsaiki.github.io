@@ -9,7 +9,7 @@ const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice
 export default function FeaturedResearch() {
   return (
     <section className="panel on-deep bg-deep py-16 text-deep-text sm:py-24">
-      <div className="mx-auto w-full max-w-[1000px] px-4 sm:px-8">
+      <div className="mx-auto w-full max-w-[62.5rem] px-4 sm:px-8">
         <h2 className="title-lg text-white">Selected papers</h2>
 
         <ol className="mt-10 space-y-3 sm:space-y-4">
@@ -20,7 +20,7 @@ export default function FeaturedResearch() {
             >
               <PaperCover
                 paper={paper}
-                className="h-28 items-center justify-between gap-4 p-5 md:h-full md:min-h-[190px] md:flex-col md:items-start md:p-4 md:row-span-2 lg:row-span-1"
+                className="h-28 items-center justify-between gap-4 p-5 md:h-full md:min-h-[11.875rem] md:flex-col md:items-start md:p-4 md:row-span-2 lg:row-span-1"
               />
               <div className="px-2 sm:px-4 md:px-0 md:pt-3">
                 <h3 className="font-display text-[1.375rem] font-bold leading-[1.2] tracking-tight text-white sm:text-2xl">

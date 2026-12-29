@@ -119,7 +119,7 @@ export default function EcgMonitor({ children }: { children: React.ReactNode }) 
         className="block aspect-[3/1] w-full"
       />
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-deep-line px-5 py-3 sm:px-7">
-        <p className="text-[15px]" role="status">
+        <p className="text-[0.9375rem]" role="status">
           {isAlert ? (
             <strong className="text-white">Early beat caught</strong>
           ) : (
@@ -132,7 +132,7 @@ export default function EcgMonitor({ children }: { children: React.ReactNode }) 
         <button
           type="button"
           onClick={() => heart.current.addEarlyBeat()}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-4 text-[15px] font-semibold text-ink-primary transition-colors hover:bg-accent-soft"
+          className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full bg-white px-4 text-[0.9375rem] font-semibold text-ink-primary transition-colors hover:bg-accent-soft"
         >
           <HeartPulse className="h-4 w-4 text-accent-primary" aria-hidden="true" /> Add an early beat
         </button>

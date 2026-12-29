@@ -52,7 +52,7 @@ export default function SystemMap({ projectId }: { projectId: string }) {
               setFlowIndex(index);
               setStepIndex(0);
             }}
-            className={`min-h-[40px] rounded-full px-3.5 text-sm font-semibold transition-colors ${
+            className={`min-h-[2.5rem] rounded-full px-3.5 text-sm font-semibold transition-colors ${
               index === flowIndex ? 'bg-ink-primary text-white' : 'bg-surface hover:bg-surface-hover'
             }`}
           >
@@ -120,7 +120,7 @@ export default function SystemMap({ projectId }: { projectId: string }) {
         })}
       </svg>
 
-      <p className="system-map-drawing mt-3 min-h-[3.25rem] text-[15px] leading-snug">
+      <p className="system-map-drawing mt-3 min-h-[3.25rem] text-[0.9375rem] leading-snug">
         <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 text-sm font-semibold tabular-nums">
           {stepIndex + 1}/{steps.length}
         </span>

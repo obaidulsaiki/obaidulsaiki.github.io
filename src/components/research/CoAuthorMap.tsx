@@ -209,7 +209,7 @@ export default function CoAuthorMap({ papers, selectedAuthor, onSelectAuthor }: 
           if (index === null || index === ME) onSelectAuthor(null);
           else onSelectAuthor(people[index].name === selectedAuthor ? null : people[index].name);
         }}
-        className={`h-[420px] w-full sm:h-[560px] ${hovered ? 'cursor-pointer' : ''}`}
+        className={`h-[26.25rem] w-full sm:h-[35rem] ${hovered ? 'cursor-pointer' : ''}`}
       />
       <p className="min-h-[4.5rem] border-t border-deep-line px-5 py-4 sm:px-8">
         {!person ? (

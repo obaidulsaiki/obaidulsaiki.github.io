@@ -121,7 +121,7 @@ export default function ResearchFilterToolbar({
           onClick={() => setShowFilters(!showFilters)}
           aria-expanded={showFilters}
           aria-controls="paper-filters"
-          className="flex min-h-[44px] w-full items-center gap-2 rounded-xl bg-surface px-4 text-[15px] font-semibold sm:hidden"
+          className="flex min-h-[2.75rem] w-full items-center gap-2 rounded-xl bg-surface px-4 text-[0.9375rem] font-semibold sm:hidden"
         >
           <SlidersHorizontal className="h-4 w-4 text-accent-primary" aria-hidden="true" />
           {showFilters ? 'Hide filters' : 'More filters'}
@@ -287,7 +287,7 @@ export default function ResearchFilterToolbar({
               {totalCount} publications
             </span>
 
-            <label className="flex min-h-[44px] cursor-pointer items-center gap-2 font-semibold">
+            <label className="flex min-h-[2.75rem] cursor-pointer items-center gap-2 font-semibold">
               <input
                 type="checkbox"
                 checked={filters.firstAuthorOnly}

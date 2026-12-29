@@ -40,7 +40,7 @@ const statusStyles: Record<ResearchPublication['status'], { label: string; class
 };
 
 const action =
-  'inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-surface px-3 text-[15px] font-semibold text-ink-primary transition-colors hover:bg-surface-hover sm:px-4 md:min-h-[36px]';
+  'inline-flex min-h-[2.75rem] items-center gap-1.5 rounded-full bg-surface px-3 text-[0.9375rem] font-semibold text-ink-primary transition-colors hover:bg-surface-hover sm:px-4 md:min-h-[2.25rem]';
 
 /** Where the paper, or its journal, can be found, plus the journal's own figures. */
 function IndexedBox({ paper }: { paper: ResearchPublication }) {
@@ -48,7 +48,7 @@ function IndexedBox({ paper }: { paper: ResearchPublication }) {
   return (
     <aside className="flex flex-col gap-2.5 rounded-2xl bg-canvas p-3.5 text-sm lg:w-[13.5rem] lg:shrink-0">
       <div>
-        <h4 className="flex items-center gap-2 text-[15px] font-bold">
+        <h4 className="flex items-center gap-2 text-[0.9375rem] font-bold">
           <Database className="h-4 w-4 text-accent-primary" aria-hidden="true" />
           {!isPublished && paper.indexedIn.length > 0 ? 'Journal indexed in' : 'Indexed in'}
         </h4>
@@ -133,12 +133,12 @@ export default function PublicationCard({ paper, index, isLinked, onAuthorClick 
         <div className="flex min-w-0 flex-1 flex-col gap-4 md:flex-row md:gap-5">
           <PaperCover
             paper={paper}
-            className="h-20 shrink-0 items-center justify-between gap-4 px-5 py-3 md:h-auto md:w-[7.25rem] md:flex-col md:items-start md:px-3.5 md:py-3.5 md:[&>p]:text-[15px]"
+            className="h-20 shrink-0 items-center justify-between gap-4 px-5 py-3 md:h-auto md:w-[7.25rem] md:flex-col md:items-start md:px-3.5 md:py-3.5 md:[&>p]:text-[0.9375rem]"
           />
 
           <div className="flex min-w-0 flex-1 flex-col px-2 pb-1 md:px-0 md:py-1.5">
             <div className="flex items-start justify-between gap-2">
-            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] font-semibold">
+            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.9375rem] font-semibold">
               <span className={`rounded-full px-3 py-0.5 ${status.classes}`}>{status.label}</span>
               {describeRank(paper)}
               <span className="font-normal text-ink-muted">
@@ -164,7 +164,7 @@ export default function PublicationCard({ paper, index, isLinked, onAuthorClick 
 
             <h3 className="mt-2 font-display text-xl font-bold leading-[1.2] tracking-tight">{paper.title}</h3>
 
-            <p className="mt-1.5 text-[15px] leading-snug text-ink-muted">
+            <p className="mt-1.5 text-[0.9375rem] leading-snug text-ink-muted">
               <span className="sr-only">Authors:</span>
             {paper.authorList.map((author, authorIndex) => {
               const isMe = author.toLowerCase().includes('obaidul');
@@ -190,7 +190,7 @@ export default function PublicationCard({ paper, index, isLinked, onAuthorClick 
             })}
             </p>
 
-            <p className="mt-1.5 text-[15px] leading-snug">
+            <p className="mt-1.5 text-[0.9375rem] leading-snug">
               <BookOpen className="mr-1.5 inline h-4 w-4 align-[-2px] text-accent-primary" aria-hidden="true" />
               <span className="font-semibold">{paper.venue}</span>
               {paper.location && (
@@ -216,7 +216,7 @@ export default function PublicationCard({ paper, index, isLinked, onAuthorClick 
                   rel="noopener noreferrer"
                   className={
                     isPublished
-                      ? 'inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-accent-primary px-3 text-[15px] sm:px-4 font-semibold text-white transition-colors hover:bg-accent-primaryDark md:min-h-[36px]'
+                      ? 'inline-flex min-h-[2.75rem] items-center gap-1.5 rounded-full bg-accent-primary px-3 text-[0.9375rem] sm:px-4 font-semibold text-white transition-colors hover:bg-accent-primaryDark md:min-h-[2.25rem]'
                       : action
                   }
                 >
@@ -278,12 +278,12 @@ export default function PublicationCard({ paper, index, isLinked, onAuthorClick 
                       className="grid gap-x-4 gap-y-2 rounded-2xl bg-canvas p-4 sm:grid-cols-[4rem_minmax(0,1fr)_auto]"
                     >
                       <span className="font-bold text-accent-primary">{label}</span>
-                      <span className="min-w-0 break-words text-[15px] leading-relaxed">{shown}</span>
+                      <span className="min-w-0 break-words text-[0.9375rem] leading-relaxed">{shown}</span>
                       <button
                         type="button"
                         onClick={() => copyCitation(format, text)}
                         aria-label={`Copy ${label} citation`}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 self-start justify-self-start rounded-full bg-surface px-4 text-[15px] font-semibold hover:bg-surface-hover"
+                        className="inline-flex min-h-[2.5rem] items-center gap-1.5 self-start justify-self-start rounded-full bg-surface px-4 text-[0.9375rem] font-semibold hover:bg-surface-hover"
                       >
                         {copiedFormat === format ? (
                           <Check className="h-4 w-4 text-accent-primary" strokeWidth={3} aria-hidden="true" />

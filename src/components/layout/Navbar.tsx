@@ -61,7 +61,7 @@ export default function Navbar() {
   return (
     <MotionConfig reducedMotion="user">
     <header className="pointer-events-none sticky top-0 z-50 w-full px-2 pt-2 sm:px-4 sm:pt-3">
-      <div className="pointer-events-auto mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-2 rounded-full sm:gap-3 bg-white/85 pl-3 pr-3 shadow-bar backdrop-blur-xl sm:pl-4">
+      <div className="pointer-events-auto mx-auto flex h-[4.25rem] max-w-[82.5rem] items-center justify-between gap-2 rounded-full sm:gap-3 bg-white/85 pl-3 pr-3 shadow-bar backdrop-blur-xl sm:pl-4">
         {/* Brand / Logo */}
         <MagneticPull strength={0.18}>
           <Link
@@ -104,7 +104,7 @@ export default function Navbar() {
                     onMouseEnter={() => setHoveredHref(item.href)}
                     onFocus={() => setHoveredHref(item.href)}
                     onBlur={() => setHoveredHref(null)}
-                    className={`relative block whitespace-nowrap px-1.5 xl:px-3.5 py-2 text-[14.5px] xl:text-[15px] font-medium rounded-full transition-colors duration-150 select-none ${
+                    className={`relative block whitespace-nowrap px-1.5 xl:px-3.5 py-2 text-[0.90625rem] xl:text-[0.9375rem] font-medium rounded-full transition-colors duration-150 select-none ${
                       active
                         ? 'text-ink-primary font-semibold'
                         : 'text-ink-muted hover:text-ink-primary'
@@ -152,7 +152,7 @@ export default function Navbar() {
                 e.preventDefault();
                 triggerBunnyHello();
               }}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap min-h-[44px] px-4 text-[15px] font-semibold text-white bg-accent-primary hover:bg-accent-primaryDark rounded-full transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap min-h-[2.75rem] px-4 text-[0.9375rem] font-semibold text-white bg-accent-primary hover:bg-accent-primaryDark rounded-full transition-colors duration-200 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Say Hello</span>
@@ -179,7 +179,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="pointer-events-auto mx-auto mt-2 max-w-[1320px] overflow-hidden rounded-2xl bg-white p-3 shadow-bar min-[1100px]:hidden"
+            className="pointer-events-auto mx-auto mt-2 max-w-[82.5rem] overflow-hidden rounded-2xl bg-white p-3 shadow-bar min-[1100px]:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {navItems.map((item) => {

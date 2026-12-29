@@ -24,7 +24,7 @@ export default function ProjectsPage() {
           ['Client systems', 'client-systems'],
         ]}
       >
-        <Link href="/experience/" className="btn btn-primary !min-h-[44px]">
+        <Link href="/experience/" className="btn btn-primary !min-h-[2.75rem]">
           View All Work &amp; Roles <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </PageHeader>

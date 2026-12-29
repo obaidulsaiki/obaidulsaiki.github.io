@@ -21,7 +21,7 @@ const speeds = [
   { label: 'Fast', steps: 3 },
 ];
 
-const pill = 'inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors';
+const pill = 'inline-flex min-h-[2.75rem] items-center gap-2 rounded-full px-4 text-[0.9375rem] font-semibold transition-colors';
 const choice = (isOn: boolean) =>
   `${pill} ${isOn ? 'bg-white text-ink-primary' : 'bg-deep-raised text-white hover:bg-deep-line'}`;
 
@@ -218,7 +218,7 @@ export default function NetworkLab() {
   return (
     <div ref={boxRef} className="on-deep overflow-hidden rounded-3xl bg-deep text-deep-text">
       <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[660px]">
+        <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[41.25rem]">
           <canvas
             ref={stageRef}
             role="img"
@@ -253,7 +253,7 @@ export default function NetworkLab() {
               </button>
             ))}
           </div>
-          <p className="pointer-events-none absolute inset-x-4 bottom-4 text-[15px] sm:inset-x-6 sm:bottom-6">
+          <p className="pointer-events-none absolute inset-x-4 bottom-4 text-[0.9375rem] sm:inset-x-6 sm:bottom-6">
             <span className="inline-block rounded-2xl bg-deep/80 px-4 py-2 backdrop-blur-sm">
               {neuron ? (
                 <>
@@ -296,7 +296,7 @@ export default function NetworkLab() {
           </div>
           <div className="flex flex-1 flex-col">
             <p className="font-semibold text-white">What its 32 neurons see</p>
-            <p className="text-[15px]">
+            <p className="text-[0.9375rem]">
               Each one learns a simple pattern. Together they solve the puzzle. Point at one to see it in the landscape.
             </p>
             <canvas
@@ -315,7 +315,7 @@ export default function NetworkLab() {
                 const found = findNeuron(event);
                 setNeuron(isSameNeuron(found, neuron) ? null : found);
               }}
-              className="mt-3 h-[420px] w-full cursor-pointer touch-manipulation lg:h-auto lg:min-h-[330px] lg:flex-1"
+              className="mt-3 h-[26.25rem] w-full cursor-pointer touch-manipulation lg:h-auto lg:min-h-[20.625rem] lg:flex-1"
             />
           </div>
         </div>

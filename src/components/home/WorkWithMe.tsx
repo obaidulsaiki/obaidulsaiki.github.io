@@ -3,7 +3,7 @@ import CvLink from '@/components/ui/CvLink';
 
 export default function WorkWithMe() {
   return (
-    <section className="wrap grid gap-3 sm:gap-4 md:grid-cols-2" aria-label="Work with me">
+    <section className="wrap grid gap-3 pt-20 sm:gap-4 sm:pt-28 md:grid-cols-2" aria-label="Work with me">
       <div className="rise rounded-3xl bg-surface p-7 sm:p-12">
         <h2 className="title-lg max-w-[14ch]">For research groups</h2>
         <p className="mt-4 max-w-[46ch] text-lg">

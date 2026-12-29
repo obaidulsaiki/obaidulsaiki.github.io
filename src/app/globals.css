@@ -73,8 +73,15 @@
   html {
     color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 104px;
+    scroll-padding-top: 6.5rem;
     @apply bg-canvas;
+  }
+
+  /* The size of the whole site: text, spacing and boxes are all measured in rem. Phones keep the full size. */
+  @media (min-width: 768px) {
+    html {
+      font-size: 90%;
+    }
   }
 
   html.dark {
@@ -112,26 +119,26 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[82.5rem] px-4 sm:px-6 lg:px-8;
   }
 
   .title-xl {
     @apply font-display font-bold text-ink-primary;
-    font-size: clamp(2.75rem, 6vw, 4.75rem);
+    font-size: clamp(2.75rem, 4.9vw, 4.25rem);
     line-height: 0.98;
     letter-spacing: -0.02em;
   }
 
   .title-lg {
     @apply font-display font-bold;
-    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-size: clamp(2rem, 3vw, 2.75rem);
     line-height: 1.04;
     letter-spacing: -0.015em;
   }
 
   .title-md {
     @apply font-display font-semibold;
-    font-size: clamp(1.375rem, 2vw, 1.625rem);
+    font-size: clamp(1.375rem, 1.8vw, 1.5rem);
     line-height: 1.18;
     letter-spacing: -0.005em;
   }
@@ -150,7 +157,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-5 text-base sm:px-6 font-semibold transition-colors duration-150;
+    @apply inline-flex min-h-[3.125rem] items-center justify-center gap-2 rounded-full px-5 text-base sm:px-6 font-semibold transition-colors duration-150;
   }
 
   .btn-primary {

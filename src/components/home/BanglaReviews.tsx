@@ -78,7 +78,7 @@ export default function BanglaReviews() {
         )}
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="min-w-0 flex-1 text-[15px] text-ink-muted" aria-live="polite">
+        <p className="min-w-0 flex-1 text-[0.9375rem] text-ink-muted" aria-live="polite">
           “{picked === null ? review.map((phrase) => phrase.english).join(', ').replace(/, (but|however|and), /, ', $1 ') : review[picked].english}”
         </p>
         <button
@@ -87,7 +87,7 @@ export default function BanglaReviews() {
             setIndex((index + 1) % reviews.length);
             setPicked(null);
           }}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-4 text-[15px] font-semibold transition-colors hover:bg-ink-primary hover:text-white"
+          className="inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 rounded-full bg-white px-4 text-[0.9375rem] font-semibold transition-colors hover:bg-ink-primary hover:text-white"
         >
           Next review <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>

@@ -218,7 +218,7 @@ export default function ResearchPage() {
           { label: 'Google Scholar', href: profileData.socials.scholar },
           { label: 'ORCID', href: profileData.socials.orcid },
         ].map(({ label, href }) => (
-          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[44px]">
+          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[2.75rem]">
             {label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         ))}
@@ -289,7 +289,7 @@ export default function ResearchPage() {
       </div>
 
       {/* 3. Flattened & Compacted Publication Cards List with Strict 10-per-Page Pagination */}
-      <section id="papers-ledger" className="mx-auto max-w-[940px] space-y-4 scroll-mt-24">
+      <section id="papers-ledger" className="mx-auto max-w-[58.75rem] space-y-4 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-border/60 pb-3">
           <div className="flex items-center gap-2">
             <h2 className="title-lg">
@@ -314,7 +314,7 @@ export default function ResearchPage() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <label className="flex items-center gap-2 text-[15px] font-semibold">
+          <label className="flex items-center gap-2 text-[0.9375rem] font-semibold">
             Sort by
             <select
               value={sort}
@@ -323,7 +323,7 @@ export default function ResearchPage() {
                 setCurrentPage(1);
                 setLinkedPaper(null);
               }}
-              className="min-h-[44px] cursor-pointer rounded-full border border-surface-border bg-white px-4 font-medium outline-none focus:border-accent-primary"
+              className="min-h-[2.75rem] cursor-pointer rounded-full border border-surface-border bg-white px-4 font-medium outline-none focus:border-accent-primary"
             >
               {sortOptions.map((option) => (
                 <option key={option.id} value={option.id}>
@@ -336,7 +336,7 @@ export default function ResearchPage() {
             <button
               type="button"
               onClick={downloadBibtex}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-surface px-4 text-[15px] font-semibold transition-colors hover:bg-surface-hover"
+              className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full bg-surface px-4 text-[0.9375rem] font-semibold transition-colors hover:bg-surface-hover"
             >
               <Download className="h-4 w-4 text-accent-primary" aria-hidden="true" />
               Download BibTeX ({filteredPapers.length})

@@ -22,7 +22,7 @@ export default function PageHeader({ title, intro, sections = [], children }: Pa
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="inline-flex min-h-[44px] items-center rounded-full bg-surface px-4 text-[15px] font-semibold transition-colors hover:bg-ink-primary hover:text-white"
+                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-surface px-4 text-[0.9375rem] font-semibold transition-colors hover:bg-ink-primary hover:text-white"
                 >
                   {label}
                 </a>

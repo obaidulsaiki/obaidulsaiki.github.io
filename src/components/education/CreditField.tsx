@@ -39,7 +39,7 @@ interface MovingDot {
 }
 
 const choice = (isOn: boolean) =>
-  `inline-flex min-h-[44px] items-center rounded-full px-4 text-[15px] font-semibold transition-colors ${
+  `inline-flex min-h-[2.75rem] items-center rounded-full px-4 text-[0.9375rem] font-semibold transition-colors ${
     isOn ? 'bg-white text-ink-primary' : 'bg-deep-raised text-white hover:bg-deep-line'
   }`;
 
@@ -204,7 +204,7 @@ export default function CreditField() {
       </p>
 
       <div className="on-deep overflow-hidden rounded-3xl bg-deep text-deep-text">
-        <div className="grid lg:h-[680px] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <div className="grid lg:h-[42.5rem] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           <div className="flex min-h-0 flex-col">
             <div className="flex flex-wrap gap-2 p-4 sm:p-6 sm:pb-3" role="group" aria-label="Arrange the dots">
               {arrangements.map(({ id, label }) => (
@@ -243,7 +243,7 @@ export default function CreditField() {
                 const found = allCourses.find(({ course }) => course.code === code);
                 if (found) showCourse(found.subject, found.course.code);
               }}
-              className={`h-[440px] w-full font-display sm:h-[520px] lg:h-auto lg:min-h-0 lg:flex-1 ${hovered ? 'cursor-pointer' : ''}`}
+              className={`h-[27.5rem] w-full font-display sm:h-[32.5rem] lg:h-auto lg:min-h-0 lg:flex-1 ${hovered ? 'cursor-pointer' : ''}`}
             />
             <div className="flex min-h-[4.5rem] flex-wrap items-center gap-x-6 gap-y-2 border-t border-deep-line px-4 py-3 sm:px-6">
               {hovered ? (
@@ -253,7 +253,7 @@ export default function CreditField() {
               ) : (
                 <ul className="flex flex-wrap gap-x-5 gap-y-1.5" aria-label="What the colours mean">
                   {gradeOrder.map((grade) => (
-                    <li key={grade} className="flex items-center gap-2 text-[15px]">
+                    <li key={grade} className="flex items-center gap-2 text-[0.9375rem]">
                       <span className="h-3 w-3 rounded-full" style={{ backgroundColor: gradeColours[grade] }} aria-hidden="true" />
                       <strong className="text-white">{grade}</strong> {creditsWith(grade)} credits
                     </li>
@@ -276,7 +276,7 @@ export default function CreditField() {
                     showCourse(Number(event.target.value), null);
                     setArrangement('subject');
                   }}
-                  className="min-h-[48px] w-full cursor-pointer appearance-none truncate rounded-xl bg-deep-raised pl-4 pr-11 text-base font-semibold text-white"
+                  className="min-h-[3rem] w-full cursor-pointer appearance-none truncate rounded-xl bg-deep-raised pl-4 pr-11 text-base font-semibold text-white"
                 >
                   {courseCategories.map((item, index) => (
                     <option key={item.category} value={index} className="bg-deep text-white">
@@ -289,7 +289,7 @@ export default function CreditField() {
                   aria-hidden="true"
                 />
               </div>
-              <p className="mt-2 text-[15px]">
+              <p className="mt-2 text-[0.9375rem]">
                 {category.courses.length} courses, {subjectCredits} credits
               </p>
             </div>
@@ -333,7 +333,7 @@ export default function CreditField() {
                       />
                     </button>
                     {isOpen && (
-                      <p className="bg-deep-raised px-4 pb-4 pl-11 text-[15px] leading-relaxed sm:px-6 sm:pl-[3.25rem]">
+                      <p className="bg-deep-raised px-4 pb-4 pl-11 text-[0.9375rem] leading-relaxed sm:px-6 sm:pl-[3.25rem]">
                         {course.description}
                       </p>
                     )}

@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 
 const NetworkLab = dynamic(() => import('@/components/home/NetworkLab'), {
   ssr: false,
-  loading: () => <div className="h-[1520px] rounded-3xl bg-deep sm:h-[1570px] lg:h-[930px]" aria-busy="true" />,
+  loading: () => <div className="h-[95rem] rounded-3xl bg-deep sm:h-[98.125rem] lg:h-[58.125rem]" aria-busy="true" />,
 });
 
 export default function LabSection() {

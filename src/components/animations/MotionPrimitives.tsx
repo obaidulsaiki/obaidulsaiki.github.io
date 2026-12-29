@@ -105,7 +105,7 @@ export function SlidingFilterTabs({
   onSelect,
   layoutPrefix,
   roundedClass = 'rounded-full',
-  buttonPaddingClass = 'px-4 py-2.5 text-[15px]',
+  buttonPaddingClass = 'px-4 py-2.5 text-[0.9375rem]',
   prefixNode,
   containerClassName = 'flex flex-wrap items-center gap-2',
 }: SlidingFilterTabsProps) {

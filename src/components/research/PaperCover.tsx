@@ -175,7 +175,7 @@ export default function PaperCover({ paper, className = '' }: PaperCoverProps) {
   return (
     <div className={`theme-light flex overflow-hidden rounded-2xl ${colours} ${className}`}>
       <p className="font-display text-lg font-bold leading-tight">{paper.publisher}</p>
-      <svg viewBox="0 0 120 100" className="h-full min-h-0 w-full max-w-[150px] flex-1 self-center md:h-auto" aria-hidden="true">
+      <svg viewBox="0 0 120 100" className="h-full min-h-0 w-full max-w-[9.375rem] flex-1 self-center md:h-auto" aria-hidden="true">
         {art}
       </svg>
       <p className="font-display text-lg font-bold leading-none">{paper.year}</p>

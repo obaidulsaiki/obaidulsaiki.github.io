@@ -88,7 +88,7 @@ function Label({
   required?: boolean;
 }) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-[15px] font-semibold">
+    <label htmlFor={htmlFor} className="mb-1.5 block text-[0.9375rem] font-semibold">
       {children} {required && <span className="text-accent-primary">*</span>}
     </label>
   );
@@ -302,14 +302,14 @@ Inquiry Type: ${activeReason}`;
 
   return (
     <div className="px-2 pb-16 pt-3 sm:px-4">
-      <div className="mx-auto grid max-w-[1320px] overflow-clip rounded-3xl bg-white shadow-card lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+      <div className="mx-auto grid max-w-[82.5rem] overflow-clip rounded-3xl bg-white shadow-card lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
         {/* Who you are writing to, and every direct way to reach me */}
         <aside className="on-deep bg-deep text-deep-text">
           <div className="px-6 py-10 sm:px-10 sm:py-14 lg:sticky lg:top-14">
             <p className="font-semibold text-accent-soft">Direct Dispatch</p>
             <h1
               className="mt-3 font-display font-bold tracking-tight text-white"
-              style={{ fontSize: 'clamp(2.25rem, 4vw, 3.375rem)', lineHeight: 1.02 }}
+              style={{ fontSize: 'clamp(2.25rem, 3.4vw, 3rem)', lineHeight: 1.02 }}
             >
               Contact Hub &amp; Collaborations
             </h1>
@@ -318,7 +318,7 @@ Inquiry Type: ${activeReason}`;
               Imaging/EEG, or hire for AI Engineering roles.
             </p>
 
-            <h2 className="mt-12 text-[15px] font-semibold text-accent-soft">Alternative Direct Channels</h2>
+            <h2 className="mt-12 text-[0.9375rem] font-semibold text-accent-soft">Alternative Direct Channels</h2>
             <dl className="mt-2 divide-y divide-deep-line">
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4">
                 <div className="min-w-0">
@@ -352,7 +352,7 @@ Inquiry Type: ${activeReason}`;
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Chat on WhatsApp"
-                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white px-4 text-[15px] font-semibold text-ink-primary transition-colors hover:bg-accent-soft"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white px-4 text-[0.9375rem] font-semibold text-ink-primary transition-colors hover:bg-accent-soft"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat
                   </a>
@@ -368,7 +368,7 @@ Inquiry Type: ${activeReason}`;
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-full min-h-[52px] items-center gap-2.5 rounded-2xl bg-deep-raised px-4 py-2 text-[15px] font-semibold leading-tight text-white transition-colors hover:bg-white hover:text-ink-primary"
+                    className="group flex h-full min-h-[3.25rem] items-center gap-2.5 rounded-2xl bg-deep-raised px-4 py-2 text-[0.9375rem] font-semibold leading-tight text-white transition-colors hover:bg-white hover:text-ink-primary"
                   >
                     <Icon className="h-[18px] w-[18px] shrink-0 text-accent-soft group-hover:text-accent-primary" aria-hidden="true" />
                     {name}
@@ -397,7 +397,7 @@ Inquiry Type: ${activeReason}`;
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-7">
               <fieldset>
-                <legend className="mb-3 text-[15px] font-semibold">Select Purpose of Contact</legend>
+                <legend className="mb-3 text-[0.9375rem] font-semibold">Select Purpose of Contact</legend>
                 <div className="grid gap-1 rounded-2xl border-[1.5px] border-surface-border bg-canvas p-1 sm:grid-cols-2">
                   {(Object.keys(TRACKS) as InquiryMode[]).map((id) => {
                     const Icon = TRACKS[id].icon;
@@ -408,7 +408,7 @@ Inquiry Type: ${activeReason}`;
                         type="button"
                         aria-pressed={active}
                         onClick={() => handleModeSwitch(id)}
-                        className={`flex min-h-[52px] items-center justify-center gap-2 rounded-[1.25rem] px-2 text-[15px] font-semibold leading-tight transition sm:text-sm xl:text-base ${
+                        className={`flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[1.25rem] px-2 text-[0.9375rem] font-semibold leading-tight transition sm:text-sm xl:text-base ${
                           active ? 'bg-ink-primary text-white' : 'text-ink-muted hover:text-ink-primary'
                         }`}
                       >
@@ -418,7 +418,7 @@ Inquiry Type: ${activeReason}`;
                     );
                   })}
                 </div>
-                <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">
+                <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-muted">
                   <span className="font-semibold text-ink-primary">
                     {track.track}: {track.title}.
                   </span>{' '}
@@ -428,7 +428,7 @@ Inquiry Type: ${activeReason}`;
 
               <fieldset>
                 <legend className="mb-3 flex w-full flex-wrap items-baseline justify-between gap-x-4">
-                  <span className="text-[15px] font-semibold">Reason for Contacting</span>
+                  <span className="text-[0.9375rem] font-semibold">Reason for Contacting</span>
                   <span className="text-sm text-ink-subtle">Click a tag to select</span>
                 </legend>
                 <div className="flex flex-wrap gap-2">
@@ -443,7 +443,7 @@ Inquiry Type: ${activeReason}`;
                           setSelectedReason(reason.label);
                           setCustomReason('');
                         }}
-                        className={`min-h-[42px] rounded-full border-[1.5px] px-4 text-[15px] font-medium transition-colors ${
+                        className={`min-h-[2.625rem] rounded-full border-[1.5px] px-4 text-[0.9375rem] font-medium transition-colors ${
                           active
                             ? 'border-accent-primary bg-accent-primary text-white'
                             : 'border-surface-border hover:border-ink-primary'
@@ -540,7 +540,7 @@ Inquiry Type: ${activeReason}`;
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="btn btn-primary w-full !min-h-[56px] text-lg disabled:cursor-not-allowed disabled:opacity-70"
+                  className="btn btn-primary w-full !min-h-[3.5rem] text-lg disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {status === 'submitting' ? (
                     <>
@@ -553,11 +553,11 @@ Inquiry Type: ${activeReason}`;
                   )}
                 </button>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-x-7">
-                  <button type="button" onClick={copyStructuredNote} className="link inline-flex min-h-[44px] items-center gap-1.5">
+                  <button type="button" onClick={copyStructuredNote} className="link inline-flex min-h-[2.75rem] items-center gap-1.5">
                     {copiedNote ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                     <span aria-live="polite">{copiedNote ? 'Note Copied!' : 'Copy Note'}</span>
                   </button>
-                  <a href={fullMailtoLink} className="link inline-flex min-h-[44px] items-center">
+                  <a href={fullMailtoLink} className="link inline-flex min-h-[2.75rem] items-center">
                     Open in mail app instead →
                   </a>
                 </div>

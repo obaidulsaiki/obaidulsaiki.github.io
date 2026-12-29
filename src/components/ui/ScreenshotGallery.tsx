@@ -26,7 +26,7 @@ export default function ScreenshotGallery({ title, screenshots }: { title: strin
             type="button"
             aria-pressed={position === index}
             onClick={() => setIndex(position)}
-            className={`min-h-[40px] rounded-full px-3.5 text-sm font-semibold transition-colors ${
+            className={`min-h-[2.5rem] rounded-full px-3.5 text-sm font-semibold transition-colors ${
               position === index ? 'bg-ink-primary text-white' : 'bg-surface hover:bg-surface-hover'
             }`}
           >
@@ -54,7 +54,7 @@ export default function ScreenshotGallery({ title, screenshots }: { title: strin
           <Maximize2 className="h-4 w-4" aria-hidden="true" />
         </span>
       </button>
-      <p className="mt-3 min-h-[2.75rem] text-[15px] leading-snug" aria-live="polite">
+      <p className="mt-3 min-h-[2.75rem] text-[0.9375rem] leading-snug" aria-live="polite">
         {shot.caption}
       </p>
 
@@ -96,7 +96,7 @@ export default function ScreenshotGallery({ title, screenshots }: { title: strin
             }`}
           />
         </div>
-        <p className="px-3 py-3 text-[15px] leading-snug sm:px-5">{shot.caption}</p>
+        <p className="px-3 py-3 text-[0.9375rem] leading-snug sm:px-5">{shot.caption}</p>
       </dialog>
     </div>
   );

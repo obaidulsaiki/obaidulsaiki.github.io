@@ -93,7 +93,7 @@ export default function SiteSearch() {
           <button
             type="button"
             onClick={close}
-            className="min-h-[36px] shrink-0 rounded-full bg-surface px-3.5 text-sm font-semibold transition-colors hover:bg-surface-hover"
+            className="min-h-[2.25rem] shrink-0 rounded-full bg-surface px-3.5 text-sm font-semibold transition-colors hover:bg-surface-hover"
           >
             Close
           </button>

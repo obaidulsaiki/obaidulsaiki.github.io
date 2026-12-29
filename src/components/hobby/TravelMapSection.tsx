@@ -423,7 +423,7 @@ export default function TravelMapSection() {
           ref={mapContainerRef}
           onPointerDown={() => setIsWheelZoomOn(true)}
           onPointerLeave={() => setIsWheelZoomOn(false)}
-          className="relative w-full aspect-[16/9] max-h-[600px] rounded-2xl bg-[rgb(var(--map-water))] overflow-hidden flex items-center justify-center select-none shadow-inner border border-[#B5CEDD]"
+          className="relative w-full aspect-[16/9] max-h-[37.5rem] rounded-2xl bg-[rgb(var(--map-water))] overflow-hidden flex items-center justify-center select-none shadow-inner border border-[#B5CEDD]"
         >
           <svg
             ref={svgRef}

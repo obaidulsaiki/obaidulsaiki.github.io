@@ -138,7 +138,7 @@ export default function BunnyPageFlip() {
                     transition={{ type: 'spring', stiffness: 500, damping: 25, delay: 0.12 }}
                     className="absolute right-full top-12 z-40 mr-5 origin-right"
                   >
-                    <div className="pixel-box flex w-max max-w-[230px] items-center gap-3 bg-white px-4 py-2.5 sm:max-w-none">
+                    <div className="pixel-box flex w-max max-w-[14.375rem] items-center gap-3 bg-white px-4 py-2.5 sm:max-w-none">
                       <span className="font-pixel text-xl leading-tight text-ink-primary">
                         {isAlreadyOnContact ? "You're already here! Hop around!" : 'Saying hello? Hop in!'}
                       </span>

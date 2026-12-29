@@ -55,7 +55,7 @@ export default function AboutMe() {
       <div className="mt-9 grid gap-3 sm:gap-4 lg:grid-cols-12">
         <div className="rise flex flex-col justify-between gap-8 rounded-3xl bg-surface p-7 sm:p-10 lg:col-span-6">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[15px] font-semibold">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[0.9375rem] font-semibold">
               <Sparkles className="h-4 w-4 text-accent-primary" aria-hidden="true" /> {profileData.title}
             </p>
             <p className="mt-6 text-lg leading-relaxed sm:text-xl sm:leading-relaxed">{profileData.bioParagraphs[0]}</p>

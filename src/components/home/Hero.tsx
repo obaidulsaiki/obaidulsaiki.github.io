@@ -39,7 +39,7 @@ export default function Hero() {
     <section className="wrap pt-6 sm:pt-10">
       <div className="grid items-center gap-x-12 gap-y-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-x-16">
         <div>
-          <p className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-card sm:text-[15px]">
+          <p className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-card sm:text-[0.9375rem]">
             <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#669BBC] opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#669BBC]" />
@@ -50,7 +50,7 @@ export default function Hero() {
             <span className="block font-display text-2xl font-medium sm:text-[1.75rem]">Hello, I&apos;m</span>
             <span
               className="mt-1 block font-display font-bold"
-              style={{ fontSize: 'clamp(3.5rem, 8.4vw, 7.25rem)', lineHeight: 0.88, letterSpacing: '-0.035em', fontStretch: '108%' }}
+              style={{ fontSize: 'clamp(3.5rem, 7vw, 6.25rem)', lineHeight: 0.88, letterSpacing: '-0.035em', fontStretch: '108%' }}
             >
               Obaidul <br />
               Haque
@@ -83,7 +83,7 @@ export default function Hero() {
                 <a
                   href={href}
                   {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-surface px-4 font-semibold transition-colors hover:bg-ink-primary hover:text-white"
+                  className="inline-flex min-h-[2.875rem] items-center gap-2 rounded-full bg-surface px-4 font-semibold transition-colors hover:bg-ink-primary hover:text-white"
                 >
                   <Icon className="h-[18px] w-[18px]" aria-hidden="true" /> {name}
                 </a>
@@ -93,15 +93,15 @@ export default function Hero() {
         </div>
 
         {/* The portrait looks to the left, so it sits on the right and faces the text. */}
-        <div className="relative order-first w-full pr-3 sm:pr-5 md:order-none md:ml-auto md:max-w-[500px]">
+        <div className="relative order-first w-full pr-3 sm:pr-5 md:order-none md:ml-auto md:max-w-[31.25rem]">
           <div aria-hidden="true" className="absolute bottom-0 left-3 right-0 top-3 translate-y-3 rounded-3xl bg-surf sm:left-5 sm:top-5 sm:translate-y-5" />
           <ScanPortrait>
             <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-white/90 py-2.5 pl-4 pr-2.5 backdrop-blur-md">
-              <p className="flex items-center gap-1.5 text-[15px] font-semibold leading-tight">
+              <p className="flex items-center gap-1.5 text-[0.9375rem] font-semibold leading-tight">
                 <MapPin className="h-4 w-4 shrink-0 text-accent-primary" aria-hidden="true" />
                 {profileData.location}
               </p>
-              <p className="rounded-xl bg-deep px-3 py-1.5 text-[15px] font-semibold text-white">
+              <p className="rounded-xl bg-deep px-3 py-1.5 text-[0.9375rem] font-semibold text-white">
                 {profileData.universityShort}
               </p>
             </div>

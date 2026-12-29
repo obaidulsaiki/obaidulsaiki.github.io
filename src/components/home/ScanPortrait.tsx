@@ -221,7 +221,7 @@ export default function ScanPortrait({ children }: { children: React.ReactNode }
         <button
           type="button"
           onClick={startScan}
-          className="absolute right-3 top-3 inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white/90 px-4 text-sm font-semibold backdrop-blur-md transition-colors hover:bg-white"
+          className="absolute right-3 top-3 inline-flex min-h-[2.5rem] items-center gap-2 rounded-full bg-white/90 px-4 text-sm font-semibold backdrop-blur-md transition-colors hover:bg-white"
         >
           <RotateCcw className="h-4 w-4 text-accent-primary" aria-hidden="true" /> Scan again
         </button>

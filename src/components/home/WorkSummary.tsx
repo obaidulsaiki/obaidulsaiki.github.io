@@ -11,7 +11,7 @@ const summaries: Record<string, string> = {
 export default function WorkSummary() {
   return (
     <section className="panel bg-surface">
-      <div className="mx-auto grid w-full max-w-[1320px] gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:px-10 lg:grid-cols-[1fr_1.7fr]">
+      <div className="mx-auto grid w-full max-w-[82.5rem] gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:px-10 lg:grid-cols-[1fr_1.7fr]">
         <div>
           <h2 className="title-lg max-w-[12ch]">Where I have worked</h2>
           <Link href="/experience/" className="link mt-5 inline-block py-1">

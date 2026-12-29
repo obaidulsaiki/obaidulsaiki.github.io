@@ -13,12 +13,12 @@ export default function TravelMapLoading() {
             <span className="ml-1 text-base font-bold text-ink-subtle sm:text-xl">/ 64</span>
           </p>
         </div>
-        <div className="flex aspect-[16/9] max-h-[600px] w-full items-center justify-center rounded-2xl bg-[rgb(var(--map-water))]">
+        <div className="flex aspect-[16/9] max-h-[37.5rem] w-full items-center justify-center rounded-2xl bg-[rgb(var(--map-water))]">
           <p className="font-semibold text-ink-muted">Loading the map…</p>
         </div>
-        <div className="h-[74px]" />
+        <div className="h-[4.625rem]" />
       </div>
-      <div className="h-[284px] rounded-2xl border border-surface-border bg-white sm:h-[146px] xl:h-[116px]" />
+      <div className="h-[17.75rem] rounded-2xl border border-surface-border bg-white sm:h-[9.125rem] xl:h-[7.25rem]" />
     </div>
   );
 }

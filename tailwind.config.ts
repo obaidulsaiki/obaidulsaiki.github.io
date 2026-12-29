@@ -66,6 +66,11 @@ const config: Config = {
         bangla: ['var(--font-bangla)', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },
+      // Small text stops shrinking where it would get hard to read.
+      fontSize: {
+        xs: ['max(0.75rem, 12px)', { lineHeight: '1rem' }],
+        sm: ['max(0.875rem, 13px)', { lineHeight: '1.25rem' }],
+      },
       borderRadius: {
         xl: '0.875rem',
         '2xl': '1.5rem',
