@@ -143,7 +143,7 @@ export interface OpenSourceProject {
   facts: string[];
   tech: string[];
   githubUrl: string;
-  /** A project with pictures gets the full width of the page. */
+  /** Without pictures, the card shows only the diagram. */
   screenshots?: Screenshot[];
 }
 

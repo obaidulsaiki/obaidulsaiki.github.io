@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Bot, Check, Lock } from 'lucide-react';
-import ScreenshotGallery from '@/components/ui/ScreenshotGallery';
-import SystemMap from '@/components/ui/SystemMap';
+import ProjectMedia from '@/components/projects/ProjectMedia';
+import TechList from '@/components/ui/TechList';
 import { featuredProjects, openSourceProjects } from '@/data/experience';
 
 /** Every project: open source first, then the client systems. */
@@ -9,29 +9,17 @@ export default function ProjectsShowcase() {
   return (
     <section className="wrap pb-16 pt-10 sm:pb-20 sm:pt-14">
       <h2 id="open-source" className="title-lg">Open-source projects</h2>
-      <div className="mt-8 grid gap-3 sm:gap-4 md:grid-cols-2">
-        {openSourceProjects.map((project, index) => (
+      <div className="mt-8 space-y-4 sm:space-y-6">
+        {openSourceProjects.map((project) => (
           <article
             key={project.id}
             id={project.id}
-            className={`rise flex flex-col rounded-3xl p-6 sm:p-9 ${index % 2 === 0 ? 'bg-surface' : 'bg-accent-softLight'} ${
-              project.screenshots ? 'gap-x-10 md:col-span-2 lg:grid lg:grid-cols-2' : ''
-            }`}
+            className="card grid items-center gap-x-12 gap-y-8 p-5 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
           >
             <div>
               <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h3>
-              <p className="mt-1 text-lg font-semibold">{project.subtitle}</p>
+              <p className="mt-1 text-lg font-semibold text-accent-primary">{project.subtitle}</p>
               <p className="mt-4 text-ink-secondary">{project.description}</p>
-              <div className="mt-6">
-                <SystemMap projectId={project.id} />
-              </div>
-            </div>
-            <div className="flex grow flex-col">
-              {project.screenshots && (
-                <div className="mt-6 lg:mt-0">
-                  <ScreenshotGallery title={project.title} screenshots={project.screenshots} />
-                </div>
-              )}
               <ul className="mt-5 space-y-2">
                 {project.facts.map((fact) => (
                   <li key={fact} className="flex gap-2.5">
@@ -40,16 +28,14 @@ export default function ProjectsShowcase() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-ink-secondary">{project.tech.join(', ')}</p>
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link !text-accent-primaryDark mt-auto inline-flex items-center gap-1 self-start pt-6"
-              >
+              <div className="mt-6">
+                <TechList tech={project.tech} />
+              </div>
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7">
                 View the code <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+            <ProjectMedia project={project} />
           </article>
         ))}
       </div>
@@ -71,13 +57,9 @@ export default function ProjectsShowcase() {
             <h3 className="mt-3 font-display text-2xl font-bold tracking-tight">{project.title}</h3>
             <p className="font-semibold">{project.subtitle}</p>
             <p className="mt-3 text-ink-secondary">{project.description}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {project.tech.map((tech) => (
-                <li key={tech} className="rounded-full bg-surface px-3 py-1 text-sm font-medium">
-                  {tech}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-4">
+              <TechList tech={project.tech} />
+            </div>
             <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
               <span className="inline-flex items-center gap-1.5 text-ink-muted">
                 <Lock className="h-4 w-4" aria-hidden="true" /> Private client code

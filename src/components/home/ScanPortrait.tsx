@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
+import PixelSprite from '@/components/common/PixelBunny';
 import { clamp, prefersReducedMotion, prepareCanvas, useFrameWhileVisible } from '@/lib/canvas';
 
 const SRC = '/images/portrait.webp';
@@ -11,6 +13,7 @@ const FOCUS = { x: 0.5, y: 0.14 };
 const DOT = 6;
 const SCAN_MS = 2600;
 const LENS = 105;
+const GREETING_MS = 5000;
 const BACKDROP = '0, 36, 56';
 
 interface Dot {
@@ -65,11 +68,20 @@ export default function ScanPortrait({ children }: { children: React.ReactNode }
   const scanStart = useRef<number | null>(null);
   const lens = useRef({ x: 0, y: 0, targetX: 0, targetY: 0, radius: 0, isOn: false });
   const [isReady, setIsReady] = useState(false);
+  const [isRecognised, setIsRecognised] = useState(false);
 
   const startScan = useCallback(() => {
     lens.current.isOn = false;
+    setIsRecognised(false);
     scanStart.current = performance.now();
   }, []);
+
+  // The greeting after a scan leaves by itself.
+  useEffect(() => {
+    if (!isRecognised) return;
+    const timer = setTimeout(() => setIsRecognised(false), GREETING_MS);
+    return () => clearTimeout(timer);
+  }, [isRecognised]);
 
   useEffect(() => {
     const photo = photoRef.current;
@@ -147,7 +159,10 @@ export default function ScanPortrait({ children }: { children: React.ReactNode }
       context.fillStyle = '#FFFFFF';
       context.fillRect(0, line - 1, width, 2);
       context.globalAlpha = 1;
-      if (progress === 1) scanStart.current = null;
+      if (progress === 1) {
+        scanStart.current = null;
+        setIsRecognised(true);
+      }
       return;
     }
 
@@ -227,6 +242,28 @@ export default function ScanPortrait({ children }: { children: React.ReactNode }
         </button>
       )}
       {children}
+      <div role="status" className="pointer-events-none absolute inset-x-3 bottom-[4.75rem] flex justify-center sm:bottom-[5.5rem]">
+        <AnimatePresence>
+          {isRecognised && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.4, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.7, y: 10 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+              className="pixel-box theme-light flex items-center gap-2 bg-white px-2.5 py-1 sm:gap-3 sm:px-4 sm:py-2"
+            >
+              {/* Small on phones, where the photo is low and the face must stay visible. */}
+              <span className="shrink-0 sm:hidden">
+                <PixelSprite action="wave" scale={1} />
+              </span>
+              <span className="hidden shrink-0 sm:block">
+                <PixelSprite action="wave" scale={2} />
+              </span>
+              <span className="whitespace-nowrap font-pixel text-lg leading-tight sm:text-2xl">Oh, this is Obaidul!</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
