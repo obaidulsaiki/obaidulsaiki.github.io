@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Bot, Check, Lock } from 'lucide-react';
+import ScreenshotGallery from '@/components/ui/ScreenshotGallery';
 import SystemMap from '@/components/ui/SystemMap';
 import { featuredProjects, openSourceProjects } from '@/data/experience';
 
@@ -12,7 +13,7 @@ export default function FeaturedProjects() {
           <p className="mb-2 font-semibold text-accent-primary">Applied AI &amp; Engineering</p>
           <h2 className="title-lg">Featured Systems &amp; Applications</h2>
           <p className="mt-3 max-w-[64ch] text-lg text-ink-muted">
-            Production full-stack systems combining Java Spring Boot backends, local LLM integrations, and reactive web
+            Production full-stack systems combining Java Spring Boot and Python backends, local LLM integrations, and reactive web
             architectures.
           </p>
         </div>
@@ -25,31 +26,42 @@ export default function FeaturedProjects() {
         {openSourceProjects.map((project, index) => (
           <article
             key={project.id}
-            className={`rise flex flex-col rounded-3xl p-6 sm:p-9 ${index === 0 ? 'bg-surface' : 'bg-accent-softLight'}`}
+            className={`rise flex flex-col rounded-3xl p-6 sm:p-9 ${index % 2 === 0 ? 'bg-surface' : 'bg-accent-softLight'} ${
+              project.screenshots ? 'gap-x-10 md:col-span-2 lg:grid lg:grid-cols-2' : ''
+            }`}
           >
-            <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h3>
-            <p className="mt-1 text-lg font-semibold">{project.subtitle}</p>
-            <p className="mt-4 text-ink-secondary">{project.description}</p>
-            <div className="mt-6">
-              <SystemMap projectId={project.id} />
+            <div>
+              <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h3>
+              <p className="mt-1 text-lg font-semibold">{project.subtitle}</p>
+              <p className="mt-4 text-ink-secondary">{project.description}</p>
+              <div className="mt-6">
+                <SystemMap projectId={project.id} />
+              </div>
             </div>
-            <ul className="mt-5 space-y-2">
-              {project.facts.map((fact) => (
-                <li key={fact} className="flex gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-accent-primary" strokeWidth={3} aria-hidden="true" />
-                  {fact}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-ink-secondary">{project.tech.join(', ')}</p>
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link !text-accent-primaryDark mt-auto inline-flex items-center gap-1 self-start pt-6"
-            >
-              View the code <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="flex grow flex-col">
+              {project.screenshots && (
+                <div className="mt-6 lg:mt-0">
+                  <ScreenshotGallery title={project.title} screenshots={project.screenshots} />
+                </div>
+              )}
+              <ul className="mt-5 space-y-2">
+                {project.facts.map((fact) => (
+                  <li key={fact} className="flex gap-2.5">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-accent-primary" strokeWidth={3} aria-hidden="true" />
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-ink-secondary">{project.tech.join(', ')}</p>
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link !text-accent-primaryDark mt-auto inline-flex items-center gap-1 self-start pt-6"
+              >
+                View the code <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </article>
         ))}
       </div>

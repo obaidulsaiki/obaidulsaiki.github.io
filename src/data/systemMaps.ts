@@ -44,6 +44,60 @@ export const systemMaps: Record<string, SystemMapData> = {
       },
     ],
   },
+  'extract-me': {
+    nodes: [
+      { id: 'web', label: 'Next.js', note: 'Website', column: 0, row: 1 },
+      { id: 'reader', label: 'Reader', note: 'Text and OCR', column: 1, row: 0 },
+      { id: 'api', label: 'FastAPI', note: 'Job queue', column: 1, row: 1 },
+      { id: 'database', label: 'SQLite', note: 'Data and history', column: 1, row: 2 },
+      { id: 'model', label: 'Qwen 2.5', note: 'Local model', column: 2, row: 0 },
+      { id: 'checks', label: 'Checks', note: 'Plain code, no AI', column: 2, row: 1 },
+    ],
+    links: [
+      ['web', 'api'],
+      ['api', 'reader'],
+      ['reader', 'model'],
+      ['model', 'checks'],
+      ['checks', 'api'],
+      ['api', 'database'],
+    ],
+    flows: [
+      {
+        label: 'Read an invoice',
+        steps: [
+          { at: 'web', text: 'You drop in a PDF or a scan.' },
+          { at: 'api', text: 'The file is checked and put in a queue.' },
+          { at: 'reader', text: 'The text is read, with OCR for scans.' },
+          { at: 'model', text: 'A model on the same machine picks out the fields.' },
+          { at: 'checks', text: 'Totals, dates and duplicates are checked.' },
+          { at: 'api', text: 'Doubtful documents are marked for a person.' },
+          { at: 'database', text: 'The result is saved.' },
+        ],
+      },
+      {
+        label: 'Read a spreadsheet',
+        steps: [
+          { at: 'web', text: 'You drop in an Excel or CSV file.' },
+          { at: 'api', text: 'The file is checked and put in a queue.' },
+          { at: 'reader', text: 'Columns are found by their headings, without AI.' },
+          { at: 'api', text: 'The rows skip the model.' },
+          { at: 'checks', text: 'They get the same checks as an invoice.' },
+          { at: 'api', text: 'The results come back.' },
+          { at: 'database', text: 'Every row is saved.' },
+        ],
+      },
+      {
+        label: 'Compare with a ledger',
+        steps: [
+          { at: 'web', text: 'You choose an invoice and a ledger.' },
+          { at: 'api', text: 'The API takes the request.' },
+          { at: 'database', text: 'Both records are read.' },
+          { at: 'api', text: 'Total, supplier, date and tax are compared.' },
+          { at: 'web', text: 'You see exactly what differs.' },
+        ],
+      },
+    ],
+  },
   edumaster: {
     nodes: [
       { id: 'react', label: 'React', note: 'Web app', column: 0, row: 1 },

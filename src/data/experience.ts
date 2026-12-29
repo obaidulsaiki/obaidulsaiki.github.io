@@ -126,6 +126,15 @@ export const featuredProjects: FeaturedProject[] = [
   },
 ];
 
+export interface Screenshot {
+  label: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
 export interface OpenSourceProject {
   id: string;
   title: string;
@@ -134,9 +143,59 @@ export interface OpenSourceProject {
   facts: string[];
   tech: string[];
   githubUrl: string;
+  /** A project with pictures gets the full width of the page. */
+  screenshots?: Screenshot[];
 }
 
 export const openSourceProjects: OpenSourceProject[] = [
+  {
+    id: 'extract-me',
+    title: 'Extract me',
+    subtitle: 'Reads invoices and receipts, and checks the numbers',
+    description:
+      'Turns PDFs, scans and spreadsheets into clean data, finds totals that do not add up, and compares invoices with a ledger. The AI model runs on your own computer, so financial documents stay private.',
+    facts: [
+      'Catches wrong totals, duplicates and missing fields',
+      'Keeps a value only if it is printed in the document',
+      'Read all 20 totals correctly in a test on sample files',
+    ],
+    tech: ['Python', 'FastAPI', 'Next.js', 'TypeScript', 'Ollama', 'Qwen 2.5', 'OCR', 'SQLite', 'Docker'],
+    githubUrl: 'https://github.com/obaidulsaiki/Extract-me',
+    screenshots: [
+      {
+        label: 'Review',
+        src: '/images/projects/extract-me-review.webp',
+        width: 1600,
+        height: 950,
+        alt: 'Review screen with the original invoice on the left, the extracted fields on the right, and a warning that the total is wrong',
+        caption: 'The original invoice beside the extracted fields. The app noticed that the total is $500 too high.',
+      },
+      {
+        label: 'Documents',
+        src: '/images/projects/extract-me-documents.webp',
+        width: 1600,
+        height: 950,
+        alt: 'Documents screen listing invoices with supplier, total and status, where some need review',
+        caption: 'Every file with its supplier, total and status, and the reason when a person should look at it.',
+      },
+      {
+        label: 'Reconcile',
+        src: '/images/projects/extract-me-reconcile.webp',
+        width: 1600,
+        height: 700,
+        alt: 'Reconcile screen where an invoice total of 3,630.00 differs from 4,000.00 in the ledger',
+        caption: 'An invoice compared with a ledger. The two totals are different, so it is reported.',
+      },
+      {
+        label: 'On a phone',
+        src: '/images/projects/extract-me-mobile.webp',
+        width: 780,
+        height: 1688,
+        alt: 'Documents screen on a phone',
+        caption: 'The same list of documents on a small screen.',
+      },
+    ],
+  },
   {
     id: 'edumaster',
     title: 'EduMaster',

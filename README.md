@@ -456,7 +456,7 @@ obaidulsaiki.github.io/
 │   │   │   └── TravelMapSection.tsx # 60fps pan/zoom engine, 64 districts & 240 countries
 │   │   ├── home/
 │   │   │   ├── AboutMe.tsx          # 1-row layout (Bio paragraph + 2x2 focus grid)
-│   │   │   ├── FeaturedProjects.tsx # Engineering systems (EduMaster, Tracker)
+│   │   │   ├── FeaturedProjects.tsx # Engineering systems (Extract me, EduMaster, Tracker)
 │   │   │   ├── FeaturedResearch.tsx # Top 3 paper spotlight
 │   │   │   ├── Hero.tsx             # Main header, portrait & 3 highlight cards
 │   │   │   ├── SkillCard.tsx        # Colored icon cards with hover borders
