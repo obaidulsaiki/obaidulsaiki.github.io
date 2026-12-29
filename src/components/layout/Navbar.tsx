@@ -19,6 +19,7 @@ const navItems: NavItem[] = [
   { name: 'Home', href: '/' },
   { name: 'Education', href: '/education/' },
   { name: 'Experience', href: '/experience/' },
+  { name: 'Projects', href: '/projects/' },
   { name: 'Research', href: '/research/' },
   { name: 'Extracurricular', href: '/extracurricular/' },
   { name: 'Hobby', href: '/hobby/' },
@@ -75,7 +76,7 @@ export default function Navbar() {
               <span className="font-display font-bold leading-tight tracking-tight text-ink-primary group-hover:text-accent-primary transition-colors text-xl whitespace-nowrap">
                 Obaidul Haque
               </span>
-              <span className="text-[13px] font-medium text-ink-muted hidden sm:inline-block lg:hidden xl:inline-block whitespace-nowrap">
+              <span className="text-[13px] font-medium text-ink-muted hidden sm:inline-block min-[1100px]:hidden xl:inline-block whitespace-nowrap">
                 AI Engineer and Researcher
               </span>
             </div>
@@ -86,7 +87,7 @@ export default function Navbar() {
         <LayoutGroup id="desktop-navbar">
           <nav
             onMouseLeave={() => setHoveredHref(null)}
-            className="hidden lg:flex items-center p-1 rounded-full"
+            className="hidden min-[1100px]:flex items-center p-1 rounded-full"
           >
             {navItems.map((item) => {
               const active = isActive(item.href);
@@ -163,7 +164,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink-primary hover:text-accent-primary transition-colors"
+            className="min-[1100px]:hidden flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink-primary hover:text-accent-primary transition-colors"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -178,7 +179,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="pointer-events-auto mx-auto mt-2 max-w-[1320px] overflow-hidden rounded-2xl bg-white p-3 shadow-bar lg:hidden"
+            className="pointer-events-auto mx-auto mt-2 max-w-[1320px] overflow-hidden rounded-2xl bg-white p-3 shadow-bar min-[1100px]:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {navItems.map((item) => {

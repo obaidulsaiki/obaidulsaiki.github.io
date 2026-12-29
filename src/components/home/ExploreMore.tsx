@@ -1,8 +1,16 @@
 import Link from 'next/link';
-import { ArrowRight, Briefcase, Compass, GraduationCap, Mail, Microscope, Users } from 'lucide-react';
+import { ArrowRight, Briefcase, Compass, FolderKanban, GraduationCap, Mail, Microscope, Users } from 'lucide-react';
 import { publicationOverviewStats } from '@/data/research';
 
 const pages = [
+  {
+    title: 'Projects',
+    desc: 'Extract me, EduMaster and Research Tracker, plus systems built for clients, with pictures, diagrams and code.',
+    href: '/projects/',
+    icon: FolderKanban,
+    // Seven cards: the first takes a whole row, so the rest fill theirs.
+    isWide: true,
+  },
   {
     title: 'Education & Curriculum',
     desc: 'IUBAT B.Sc. in CSE with CGPA 3.89 / 4.00, 144 credit hours completed, and verified transcript grades.',
@@ -49,8 +57,8 @@ export default function ExploreMore() {
         Deep dive into specific milestones, publications, and background details.
       </p>
       <div className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {pages.map(({ title, desc, href, icon: Icon }) => (
-          <Link key={href} href={href} className="card card-link rise group flex flex-col p-6 sm:p-7">
+        {pages.map(({ title, desc, href, icon: Icon, isWide }) => (
+          <Link key={href} href={href} className={`card card-link rise group flex flex-col p-6 sm:p-7 ${isWide ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
             <span className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-surface text-ink-primary transition-colors group-hover:bg-accent-primary group-hover:text-white">
               <Icon className="h-6 w-6" aria-hidden="true" />
             </span>

@@ -29,7 +29,7 @@ export default function ExperiencePage() {
       </PageHeader>
       <ExperienceTimeline />
       <OpenSourceProjects />
-      <NextPage href="/research/" title="Explore Scientific Research" text="Read top highlighted papers, ACM ICCA Mamba breakthroughs, and Springer Nature articles." />
+      <NextPage href="/projects/" title="Explore Projects" text="See Extract me, EduMaster, Research Tracker and the client systems, with pictures and diagrams." />
     </>
   );
 }

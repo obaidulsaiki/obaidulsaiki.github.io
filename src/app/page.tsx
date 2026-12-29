@@ -5,7 +5,6 @@ import LabSection from '@/components/home/LabSection';
 import FeaturedResearch from '@/components/home/FeaturedResearch';
 import SkillsShowcase from '@/components/home/SkillsShowcase';
 import WorkSummary from '@/components/home/WorkSummary';
-import FeaturedProjects from '@/components/home/FeaturedProjects';
 import ExploreMore from '@/components/home/ExploreMore';
 import WorkWithMe from '@/components/home/WorkWithMe';
 
@@ -19,7 +18,6 @@ export default function HomePage() {
       <FeaturedResearch />
       <SkillsShowcase />
       <WorkSummary />
-      <FeaturedProjects />
       <WorkWithMe />
       <ExploreMore />
     </>

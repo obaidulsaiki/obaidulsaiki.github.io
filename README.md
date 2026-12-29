@@ -207,7 +207,7 @@ npm run clean
 npm run build
 ```
 
-This compiles all routes (`/`, `/education/`, `/experience/`, `/research/`, `/extracurricular/`, `/hobby/`, `/contact/`, `/_not-found`) into standalone static HTML and client JS bundles inside `./out/`.
+This compiles all routes (`/`, `/education/`, `/experience/`, `/projects/`, `/research/`, `/extracurricular/`, `/hobby/`, `/contact/`, `/_not-found`) into standalone static HTML and client JS bundles inside `./out/`.
 
 ---
 
@@ -444,6 +444,7 @@ obaidulsaiki.github.io/
 │   │   ├── experience/page.tsx # Full Stack AI Developer & Frontend roles
 │   │   ├── extracurricular/page.tsx # Competitive programming & leadership
 │   │   ├── hobby/page.tsx      # Travel map, anime, manga, manhwa & films
+│   │   ├── projects/page.tsx   # Open-source projects & client systems
 │   │   ├── research/page.tsx   # 27 papers, DOI links, publication filters
 │   │   ├── layout.tsx          # Root HTML layout with Navbar & Footer
 │   │   ├── not-found.tsx       # 404 custom error page
@@ -456,7 +457,6 @@ obaidulsaiki.github.io/
 │   │   │   └── TravelMapSection.tsx # 60fps pan/zoom engine, 64 districts & 240 countries
 │   │   ├── home/
 │   │   │   ├── AboutMe.tsx          # 1-row layout (Bio paragraph + 2x2 focus grid)
-│   │   │   ├── FeaturedProjects.tsx # Engineering systems (Extract me, EduMaster, Tracker)
 │   │   │   ├── FeaturedResearch.tsx # Top 3 paper spotlight
 │   │   │   ├── Hero.tsx             # Main header, portrait & 3 highlight cards
 │   │   │   ├── SkillCard.tsx        # Colored icon cards with hover borders
@@ -466,6 +466,8 @@ obaidulsaiki.github.io/
 │   │   ├── layout/
 │   │   │   ├── Footer.tsx           # Global footer with copyright & quick links
 │   │   │   └── Navbar.tsx           # Sticky nav with gliding magnetic pill
+│   │   ├── projects/
+│   │   │   └── ProjectsShowcase.tsx # Extract me, EduMaster, Tracker & client systems
 │   │   ├── research/
 │   │   │   └── PublicationCard.tsx  # Interactive paper card (Abstract, BibTeX)
 │   │   └── timeline/

@@ -4,28 +4,16 @@ import ScreenshotGallery from '@/components/ui/ScreenshotGallery';
 import SystemMap from '@/components/ui/SystemMap';
 import { featuredProjects, openSourceProjects } from '@/data/experience';
 
-
-export default function FeaturedProjects() {
+/** Every project: open source first, then the client systems. */
+export default function ProjectsShowcase() {
   return (
-    <section className="wrap py-20 sm:py-28">
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <div>
-          <p className="mb-2 font-semibold text-accent-primary">Applied AI &amp; Engineering</p>
-          <h2 className="title-lg">Featured Systems &amp; Applications</h2>
-          <p className="mt-3 max-w-[64ch] text-lg text-ink-muted">
-            Production full-stack systems combining Java Spring Boot and Python backends, local LLM integrations, and reactive web
-            architectures.
-          </p>
-        </div>
-        <Link href="/experience/" className="link inline-flex items-center gap-1.5 py-1">
-          View All Work &amp; Roles <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </div>
-
-      <div className="mt-10 grid gap-3 sm:gap-4 md:grid-cols-2">
+    <section className="wrap pb-16 pt-10 sm:pb-20 sm:pt-14">
+      <h2 id="open-source" className="title-lg">Open-source projects</h2>
+      <div className="mt-8 grid gap-3 sm:gap-4 md:grid-cols-2">
         {openSourceProjects.map((project, index) => (
           <article
             key={project.id}
+            id={project.id}
             className={`rise flex flex-col rounded-3xl p-6 sm:p-9 ${index % 2 === 0 ? 'bg-surface' : 'bg-accent-softLight'} ${
               project.screenshots ? 'gap-x-10 md:col-span-2 lg:grid lg:grid-cols-2' : ''
             }`}
@@ -66,11 +54,12 @@ export default function FeaturedProjects() {
         ))}
       </div>
 
-      <h3 className="title-md mt-14">Client systems</h3>
-      <div className="mt-5 grid gap-3 sm:gap-4 md:grid-cols-2">
+      <h2 id="client-systems" className="title-lg mt-16">Client systems</h2>
+      <div className="mt-8 grid gap-3 sm:gap-4 md:grid-cols-2">
         {featuredProjects.map((project) => (
           <article
             key={project.id}
+            id={project.id}
             className="card card-link rise flex flex-col p-6 sm:p-9"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -79,7 +68,7 @@ export default function FeaturedProjects() {
               </span>
               <span className="text-ink-muted">{project.period}</span>
             </div>
-            <h4 className="mt-3 font-display text-2xl font-bold tracking-tight">{project.title}</h4>
+            <h3 className="mt-3 font-display text-2xl font-bold tracking-tight">{project.title}</h3>
             <p className="font-semibold">{project.subtitle}</p>
             <p className="mt-3 text-ink-secondary">{project.description}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -93,7 +82,7 @@ export default function FeaturedProjects() {
               <span className="inline-flex items-center gap-1.5 text-ink-muted">
                 <Lock className="h-4 w-4" aria-hidden="true" /> Private client code
               </span>
-              <Link href="/experience/" className="link inline-flex items-center gap-1.5 py-1">
+              <Link href="/experience/#client-projects" className="link inline-flex items-center gap-1.5 py-1">
                 Full Details <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

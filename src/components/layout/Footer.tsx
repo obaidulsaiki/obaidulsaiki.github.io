@@ -19,6 +19,7 @@ const mainNavItems = [
   { name: 'Home', href: '/' },
   { name: 'Education', href: '/education/' },
   { name: 'Experience', href: '/experience/' },
+  { name: 'Projects', href: '/projects/' },
   { name: 'Research', href: '/research/' },
   { name: 'Extracurricular', href: '/extracurricular/' },
   { name: 'Hobby', href: '/hobby/' },
