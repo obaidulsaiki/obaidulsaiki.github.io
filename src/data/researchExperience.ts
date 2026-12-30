@@ -1,3 +1,4 @@
+import type { SignalKind } from '@/components/experience/SignalTrace';
 import { researchPublications } from './research';
 
 export interface ResearchTopic {
@@ -8,6 +9,8 @@ export interface ResearchTopic {
 
 export interface TopicGroup {
   label: string;
+  /** Draws this kind of signal beside the topics. */
+  signal?: SignalKind;
   topics: ResearchTopic[];
 }
 
@@ -18,8 +21,10 @@ export interface ResearchCollaboration {
   position?: string;
   /** How we work together, when it is more than writing papers. */
   relation?: string;
+  /** "October 2025 – Present", a single month, or "Present" when the start is not known. */
   period: string;
-  isCurrent: boolean;
+  /** Shown under a single date. */
+  periodNote?: string;
   field: string;
   overview: string;
   /** The name as it is written on the papers. Without it, no papers are out yet. */
@@ -34,9 +39,8 @@ export const researchCollaborations: ResearchCollaboration[] = [
     id: 'ferdaus-anam-jibon',
     name: 'Ferdaus Anam Jibon',
     position: 'Associate Professor, IUBAT',
-    relation: 'My advisor. I work under him as a researcher.',
+    relation: 'I work under him as a researcher.',
     period: 'May 2026 – Present',
-    isCurrent: true,
     field: 'Biomedical engineering',
     overview: 'Most of our work is on signals from the body. We also work on medical images and a few other topics.',
     author: 'Ferdaus Anam Jibon',
@@ -46,6 +50,7 @@ export const researchCollaborations: ResearchCollaboration[] = [
       groups: [
         {
           label: 'Brain signals (EEG) and epilepsy',
+          signal: 'eeg',
           topics: [
             { label: 'Seizure detection', paperId: 'a-dynamic-hyperedge-evolution-and-interaction-2026-52' },
             { label: 'Seizure classification', paperId: 'a-morphology-driven-dynamic-graph-attention-2026-53' },
@@ -58,6 +63,7 @@ export const researchCollaborations: ResearchCollaboration[] = [
         },
         {
           label: 'Heart signals (ECG)',
+          signal: 'ecg',
           topics: [
             { label: 'Arrhythmia classification', paperId: 'an-interpretable-dual-lead-cnn-transformer-hy-2026-42' },
             { label: 'Signal enhancement', paperId: 'a-region-aware-adaptive-ecg-enhancement-frame-2026-43' },
@@ -66,10 +72,12 @@ export const researchCollaborations: ResearchCollaboration[] = [
         },
         {
           label: 'Sleep signals',
+          signal: 'sleep',
           topics: [{ label: 'Sleep stages from EEG, EOG and EMG' }, { label: 'Sleep apnea across sleep stages' }],
         },
         {
           label: 'Voice signals',
+          signal: 'voice',
           topics: [{ label: 'Voice disorder classification' }, { label: 'Parkinson’s severity from voice' }],
         },
       ],
@@ -102,7 +110,6 @@ export const researchCollaborations: ResearchCollaboration[] = [
     id: 'ishtiak-al-mamoon',
     name: 'Dr. Ishtiak Al Mamoon',
     period: 'October 2025 – Present',
-    isCurrent: true,
     field: 'Computer vision and machine learning',
     overview: 'I have contributed to many of his projects, from building datasets to training image models.',
     author: 'Ishtiak Al Mamoon',
@@ -123,7 +130,6 @@ export const researchCollaborations: ResearchCollaboration[] = [
     id: 'md-abdul-awal',
     name: 'Dr. Md. Abdul Awal',
     period: 'October 2025 – Present',
-    isCurrent: true,
     field: 'Computer vision and machine learning',
     overview: 'The same kind of work as with Dr. Mamoon, plus lightweight models for text.',
     author: 'Dr. Md. Abdul Awal',
@@ -142,8 +148,8 @@ export const researchCollaborations: ResearchCollaboration[] = [
   {
     id: 'md-alamin-talukder',
     name: 'Md. Alamin Talukder',
-    period: 'Started October 2025',
-    isCurrent: false,
+    period: 'October 2025',
+    periodNote: 'Started working together',
     field: 'Machine learning',
     overview: 'One of the first people I did research with.',
     author: 'Md. Alamin Talukder',
@@ -157,8 +163,8 @@ export const researchCollaborations: ResearchCollaboration[] = [
   {
     id: 'orupa',
     name: 'Orupa Ma’am',
-    period: 'Current',
-    isCurrent: true,
+    period: 'Present',
+    periodNote: 'Working together now',
     field: 'Natural language processing (NLP)',
     overview: 'We are currently working together on NLP topics.',
     topicGroups: [],

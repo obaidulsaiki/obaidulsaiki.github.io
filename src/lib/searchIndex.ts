@@ -15,7 +15,7 @@ export interface SearchItem {
 const pages: SearchItem[] = [
   ['Home', 'Introduction and highlights', '/', 'about hello'],
   ['Education', 'Degrees, thesis and notes', '/education/', 'iubat cgpa bsc hsc ssc university practicum'],
-  ['Research experience', 'Teachers I work with, and our topics', '/experience/#research', 'advisor supervisor professor jibon awal mamoon talukder orupa biomedical signal processing eeg nlp'],
+  ['Research experience', 'My advisors, and our topics', '/experience/#research', 'advisor supervisor professor jibon awal mamoon talukder orupa biomedical signal processing eeg nlp'],
   ['Experience', 'Roles and client projects', '/experience/#roles', 'job work saask aks intern developer'],
   ['Projects', 'Open-source apps and client systems', '/projects/', 'portfolio work code github software'],
   ['Research', 'All papers, with filters and citations', '/research/', 'publications papers journal conference'],
