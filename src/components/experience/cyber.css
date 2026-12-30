@@ -1,178 +1,195 @@
-/* The white, futuristic look of the Experience page. Every rule needs .cyber, so no other page changes. */
+/* The white cyberpunk look of the Experience page. Every rule needs .cyber, so no other page changes. */
 
 /* The navbar and the background sit outside the page, so the colours are set on html. */
 html:has(.cyber) {
-  --canvas: 243 246 250;
+  --canvas: 244 249 253;
   --canvas-50: 255 255 255;
-  --canvas-200: 233 239 246;
-  --surface: 226 233 242;
-  --surface-hover: 208 219 232;
-  --surface-border: 200 211 224;
-  --surface-muted: 233 239 246;
-  --ink: 11 16 32;
-  --ink-secondary: 36 46 70;
-  --ink-muted: 70 82 106;
-  --ink-subtle: 86 98 122;
-  --accent-wash: 233 239 246;
+  --canvas-200: 234 243 250;
+  --surface: 222 236 247;
+  --surface-hover: 200 224 242;
+  --surface-border: 194 214 231;
+  --surface-muted: 234 243 250;
+  --ink: 10 18 40;
+  --ink-secondary: 34 46 76;
+  --ink-muted: 64 78 106;
+  --ink-subtle: 80 94 122;
+  --accent-wash: 234 243 250;
   --card: 255 255 255;
-  --fill-ink: 11 16 32;
-  --fill-soft: 200 232 244;
-  --fill-surf: 0 176 214;
-  --accent-text: 200 0 98;
-  --accent-text-strong: 0 98 128;
+  --fill-ink: 10 18 40;
+  --fill-soft: 190 240 250;
+  --fill-surf: 0 200 235;
+  --accent-text: 200 0 95;
+  --accent-text-strong: 0 108 138;
 
-  --cy-line: 158 173 193;
-  --cy-cyan: 0 184 224;
-  --cy-pink: 255 20 126;
-  --cy-foil: linear-gradient(112deg, #c4f3ff 0%, #d9d0ff 16%, #ffcfe8 32%, #fff0c9 46%, #c9ffe9 60%, #c6e3ff 76%, #e6ccff 88%, #c4f3ff 100%);
-  --cy-foil-ink: 11 16 32;
+  --cy: 0 205 240;
+  --violet: 124 92 255;
+  --pk: 255 46 136;
+  --role: 0 116 148;
+  --now: 0 122 82;
+  --glow: 0.38;
+  --floor: 0.55;
 }
 
+/* Visitors who choose dark get the same page at night. */
 html.dark:has(.cyber) {
-  --canvas: 12 16 28;
-  --canvas-50: 24 31 50;
-  --canvas-200: 24 31 50;
-  --surface: 32 41 64;
-  --surface-hover: 46 58 88;
-  --surface-border: 50 63 92;
-  --surface-muted: 24 31 50;
-  --ink: 240 245 252;
-  --ink-secondary: 214 223 236;
-  --ink-muted: 174 187 208;
-  --ink-subtle: 150 165 190;
-  --accent-wash: 24 31 50;
-  --card: 19 25 42;
-  --fill-ink: 46 58 88;
-  --fill-soft: 26 74 96;
-  --accent-text: 255 122 180;
-  --accent-text-strong: 110 220 245;
+  --canvas: 4 6 16;
+  --canvas-50: 12 17 36;
+  --canvas-200: 16 23 48;
+  --surface: 18 27 56;
+  --surface-hover: 28 42 82;
+  --surface-border: 38 58 98;
+  --surface-muted: 12 17 36;
+  --ink: 234 246 255;
+  --ink-secondary: 206 222 238;
+  --ink-muted: 166 186 210;
+  --ink-subtle: 140 162 190;
+  --accent-wash: 12 24 48;
+  --card: 9 13 29;
+  --fill-ink: 28 72 110;
+  --fill-soft: 20 74 100;
+  --accent-text: 255 107 168;
+  --accent-text-strong: 103 232 249;
 
-  --cy-line: 78 94 126;
+  --cy: 34 230 255;
+  --role: 34 230 255;
+  --now: 92 255 196;
+  --glow: 0.3;
+  --floor: 0.75;
 }
 
 /* The footer keeps its light badges on a dark panel. */
 html:has(.cyber) .on-deep {
   --canvas: 255 255 255;
-  --surface: 226 233 242;
-  --surface-border: 200 211 224;
+  --surface: 222 236 247;
+  --surface-border: 194 214 231;
   --card: 255 255 255;
-  --ink: 11 16 32;
-  --ink-muted: 70 82 106;
-  --ink-subtle: 86 98 122;
-  --accent-text: 200 0 98;
-  --accent-text-strong: 200 0 98;
-  background-color: #0b1020;
+  --ink: 10 18 40;
+  --ink-muted: 64 78 106;
+  --ink-subtle: 80 94 122;
+  --accent-text: 200 0 95;
+  --accent-text-strong: 200 0 95;
+  background-color: #0a1228;
 }
 
 html:has(.cyber) body > canvas {
   display: none;
 }
 
-/* A breath of the foil's colours in one corner. */
-html:has(.cyber) body::before,
-html:has(.cyber) body::after {
+/* Coloured light in the corners, over a fine grid. */
+html:has(.cyber) body::before {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(52rem 30rem at 92% -6%, rgb(255 120 190 / 0.2), transparent 70%),
-    radial-gradient(46rem 30rem at 66% -10%, rgb(120 200 255 / 0.28), transparent 70%);
+    radial-gradient(58rem 34rem at 96% -8%, rgb(var(--pk) / 0.24), transparent 70%),
+    radial-gradient(54rem 34rem at 2% 4%, rgb(var(--cy) / 0.26), transparent 70%),
+    radial-gradient(60rem 26rem at 50% 104%, rgb(var(--violet) / 0.2), transparent 70%),
+    linear-gradient(rgb(var(--cy) / 0.09) 1px, transparent 1px) 0 0 / 100% 3rem,
+    linear-gradient(90deg, rgb(var(--cy) / 0.09) 1px, transparent 1px) 0 0 / 3rem 100%;
 }
 
-/* Small registration crosses, only towards the right, where no text sits on the background. */
+/* A grid floor that rolls towards the visitor. Only its transform moves, which costs little. */
 html:has(.cyber) body::after {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M48 43v10M43 48h10' stroke='%237f93ad' stroke-opacity='.6'/%3E%3C/svg%3E") 100% 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 68%, #000 92%);
-  mask-image: linear-gradient(90deg, transparent 68%, #000 92%);
+  content: '';
+  position: fixed;
+  left: -60%;
+  right: -60%;
+  bottom: -34vh;
+  height: 74vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--floor);
+  transform-origin: 50% 0;
+  background:
+    linear-gradient(rgb(var(--pk) / 0.8) 2px, transparent 2px) 0 0 / 100% 4rem,
+    linear-gradient(90deg, rgb(var(--cy) / 0.8) 2px, transparent 2px) 50% 0 / 4rem 100%;
+  -webkit-mask-image: linear-gradient(transparent, #000 50%);
+  mask-image: linear-gradient(transparent, #000 50%);
+  animation: cyber-floor 3.2s linear infinite;
 }
 
-html.dark:has(.cyber) body::before,
-html.dark:has(.cyber) body::after {
-  opacity: 0.55;
+@keyframes cyber-floor {
+  from {
+    transform: perspective(42vh) rotateX(62deg) translateY(0);
+  }
+  to {
+    transform: perspective(42vh) rotateX(62deg) translateY(4rem);
+  }
 }
 
 .cyber {
   --font-display: var(--font-cyber);
+  --neon: linear-gradient(115deg, rgb(var(--cy)), rgb(var(--violet)) 52%, rgb(var(--pk)));
   color: rgb(var(--ink));
 }
 
-/* The heading face is wide and has one weight, so sizes come down and nothing is thickened. */
 .cyber h1,
 .cyber h2,
 .cyber h3,
-.cyber h4,
-.cyber .title-lg {
-  font-family: var(--font-cyber), system-ui, sans-serif;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-
-.cyber h1 {
-  max-width: 24ch;
-  font-size: clamp(1.45rem, 4.1vw, 3.3rem);
-  line-height: 1.2;
-}
-
-/* Cyan and pink slightly out of line, like a misprint. They snap into place as the page opens. */
-.cyber h1 {
-  text-shadow: 0.028em 0.012em rgb(var(--cy-pink) / 0.65), -0.028em -0.012em rgb(var(--cy-cyan) / 0.75);
-  animation: cyber-align 0.7s steps(6) both;
-}
-
-@keyframes cyber-align {
-  0% {
-    text-shadow: 0.4em 0 rgb(var(--cy-pink) / 0.5), -0.4em 0 rgb(var(--cy-cyan) / 0.6);
-  }
-  60% {
-    text-shadow: -0.09em 0 rgb(var(--cy-pink) / 0.7), 0.09em 0 rgb(var(--cy-cyan) / 0.8);
-  }
-}
-
-.cyber h2,
-.cyber .title-lg {
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-  line-height: 1.25;
-}
-
-.cyber h3 {
-  font-size: 1.25rem;
-  line-height: 1.35;
-}
-
 .cyber h4 {
-  font-size: 1.0625rem;
-  line-height: 1.4;
-}
-
-/* At small sizes the wide letters are thin, so a hairline makes them stronger. */
-.cyber h3,
-.cyber h4,
-.cyber-date,
-.cyber-role,
-.cyber-tab {
-  -webkit-text-stroke: 0.4px currentColor;
-}
-
-/* Labels inside the job cards stay in the reading face. */
-.cyber h4.text-sm {
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 0.9375rem;
+  font-family: var(--font-cyber), system-ui, sans-serif;
   font-weight: 700;
-  letter-spacing: 0;
-  -webkit-text-stroke: 0;
 }
 
-/* Cards with one cut corner. The outline is the card's own background, seen past an inner layer. */
-.cyber-card {
-  --cut: 1.75rem;
-  --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+/* The title splits into two colours, and flickers now and then. */
+.cyber h1 {
+  letter-spacing: -0.015em;
+  text-shadow: 0.045em 0 rgb(var(--pk) / 0.8), -0.045em 0 rgb(var(--cy) / 0.95);
+  animation: cyber-glitch 7s steps(1) infinite;
+}
+
+@keyframes cyber-glitch {
+  0%, 93%, 100% {
+    transform: none;
+    text-shadow: 0.045em 0 rgb(var(--pk) / 0.8), -0.045em 0 rgb(var(--cy) / 0.95);
+  }
+  94% {
+    transform: translateX(-0.06em) skewX(-3deg);
+    text-shadow: 0.14em 0 rgb(var(--pk)), -0.11em 0 rgb(var(--cy));
+  }
+  96% {
+    transform: translateX(0.05em);
+    text-shadow: -0.11em 0 rgb(var(--pk)), 0.11em 0 rgb(var(--cy));
+  }
+  97.5% {
+    transform: skewX(4deg);
+  }
+}
+
+/* A neon light under the card. It is a layer of its own, because the cut corners would clip a shadow. */
+.cyber-glow {
   position: relative;
   isolation: isolate;
-  border: 1.5px solid transparent;
+  transition: transform 0.25s ease-out;
+}
+
+.cyber-glow::before {
+  content: '';
+  position: absolute;
+  inset: 1.25rem 0.75rem -0.5rem;
+  z-index: -1;
+  background: var(--neon);
+  filter: blur(1.5rem);
+  opacity: var(--glow);
+  transition: opacity 0.25s;
+}
+
+/* The job that the rocket has reached. */
+.cyber-glow.is-lit::before {
+  opacity: calc(var(--glow) + 0.2);
+}
+
+/* Cards with two cut corners. The outline is the card's own background, seen past an inner layer. */
+.cyber-card {
+  --cut: 1.375rem;
+  --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  position: relative;
+  isolation: isolate;
+  border: 2px solid transparent;
   clip-path: var(--shape);
-  background: rgb(var(--cy-line)) border-box;
+  background: var(--neon) border-box;
 }
 
 .cyber-card::before {
@@ -181,37 +198,55 @@ html.dark:has(.cyber) body::after {
   inset: 0;
   z-index: -1;
   clip-path: var(--shape);
-  background: rgb(var(--card));
+  background:
+    radial-gradient(34rem 16rem at 100% 0, rgb(var(--pk) / 0.09), transparent 70%),
+    radial-gradient(34rem 18rem at 0 100%, rgb(var(--cy) / 0.12), transparent 70%),
+    rgb(var(--card));
 }
 
-.cyber-card.is-lit {
-  background: rgb(var(--ink)) border-box;
+/* A soft light that follows the mouse across the card. */
+.cyber-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(20rem circle at var(--x, 50%) var(--y, 50%), rgb(var(--cy) / 0.2), rgb(var(--violet) / 0.08) 45%, transparent 72%);
+  transition: opacity 0.25s;
 }
 
 @media (hover: hover) {
-  .cyber-card:hover {
-    background: linear-gradient(110deg, rgb(var(--cy-cyan)), #8b5cff 50%, rgb(var(--cy-pink))) border-box;
+  .cyber-glow:hover {
+    transform: translateY(-3px);
+  }
+
+  .cyber-glow:hover::before {
+    opacity: calc(var(--glow) + 0.3);
+  }
+
+  .cyber-card:hover::after {
+    opacity: 1;
   }
 }
 
-/* The dates sit on holographic foil. It stays still while the page moves, so its colours slide as you scroll. */
-.cyber-foil {
-  color: rgb(var(--cy-foil-ink));
-  border-color: rgb(var(--cy-line));
-  background-image: repeating-linear-gradient(112deg, rgb(255 255 255 / 0.4) 0 1px, transparent 1px 6px), var(--cy-foil);
-  background-size: auto, 90rem 60rem;
-  background-attachment: scroll, fixed;
-  background-position: 0 0, calc(var(--tilt, 0) * 14rem) calc(var(--tilt, 0) * 6rem);
+/* The dates, as a readout. */
+.cyber-dates {
+  border-color: rgb(var(--cy) / 0.55);
+  background:
+    repeating-linear-gradient(rgb(var(--cy) / 0.1) 0 1px, transparent 1px 4px),
+    linear-gradient(160deg, rgb(var(--cy) / 0.34), rgb(var(--violet) / 0.16) 60%, rgb(var(--pk) / 0.16));
 }
 
 .cyber-date {
   font-family: var(--font-cyber), system-ui, sans-serif;
-  font-size: 0.9375rem;
-  letter-spacing: -0.03em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .cyber-now {
-  color: #a8004f;
+  color: rgb(var(--now));
 }
 
 /* One bar for every month. */
@@ -222,13 +257,14 @@ html.dark:has(.cyber) body::after {
 }
 
 .cyber-months i {
-  width: 4px;
+  width: 5px;
   height: 1.125rem;
-  background: rgb(var(--cy-foil-ink));
+  background: linear-gradient(rgb(var(--cy)), rgb(var(--violet)));
+  transform: skewX(-12deg);
 }
 
 .cyber-months.is-ongoing i:last-child {
-  background: #e0006c;
+  background: rgb(var(--pk));
   animation: cyber-blink 1.4s steps(2, jump-none) infinite;
 }
 
@@ -240,9 +276,10 @@ html.dark:has(.cyber) body::after {
 
 .cyber-role {
   font-family: var(--font-cyber), system-ui, sans-serif;
-  font-size: 0.875rem;
-  letter-spacing: -0.02em;
-  color: rgb(var(--accent-text));
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: rgb(var(--role));
+  text-shadow: 0 0 0.7em rgb(var(--cy) / 0.75);
 }
 
 /* A live trace of the kind of signal that a group of topics is about. */
@@ -272,12 +309,14 @@ html.dark:has(.cyber) body::after {
 }
 
 .cyber-trace .ghost {
-  stroke: rgb(var(--cy-cyan));
+  stroke: rgb(var(--cy));
+  stroke-width: 2.5;
   transform: translate(3px, 1.5px);
 }
 
 .cyber-trace .ghost-2 {
-  stroke: rgb(var(--cy-pink));
+  stroke: rgb(var(--pk));
+  stroke-width: 2.5;
   transform: translate(-3px, -1.5px);
 }
 
@@ -287,118 +326,222 @@ html.dark:has(.cyber) body::after {
   }
 }
 
-/* Topics: the ones with a paper are outlined and marked in the corner. */
+/* Medical scans, passing through a detector that stays in the middle. */
+.cyber-trace.is-scan {
+  height: 6rem;
+  margin-top: 0.5rem;
+}
+
+.cyber-trace.is-scan svg {
+  width: 72rem;
+  animation-duration: 26s;
+}
+
+.cyber-detector {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6.5rem;
+  overflow: hidden;
+  background:
+    linear-gradient(rgb(var(--pk)) 0 0) 0 0 / 1rem 2px,
+    linear-gradient(rgb(var(--pk)) 0 0) 0 0 / 2px 1rem,
+    linear-gradient(rgb(var(--pk)) 0 0) 100% 0 / 1rem 2px,
+    linear-gradient(rgb(var(--pk)) 0 0) 100% 0 / 2px 1rem,
+    linear-gradient(rgb(var(--pk)) 0 0) 0 100% / 1rem 2px,
+    linear-gradient(rgb(var(--pk)) 0 0) 0 100% / 2px 1rem,
+    linear-gradient(rgb(var(--pk)) 0 0) 100% 100% / 1rem 2px,
+    linear-gradient(rgb(var(--pk)) 0 0) 100% 100% / 2px 1rem,
+    rgb(var(--cy) / 0.08);
+  background-repeat: no-repeat;
+}
+
+.cyber-detector i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, rgb(var(--cy) / 0.4) calc(100% - 2px), rgb(var(--cy)) 0);
+  animation: cyber-beam 2.6s ease-in-out infinite;
+}
+
+@keyframes cyber-beam {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Words of two languages. A pulse runs along each line, from a word to its translation. */
+.cyber-trace.is-language {
+  height: 7rem;
+}
+
+.cyber-trace.is-language svg {
+  width: auto;
+  animation-duration: 30s;
+}
+
+.cyber-trace .link {
+  stroke: rgb(var(--violet) / 0.4);
+}
+
+.cyber-trace .pulse {
+  stroke: rgb(var(--pk));
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  animation: cyber-pulse 3.6s linear infinite;
+}
+
+@keyframes cyber-pulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cyber-trace rect {
+  fill: rgb(var(--cy) / 0.16);
+  stroke: rgb(var(--cy));
+  stroke-width: 1.5;
+}
+
+.cyber-trace .english rect {
+  fill: rgb(var(--pk) / 0.1);
+  stroke: rgb(var(--pk));
+}
+
+.cyber-trace text {
+  font-family: var(--font-body), var(--font-bangla), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  fill: rgb(var(--ink));
+}
+
+/* Topics: the pink ones open their paper. */
 .cyber-chip {
-  background: rgb(var(--canvas-200));
+  border: 1px solid rgb(var(--surface-border));
+  background: rgb(var(--canvas));
   color: rgb(var(--ink-muted));
 }
 
 .cyber-chip-link {
-  border: 1.5px solid rgb(var(--ink));
-  background: linear-gradient(135deg, transparent calc(100% - 0.5rem), rgb(var(--cy-pink)) 0) rgb(var(--card));
-  color: rgb(var(--ink));
-  font-weight: 600;
-  transition: background-color 0.15s, color 0.15s;
+  border: 1.5px solid rgb(var(--pk));
+  background: rgb(var(--pk) / 0.1);
+  color: rgb(var(--accent-text));
+  font-weight: 700;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
 .cyber-chip-link:hover {
-  background-color: rgb(var(--ink));
-  color: rgb(var(--card));
+  background: #d6006c;
+  color: #fff;
+  box-shadow: 0 0.35rem 1.25rem rgb(var(--pk) / 0.55);
 }
 
 .cyber-tab {
   font-family: var(--font-cyber), system-ui, sans-serif;
-  font-size: 0.9375rem;
-  color: rgb(var(--ink-muted));
-  border-bottom: 3px solid rgb(var(--cy-line));
-  transition: color 0.15s, border-color 0.15s;
+  clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 0.75rem, 100% 100%, 0.75rem 100%, 0 calc(100% - 0.75rem));
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  transition: background-color 0.15s;
 }
 
 .cyber-tab:hover {
-  color: rgb(var(--ink));
-  border-color: rgb(var(--ink));
+  background: rgb(var(--surface-hover));
 }
 
 .cyber-tab[aria-selected='true'] {
-  color: rgb(var(--ink));
-  border-image: linear-gradient(90deg, rgb(var(--cy-cyan)), #8b5cff, rgb(var(--cy-pink))) 1;
+  background: linear-gradient(100deg, #22e6ff, #6fd0ff);
+  color: #04101c;
 }
 
 /* Parts shared with other pages, made to fit. */
 .cyber header .btn,
 .cyber header nav a {
   border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 0.625rem) 0, 100% 0.625rem, 100% 100%, 0.625rem 100%, 0 calc(100% - 0.625rem));
 }
 
-.cyber header .btn {
-  background: rgb(var(--ink));
-  color: rgb(var(--card));
-  clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 0.75rem, 100% 100%, 0 100%);
-}
-
-.cyber header .btn:hover {
-  background: #d6006c;
-  color: #fff;
-}
-
-.cyber header nav a {
-  border: 1.5px solid rgb(var(--cy-line));
-  background: rgb(var(--card));
-}
-
-.cyber header nav a:hover {
-  border-color: rgb(var(--ink));
-  color: rgb(var(--ink));
-}
-
+.cyber .btn-primary,
 .cyber .bg-accent-primary,
 html:has(.cyber) body > header .bg-accent-primary {
   background-color: #d6006c;
 }
 
+.cyber .btn-primary:hover,
 html:has(.cyber) body > header .bg-accent-primary:hover {
   background-color: #a80054;
 }
 
 .cyber .border-accent-primary {
-  border-color: rgb(var(--ink));
+  border-color: rgb(var(--cy));
 }
 
 .cyber .from-accent-primary {
-  --tw-gradient-from: rgb(var(--cy-cyan)) var(--tw-gradient-from-position);
+  --tw-gradient-from: rgb(var(--cy)) var(--tw-gradient-from-position);
 }
 
 .cyber .to-accent-primary {
-  --tw-gradient-to: rgb(var(--cy-pink)) var(--tw-gradient-to-position);
+  --tw-gradient-to: rgb(var(--pk)) var(--tw-gradient-to-position);
 }
 
 .cyber a.rounded-3xl {
-  border: 1.5px solid rgb(var(--ink));
+  border: 2px solid transparent;
   border-radius: 0;
   box-shadow: none;
+  background: linear-gradient(rgb(var(--card)), rgb(var(--card))) padding-box, var(--neon) border-box;
 }
 
 .cyber :focus-visible {
   outline-color: rgb(var(--accent-text));
 }
 
-/* A cut corner would hide an outline drawn outside it. */
+/* Cut corners would hide an outline drawn outside, so it is drawn inside. */
+.cyber .cyber-tab:focus-visible,
+.cyber header nav a:focus-visible {
+  outline-color: rgb(var(--ink));
+  outline-offset: -5px;
+}
+
+.cyber .cyber-tab[aria-selected='true']:focus-visible {
+  outline-color: #04101c;
+}
+
 .cyber header .btn:focus-visible {
-  outline-color: rgb(var(--card));
-  outline-offset: -6px;
+  outline-color: #fff;
+  outline-offset: -5px;
+}
+
+/* On a phone, text sits right above the floor. */
+@media (max-width: 767px) {
+  html:has(.cyber) {
+    --floor: 0.2;
+  }
+
+  html.dark:has(.cyber) {
+    --floor: 0.25;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cyber h1,
   .cyber-trace svg,
-  .cyber-months.is-ongoing i:last-child {
+  .cyber-trace .pulse,
+  .cyber-detector i,
+  .cyber-months.is-ongoing i:last-child,
+  html:has(.cyber) body::after {
     animation: none;
   }
-}
 
-/* On a phone, text fills the width, so there is no room for the crosses. */
-@media (max-width: 767px) {
   html:has(.cyber) body::after {
-    display: none;
+    transform: perspective(42vh) rotateX(62deg);
+  }
+
+  .cyber-glow:hover {
+    transform: none;
   }
 }

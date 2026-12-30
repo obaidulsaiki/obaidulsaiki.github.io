@@ -9,8 +9,8 @@ export interface ResearchTopic {
 
 export interface TopicGroup {
   label: string;
-  /** Draws this kind of signal beside the topics. */
-  signal?: SignalKind;
+  /** The moving drawing beside the topics: a signal, or medical scans. */
+  drawing?: SignalKind | 'scan';
   topics: ResearchTopic[];
 }
 
@@ -32,6 +32,8 @@ export interface ResearchCollaboration {
   /** The subject most of the work is about, shown first and larger. */
   mainFocus?: { label: string; text: string; groups: TopicGroup[] };
   topicGroups: TopicGroup[];
+  /** Shows words of two languages joined by meaning, in place of topics. */
+  showsLanguage?: boolean;
 }
 
 export const researchCollaborations: ResearchCollaboration[] = [
@@ -50,7 +52,7 @@ export const researchCollaborations: ResearchCollaboration[] = [
       groups: [
         {
           label: 'Brain signals (EEG) and epilepsy',
-          signal: 'eeg',
+          drawing: 'eeg',
           topics: [
             { label: 'Seizure detection', paperId: 'a-dynamic-hyperedge-evolution-and-interaction-2026-52' },
             { label: 'Seizure classification', paperId: 'a-morphology-driven-dynamic-graph-attention-2026-53' },
@@ -63,7 +65,7 @@ export const researchCollaborations: ResearchCollaboration[] = [
         },
         {
           label: 'Heart signals (ECG)',
-          signal: 'ecg',
+          drawing: 'ecg',
           topics: [
             { label: 'Arrhythmia classification', paperId: 'an-interpretable-dual-lead-cnn-transformer-hy-2026-42' },
             { label: 'Signal enhancement', paperId: 'a-region-aware-adaptive-ecg-enhancement-frame-2026-43' },
@@ -72,12 +74,12 @@ export const researchCollaborations: ResearchCollaboration[] = [
         },
         {
           label: 'Sleep signals',
-          signal: 'sleep',
+          drawing: 'sleep',
           topics: [{ label: 'Sleep stages from EEG, EOG and EMG' }, { label: 'Sleep apnea across sleep stages' }],
         },
         {
           label: 'Voice signals',
-          signal: 'voice',
+          drawing: 'voice',
           topics: [{ label: 'Voice disorder classification' }, { label: 'Parkinson’s severity from voice' }],
         },
       ],
@@ -85,6 +87,7 @@ export const researchCollaborations: ResearchCollaboration[] = [
     topicGroups: [
       {
         label: 'Medical imaging',
+        drawing: 'scan',
         topics: [
           { label: 'Alzheimer’s stages from brain MRI', paperId: 'automated-classification-of-alzheimers-diseas-2026-2' },
           { label: 'Low-dose CT reconstruction', paperId: 'obais-mamba-kernel-invariant-anatomical-state-2026-31' },
@@ -151,7 +154,7 @@ export const researchCollaborations: ResearchCollaboration[] = [
     period: 'October 2025',
     periodNote: 'Started working together',
     field: 'Machine learning',
-    overview: 'One of the first people I did research with.',
+    overview: 'One of the first people I did research with. It was unfortunate that I wasn’t able to work more with him.',
     author: 'Md. Alamin Talukder',
     topicGroups: [
       {
@@ -161,12 +164,13 @@ export const researchCollaborations: ResearchCollaboration[] = [
     ],
   },
   {
-    id: 'orupa',
-    name: 'Orupa Ma’am',
+    id: 'tanjin-taharat-arupa',
+    name: 'Tanjin Taharat Arupa',
     period: 'Present',
     periodNote: 'Working together now',
     field: 'Natural language processing (NLP)',
     overview: 'We are currently working together on NLP topics.',
+    showsLanguage: true,
     topicGroups: [],
   },
 ];

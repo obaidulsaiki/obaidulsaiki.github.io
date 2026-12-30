@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
-import { Michroma } from 'next/font/google';
+import { Chakra_Petch } from 'next/font/google';
 import CvLink from '@/components/ui/CvLink';
 import NextPage from '@/components/ui/NextPage';
 import PageHeader from '@/components/ui/PageHeader';
 import ExperienceTabs from '@/components/experience/ExperienceTabs';
-import FoilTilt from '@/components/experience/FoilTilt';
+import CardLight from '@/components/experience/CardLight';
 import ResearchExperience from '@/components/experience/ResearchExperience';
 import ExperienceTimeline from '@/components/timeline/ExperienceTimeline';
 import { pageMetadata } from '@/lib/metadata';
 import '@/components/experience/cyber.css';
 
-// The wide letters of this page's headings and dates.
-const cyber = Michroma({
+// The squared letters of this page's headings and dates.
+const cyber = Chakra_Petch({
   subsets: ['latin'],
-  weight: '400',
+  weight: '700',
   variable: '--font-cyber',
   display: 'swap',
 });
@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ExperiencePage() {
   return (
     <div className={`cyber ${cyber.variable}`}>
-      <FoilTilt />
+      <CardLight />
       <PageHeader
         title="Work Experience & Systems"
         intro="Research with university teachers on biomedical engineering, computer vision and language, and ten months of industry work in Dhaka and for a Canadian company."

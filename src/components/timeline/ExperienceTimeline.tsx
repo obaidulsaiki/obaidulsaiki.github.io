@@ -436,88 +436,90 @@ export default function ExperienceTimeline() {
 
               {/* Right Column: Modern 3D Floating Role Card */}
               <div className="flex-1 min-w-0 pl-2 sm:pl-4 w-full">
-                <div
-                  className={`cyber-card grid md:grid-cols-[13rem_minmax(0,1fr)] ${isReached ? 'is-lit' : ''}`}
-                >
-                  <DatePanel period={item.period} />
+                <div className={`cyber-glow ${isReached ? 'is-lit' : ''}`}>
+                  <div
+                    className="cyber-card grid md:grid-cols-[13rem_minmax(0,1fr)]"
+                  >
+                    <DatePanel period={item.period} />
 
-                  <div className="min-w-0 space-y-4 p-4 sm:p-6">
-                    {/* Card Header: Role & Organization */}
-                    <div className="border-b border-surface-border/60 pb-3">
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {item.highlightBadge && (
-                            <span className="text-sm font-bold px-2 py-0.5 rounded-sm bg-accent-soft/40 text-ink-primary border border-accent-soft/50">
-                              {item.highlightBadge}
-                            </span>
-                          )}
-                          {isCurrent && (
-                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-canvas border border-accent-soft text-sm font-semibold text-ink-primary">
-                              <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-surf opacity-75" />
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-surf" />
+                    <div className="min-w-0 space-y-4 p-4 sm:p-6">
+                      {/* Card Header: Role & Organization */}
+                      <div className="border-b border-surface-border/60 pb-3">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {item.highlightBadge && (
+                              <span className="text-sm font-bold px-2 py-0.5 rounded-sm bg-accent-soft/40 text-ink-primary border border-accent-soft/50">
+                                {item.highlightBadge}
                               </span>
-                              <span>Current Focus</span>
+                            )}
+                            {isCurrent && (
+                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-canvas border border-accent-soft text-sm font-semibold text-ink-primary">
+                                <span className="relative flex h-2 w-2">
+                                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-surf opacity-75" />
+                                  <span className="relative inline-flex rounded-full h-2 w-2 bg-surf" />
+                                </span>
+                                <span>Current Focus</span>
+                              </span>
+                            )}
+                            <span className="text-sm text-ink-subtle px-2 py-0.5 rounded-sm bg-canvas border border-surface-border">
+                              {item.organizationType}
                             </span>
-                          )}
-                          <span className="text-sm text-ink-subtle px-2 py-0.5 rounded-sm bg-canvas border border-surface-border">
-                            {item.organizationType}
-                          </span>
+                          </div>
+
+                          <h3 className="text-xl sm:text-2xl font-bold text-ink-primary tracking-tight group-hover:text-accent-primary transition-colors">
+                            {item.role}
+                          </h3>
+
+                          <p className="text-base font-semibold text-accent-primaryDark flex flex-wrap items-center gap-2">
+                            <span>{item.organization}</span>
+                            <span className="text-ink-subtle hidden sm:inline">·</span>
+                            <span className="text-sm font-normal text-ink-muted flex items-center gap-1">
+                              <MapPin className="w-3.5 h-3.5 text-accent-primary" /> {item.location}
+                            </span>
+                          </p>
                         </div>
 
-                        <h3 className="text-xl sm:text-2xl font-bold text-ink-primary tracking-tight group-hover:text-accent-primary transition-colors">
-                          {item.role}
-                        </h3>
-
-                        <p className="text-base font-semibold text-accent-primaryDark flex flex-wrap items-center gap-2">
-                          <span>{item.organization}</span>
-                          <span className="text-ink-subtle hidden sm:inline">·</span>
-                          <span className="text-sm font-normal text-ink-muted flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-accent-primary" /> {item.location}
-                          </span>
-                        </p>
                       </div>
 
-                    </div>
+                      {/* Justified Narrative Overview */}
+                      <p className="text-base text-ink-muted leading-relaxed">
+                        {item.overview}
+                      </p>
 
-                    {/* Justified Narrative Overview */}
-                    <p className="text-base text-ink-muted leading-relaxed">
-                      {item.overview}
-                    </p>
+                      {/* Key Deliverables & Technical Accomplishments */}
+                      <div className="space-y-1.5 pt-1">
+                        <h4 className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-accent-primary" />
+                          <span>Key Deliverables &amp; Technical Accomplishments</span>
+                        </h4>
+                        <ul className="space-y-1.5">
+                          {item.achievements.map((ach, aIdx) => (
+                            <li
+                              key={aIdx}
+                              className="flex items-start gap-2 text-sm text-ink-muted leading-relaxed"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5 text-accent-primary shrink-0 mt-0.5" />
+                              <span>{ach}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
 
-                    {/* Key Deliverables & Technical Accomplishments */}
-                    <div className="space-y-1.5 pt-1">
-                      <h4 className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-accent-primary" />
-                        <span>Key Deliverables &amp; Technical Accomplishments</span>
-                      </h4>
-                      <ul className="space-y-1.5">
-                        {item.achievements.map((ach, aIdx) => (
-                          <li
-                            key={aIdx}
-                            className="flex items-start gap-2 text-sm text-ink-muted leading-relaxed"
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-accent-primary shrink-0 mt-0.5" />
-                            <span>{ach}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Compact Micro-Badges for Tech Stack */}
-                    <div className="pt-2.5 border-t border-surface-border/60 space-y-1.5">
-                      <span className="text-sm font-bold text-ink-subtle">
-                        Technologies Utilized
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.techStack.map((tech, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="px-2 py-0.5 rounded-sm bg-canvas border border-surface-border hover:border-accent-primary hover:text-accent-primary text-sm font-medium text-ink-primary transition-all cursor-default"
-                          >
-                            {tech}
-                          </span>
-                        ))}
+                      {/* Compact Micro-Badges for Tech Stack */}
+                      <div className="pt-2.5 border-t border-surface-border/60 space-y-1.5">
+                        <span className="text-sm font-bold text-ink-subtle">
+                          Technologies Utilized
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.techStack.map((tech, tIdx) => (
+                            <span
+                              key={tIdx}
+                              className="px-2 py-0.5 rounded-sm bg-canvas border border-surface-border hover:border-accent-primary hover:text-accent-primary text-sm font-medium text-ink-primary transition-all cursor-default"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -623,76 +625,78 @@ export default function ExperienceTimeline() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: pIdx * 0.1 }}
-                  className="cyber-card group flex flex-col"
+                  className="cyber-glow group"
                 >
-                  <DatePanel period={project.period} strip />
+                  <div className="cyber-card flex h-full flex-col">
+                    <DatePanel period={project.period} strip />
 
-                  <div className="flex flex-1 flex-col justify-between space-y-4 p-4 sm:p-6">
-                    <div className="space-y-3">
-                      {/* Project Header */}
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 border-b border-surface-border/60 pb-3">
-                        <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-accent-soft/40 border border-accent-soft/50 text-sm font-bold text-ink-primary">
-                              <Bot className="w-3 h-3" />
-                              <span>{project.stats}</span>
-                            </span>
+                    <div className="flex flex-1 flex-col justify-between space-y-4 p-4 sm:p-6">
+                      <div className="space-y-3">
+                        {/* Project Header */}
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 border-b border-surface-border/60 pb-3">
+                          <div className="space-y-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-accent-soft/40 border border-accent-soft/50 text-sm font-bold text-ink-primary">
+                                <Bot className="w-3 h-3" />
+                                <span>{project.stats}</span>
+                              </span>
+                            </div>
+
+                            <h4 className="text-lg sm:text-xl font-bold text-ink-primary tracking-tight group-hover:text-accent-primary transition-colors">
+                              {project.title}
+                            </h4>
+
+                            <p className="text-sm font-semibold text-accent-primaryDark">
+                              {project.subtitle}
+                            </p>
                           </div>
 
-                          <h4 className="text-lg sm:text-xl font-bold text-ink-primary tracking-tight group-hover:text-accent-primary transition-colors">
-                            {project.title}
-                          </h4>
-
-                          <p className="text-sm font-semibold text-accent-primaryDark">
-                            {project.subtitle}
-                          </p>
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-canvas border border-surface-border text-sm font-medium text-ink-subtle shrink-0 self-start sm:self-auto">
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent-primary/70" />
+                            <span>Client System</span>
+                          </div>
                         </div>
 
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-canvas border border-surface-border text-sm font-medium text-ink-subtle shrink-0 self-start sm:self-auto">
-                          <span className="w-1.5 h-1.5 rounded-full bg-accent-primary/70" />
-                          <span>Client System</span>
-                        </div>
-                      </div>
+                        {/* Justified Narrative Description */}
+                        <p className="text-sm text-ink-muted leading-relaxed">
+                          {project.description}
+                        </p>
 
-                      {/* Justified Narrative Description */}
-                      <p className="text-sm text-ink-muted leading-relaxed">
-                        {project.description}
-                      </p>
-
-                      {/* Architecture & Technical Deliverables */}
-                      <div className="space-y-1 pt-1">
-                        <span className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-accent-primary" />
-                          <span>Architecture &amp; Technical Deliverables</span>
-                        </span>
-                        <ul className="space-y-1.5">
-                          {project.highlights.map((h, idx) => (
-                            <li
-                              key={idx}
-                              className="text-sm text-ink-muted leading-relaxed flex items-start gap-2"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-accent-primary shrink-0 mt-0.5" />
-                              <span>{h}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Compact Micro-Badges for Technology Stack */}
-                    <div className="pt-2.5 border-t border-surface-border/60 space-y-1.5">
-                      <span className="text-sm font-bold text-ink-subtle">
-                        Technology Stack
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tech.map((t) => (
-                          <span
-                            key={t}
-                            className="px-2 py-0.5 rounded-sm bg-canvas border border-surface-border text-sm font-medium text-ink-primary hover:border-accent-primary hover:text-accent-primary transition-colors cursor-default"
-                          >
-                            {t}
+                        {/* Architecture & Technical Deliverables */}
+                        <div className="space-y-1 pt-1">
+                          <span className="text-sm font-bold text-ink-primary flex items-center gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5 text-accent-primary" />
+                            <span>Architecture &amp; Technical Deliverables</span>
                           </span>
-                        ))}
+                          <ul className="space-y-1.5">
+                            {project.highlights.map((h, idx) => (
+                              <li
+                                key={idx}
+                                className="text-sm text-ink-muted leading-relaxed flex items-start gap-2"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-accent-primary shrink-0 mt-0.5" />
+                                <span>{h}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      {/* Compact Micro-Badges for Technology Stack */}
+                      <div className="pt-2.5 border-t border-surface-border/60 space-y-1.5">
+                        <span className="text-sm font-bold text-ink-subtle">
+                          Technology Stack
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tech.map((t) => (
+                            <span
+                              key={t}
+                              className="px-2 py-0.5 rounded-sm bg-canvas border border-surface-border text-sm font-medium text-ink-primary hover:border-accent-primary hover:text-accent-primary transition-colors cursor-default"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>

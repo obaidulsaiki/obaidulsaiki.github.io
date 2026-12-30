@@ -43,7 +43,8 @@ export default function DatePanel({ period, note, strip = false }: Props) {
 
   const from = monthNumber(start);
   const to = end && isOngoing ? thisMonth : end ? monthNumber(end) : null;
-  const total = from !== null && to !== null ? to - from + 1 : 0;
+  // One bar for a single month. A date without a month, such as "2025", has none.
+  const total = from === null ? 0 : to !== null ? to - from + 1 : end ? 0 : 1;
   const length = from !== null && to !== null ? `${lengthOf(from, to)}${isOngoing ? ' so far' : ''}` : note;
 
   const dateOf = (date: string) =>
@@ -60,7 +61,7 @@ export default function DatePanel({ period, note, strip = false }: Props) {
     );
 
   return (
-    <div className={`cyber-foil border-b ${strip ? '' : 'md:border-b-0 md:border-r'}`}>
+    <div className={`cyber-dates border-b ${strip ? '' : 'md:border-b-0 md:border-r'}`}>
       {/* On a tall card, the dates stay in view while its text scrolls past. */}
       <div
         className={`flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-6 ${

@@ -69,7 +69,7 @@ export default function ExperienceTabs({ research, projects }: Props) {
           role="tablist"
           aria-label="Type of experience"
           onKeyDown={onKeyDown}
-          className="flex gap-1"
+          className="inline-flex gap-2"
         >
           {tabs.map(({ id, label }) => (
             <button
@@ -84,7 +84,7 @@ export default function ExperienceTabs({ research, projects }: Props) {
               aria-controls={id}
               tabIndex={active === id ? 0 : -1}
               onClick={() => open(id)}
-              className="cyber-tab min-h-[3.25rem] flex-1 px-4 text-left sm:max-w-[16rem]"
+              className="cyber-tab min-h-[3rem] px-8 text-lg font-bold"
             >
               {label}
             </button>
