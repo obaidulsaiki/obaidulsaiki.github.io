@@ -14,7 +14,7 @@ export default function WorkSummary() {
       <div className="mx-auto grid w-full max-w-[90rem] gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:px-10 lg:grid-cols-[1fr_1.7fr]">
         <div>
           <h2 className="title-lg max-w-[12ch]">Where I have worked</h2>
-          <Link href="/experience/" className="link mt-5 inline-block py-1">
+          <Link href="/experience/#roles" className="link mt-5 inline-block py-1">
             Full experience
           </Link>
         </div>

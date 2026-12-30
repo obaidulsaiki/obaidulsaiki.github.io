@@ -74,7 +74,7 @@ export const profileData: ProfileData = {
       id: 'experience',
       label: 'Total Industry Experience',
       value: '10 Months',
-      href: '/experience/',
+      href: '/experience/#roles',
       badges: [
         { text: 'Full Stack AI · 6 mo', tone: 'accent' },
         { text: 'Frontend Dev · 4 mo', tone: 'default' },
