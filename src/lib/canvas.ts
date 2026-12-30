@@ -11,6 +11,8 @@ export function useFrameWhileVisible(ref: RefObject<Element>, draw: (time: numbe
     if (!element) return;
     let frame = 0;
     const loop = (time: number) => {
+      // On leaving a page, React clears the ref a moment before the cleanup below stops the loop.
+      if (!ref.current) return;
       latest.current(time);
       frame = requestAnimationFrame(loop);
     };
