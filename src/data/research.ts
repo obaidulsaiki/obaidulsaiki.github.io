@@ -6,8 +6,9 @@ export interface ResearchPublication {
   type: 'Journal' | 'Conference';
   venue: string;
   location?: string | null;
-  publisher: 'IEEE' | 'ACM' | 'Springer Nature' | 'Elsevier' | 'Frontiers' | 'Wiley';
-  level: 'Q1' | 'Q2' | 'Q3' | 'Q4' | 'A*' | 'A' | 'B' | 'C' | 'Unranked';
+  publisher: 'IEEE' | 'ACM' | 'Springer Nature' | 'Elsevier' | 'Frontiers' | 'Wiley' | 'MDPI';
+  /** Journals carry their quartile. Conferences are marked International, with no letter rank. */
+  level: 'Q1' | 'Q2' | 'Q3' | 'Q4' | 'International' | 'Unranked' | 'Predatory';
   /**
    * Journal figures, each labelled with what it measures. Only call a figure an
    * impact factor if Clarivate's Journal Citation Reports lists it for that journal.
@@ -199,6 +200,127 @@ export const researchPublications: ResearchPublication[] = [
     "contributionShare": "60%+"
   },
   {
+    "id": "a-dynamic-hyperedge-evolution-and-interaction-2026-52",
+    "title": "A Dynamic Hyperedge Evolution and Interaction Lineage Memory Network for EEG Seizure Detection",
+    "summary": "A hypergraph network with memory that follows how EEG channels interact over time to detect seizures.",
+    "type": "Journal",
+    "venue": "Biomedical Signal Processing and Control",
+    "location": null,
+    "publisher": "Elsevier",
+    "level": "Q1",
+    "metrics": [
+      {
+        "value": "1.336",
+        "label": "SJR 2025"
+      }
+    ],
+    "status": "under review",
+    "year": 2026,
+    "authorPosition": "3rd Author",
+    "authors": "Md. Shadman Sakib, Ferdaus Anam Jibon, Obaidul Haque, Mohammad Motiur Rahman",
+    "authorList": [
+      "Md. Shadman Sakib",
+      "Ferdaus Anam Jibon",
+      "Obaidul Haque",
+      "Mohammad Motiur Rahman"
+    ],
+    "category": "Biomedical Signal Processing",
+    "impactBadge": "Elsevier, Q1 journal",
+    "abstract": "A hypergraph network with memory that follows how EEG channels interact over time to detect seizures.",
+    "contributions": [],
+    "keywords": [
+      "EEG Signals",
+      "Seizure Detection",
+      "Hypergraph Networks",
+      "Memory Networks"
+    ],
+    "tags": [
+      "EEG Signals",
+      "Seizure Detection",
+      "Hypergraph Networks",
+      "Memory Networks"
+    ],
+    "url": null,
+    "doi": null,
+    "pid": null,
+    "cite": {
+      "title": "A dynamic hyperedge evolution and interaction lineage memory network for EEG seizure detection",
+      "authors": [
+        "Sakib, Md. Shadman",
+        "Jibon, Ferdaus Anam",
+        "Haque, Obaidul",
+        "Rahman, Mohammad Motiur"
+      ],
+      "source": "Biomedical Signal Processing and Control"
+    },
+    "indexedIn": [
+      "Web of Science (SCIE)",
+      "Scopus"
+    ]
+  },
+  {
+    "id": "a-morphology-driven-dynamic-graph-attention-2026-53",
+    "title": "A Morphology-Driven Dynamic Graph Attention Network for Binary EEG Epileptic Seizure Classification",
+    "summary": "A graph attention network that uses the shape of EEG waves to separate seizure from non-seizure recordings.",
+    "type": "Journal",
+    "venue": "Brain Sciences",
+    "location": null,
+    "publisher": "MDPI",
+    "level": "Q2",
+    "metrics": [
+      {
+        "value": "3.4",
+        "label": "Impact factor 2025"
+      }
+    ],
+    "status": "under review",
+    "year": 2026,
+    "authorPosition": "3rd Author",
+    "authors": "Md. Shadman Sakib, Ferdaus Anam Jibon, Obaidul Haque, Mohammad Motiur Rahman",
+    "authorList": [
+      "Md. Shadman Sakib",
+      "Ferdaus Anam Jibon",
+      "Obaidul Haque",
+      "Mohammad Motiur Rahman"
+    ],
+    "category": "Biomedical Signal Processing",
+    "impactBadge": "MDPI, Q2 journal",
+    "abstract": "A graph attention network that uses the shape of EEG waves to separate seizure from non-seizure recordings.",
+    "contributions": [],
+    "keywords": [
+      "EEG Signals",
+      "Epileptic Seizure",
+      "Graph Attention Networks",
+      "Biomedical Signals"
+    ],
+    "tags": [
+      "EEG Signals",
+      "Epileptic Seizure",
+      "Graph Attention Networks",
+      "Biomedical Signals"
+    ],
+    "url": null,
+    "doi": null,
+    "pid": null,
+    "cite": {
+      "title": "A morphology-driven dynamic graph attention network for binary EEG epileptic seizure classification",
+      "authors": [
+        "Sakib, Md. Shadman",
+        "Jibon, Ferdaus Anam",
+        "Haque, Obaidul",
+        "Rahman, Mohammad Motiur"
+      ],
+      "source": "Brain Sciences"
+    },
+    "indexedIn": [
+      "Web of Science (SCIE)",
+      "Scopus",
+      "PubMed",
+      "PMC",
+      "Embase"
+    ]
+  },
+  {
     "id": "a-comprehensive-approach-to-fetal-health-pred-2024-12",
     "title": "A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models",
     "summary": "Ensemble machine learning that sorts fetal health risk from cardiotocography features.",
@@ -206,7 +328,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Computer and Information Technology (ICCIT)",
     "location": "Cox's Bazar, Bangladesh",
     "publisher": "IEEE",
-    "level": "B",
+    "level": "International",
     "status": "published",
     "year": 2024,
     "authorPosition": "3rd Author",
@@ -217,7 +339,7 @@ export const researchPublications: ResearchPublication[] = [
       "Obaidul Haque"
     ],
     "category": "Clinical AI & Healthcare",
-    "impactBadge": "IEEE B",
+    "impactBadge": "IEEE international conference",
     "abstract": "Investigates ensemble machine learning classifiers for automated fetal health risk stratification using cardiotocography features, benchmarking tree-based boosting and stacking models for clinical decision support.",
     "contributions": [
       "Designed and formulated the core A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models computational architecture.",
@@ -266,7 +388,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Computer and Information Technology (ICCIT)",
     "location": "Cox's Bazar, Bangladesh",
     "publisher": "IEEE",
-    "level": "B",
+    "level": "International",
     "status": "published",
     "year": 2025,
     "authorPosition": "1st Author",
@@ -279,7 +401,7 @@ export const researchPublications: ResearchPublication[] = [
       "Fahim Shakil Tamim"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE B",
+    "impactBadge": "IEEE international conference",
     "abstract": "Addresses low-resource linguistic challenges through BanglaBERT-BiLSTM. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
       "Designed and formulated the core BanglaBERT-BiLSTM computational architecture.",
@@ -330,7 +452,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Computer and Information Technology (ICCIT)",
     "location": "Cox's Bazar, Bangladesh",
     "publisher": "IEEE",
-    "level": "B",
+    "level": "International",
     "status": "published",
     "year": 2025,
     "authorPosition": "3rd Author",
@@ -342,7 +464,7 @@ export const researchPublications: ResearchPublication[] = [
       "Naeem Mia"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE B",
+    "impactBadge": "IEEE international conference",
     "abstract": "Addresses low-resource linguistic challenges through A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
       "Designed and formulated the core A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset computational architecture.",
@@ -392,7 +514,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "ACM International Conference on Computing Advancements (ICCA)",
     "location": "AIUB, Dhaka",
     "publisher": "ACM",
-    "level": "A",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -405,7 +527,7 @@ export const researchPublications: ResearchPublication[] = [
       "Ishtiak Al Mamoon"
     ],
     "category": "Agriculture & Environmental AI",
-    "impactBadge": "ACM A",
+    "impactBadge": "ACM international conference",
     "abstract": "Proposes MarineJFormer, a saliency-aware multi-axis Vision Transformer engineered for underwater marine species recognition under turbidity, color attenuation, and complex aquatic illumination.",
     "contributions": [
       "Designed and formulated the core MarineJFormer computational architecture.",
@@ -450,7 +572,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "ACM International Conference on Computing Advancements (ICCA)",
     "location": "AIUB, Dhaka",
     "publisher": "ACM",
-    "level": "A",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -464,7 +586,7 @@ export const researchPublications: ResearchPublication[] = [
       "Abrar Rakin"
     ],
     "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "ACM A",
+    "impactBadge": "ACM international conference",
     "abstract": "Investigates linear-time state-space architectures (Mamba) applied to OBAIS-Mamba, achieving continuous state transitions and robust contextual representations under noisy domain conditions while maintaining superior computational efficiency over quadratic self-attention baselines.",
     "contributions": [
       "Designed and formulated the core OBAIS-Mamba computational architecture.",
@@ -510,7 +632,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Computing, Applications and Systems (COMPAS)",
     "location": "University of Dhaka",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -522,7 +644,7 @@ export const researchPublications: ResearchPublication[] = [
       "Dr. Md. Abdul Awal"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Proposes AG-T5, a lightweight memory-hub T5 transformer architecture designed for parameter-efficient abstractive text summarization while maintaining strong semantic coherence across benchmark corpora.",
     "contributions": [
       "Designed and formulated the core AG-T5 computational architecture.",
@@ -572,7 +694,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Computing, Applications and Systems (COMPAS)",
     "location": "University of Dhaka",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "3rd Author",
@@ -585,7 +707,7 @@ export const researchPublications: ResearchPublication[] = [
       "Dr. Md. Ashraful Islam"
     ],
     "category": "Biomedical Signal Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Presents an end-to-end deep learning framework for Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification. Integrates advanced temporal feature extraction and frequency-domain decomposition to capture subtle physiological transitions across multi-channel recording setups with rigorous cross-validation.",
     "contributions": [
       "Designed and formulated the core Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification computational architecture.",
@@ -636,7 +758,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)",
     "location": "Pabna, Bangladesh",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -649,7 +771,7 @@ export const researchPublications: ResearchPublication[] = [
       "Shah Mostofa Tariquzzaman"
     ],
     "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "A comprehensive empirical and clinical investigation formulating EfficientMSwin. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
     "contributions": [
       "Designed and formulated the core EfficientMSwin computational architecture.",
@@ -694,7 +816,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)",
     "location": "Pabna, Bangladesh",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -707,7 +829,7 @@ export const researchPublications: ResearchPublication[] = [
       "Mohshina Sultana"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Investigates compact prosody bottleneck representations for lightweight Text-to-Speech synthesis, quantifying how much prosodic conditioning is needed to preserve speech naturalness and expressiveness at low parameter budgets.",
     "contributions": [
       "Designed and formulated the core How Much Prosody Is Enough? Compact Prosody Bottlenecks for Lightweight Text-to-Speech computational architecture.",
@@ -752,7 +874,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)",
     "location": "Pabna, Bangladesh",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -765,7 +887,7 @@ export const researchPublications: ResearchPublication[] = [
       "Md. Mahamudul Hasan Rahad"
     ],
     "category": "Agriculture & Environmental AI",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Proposes a robust computer vision and pattern recognition pipeline for ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification. Integrates adaptive frequency regularization and multi-scale visual feature fusion to deliver accurate, field-deployable diagnostics under variable illumination and environmental noise.",
     "contributions": [
       "Designed and formulated the core ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification computational architecture.",
@@ -810,7 +932,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE RAAICON",
     "location": "JUST, Jessore",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -824,7 +946,7 @@ export const researchPublications: ResearchPublication[] = [
       "Esrat Nourin"
     ],
     "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Introduces a type-aware semantic color prior framework to reconstruct perceptual contrast and semantic discriminability for individuals with Color Vision Deficiency across protanopia, deuteranopia, and tritanopia conditions.",
     "contributions": [
       "Designed and formulated the core From Perception to Reconstruction computational architecture.",
@@ -870,7 +992,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE RAAICON",
     "location": "JUST, Jessore",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -884,7 +1006,7 @@ export const researchPublications: ResearchPublication[] = [
       "Abu Bakar Rakib"
     ],
     "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "A comprehensive empirical and clinical investigation formulating GAD-Net. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
     "contributions": [
       "Designed and formulated the core GAD-Net computational architecture.",
@@ -930,7 +1052,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE BECITHCON",
     "location": "IUBAT, Dhaka",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -943,7 +1065,7 @@ export const researchPublications: ResearchPublication[] = [
       "Dr. Md. Ashraful Islam"
     ],
     "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "A comprehensive empirical and clinical investigation formulating Adaptive Multimodal Fusion of Chest X-ray Images and Structured Radiology Reports for Pneumonia Classification. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
     "contributions": [
       "Designed and formulated the core Adaptive Multimodal Fusion of Chest X-ray Images and Structured Radiology Reports for Pneumonia Classification computational architecture.",
@@ -988,7 +1110,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE BECITHCON",
     "location": "IUBAT, Dhaka",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -1001,7 +1123,7 @@ export const researchPublications: ResearchPublication[] = [
       "Afsana Akter Lija"
     ],
     "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "A comprehensive empirical and clinical investigation formulating A Morphology-Aware Hybrid Framework for Cervical Cell Classification. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
     "contributions": [
       "Designed and formulated the core A Morphology-Aware Hybrid Framework for Cervical Cell Classification computational architecture.",
@@ -1046,7 +1168,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE BECITHCON",
     "location": "IUBAT, Dhaka",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -1059,7 +1181,7 @@ export const researchPublications: ResearchPublication[] = [
       "Snaholata Mondal"
     ],
     "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "A comprehensive empirical and clinical investigation formulating Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs. Benchmarks advanced neural architectures and ensemble models across multi-cohort clinical datasets, isolating salient biomarkers with post-hoc interpretability.",
     "contributions": [
       "Designed and formulated the core Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs computational architecture.",
@@ -1104,7 +1226,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE SPICSCON",
     "location": "BAUET, Natore",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -1118,7 +1240,7 @@ export const researchPublications: ResearchPublication[] = [
       "Mariha Tabassum"
     ],
     "category": "Biomedical Signal Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Presents an end-to-end deep learning framework for An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability. Integrates advanced temporal feature extraction and frequency-domain decomposition to capture subtle physiological transitions across multi-channel recording setups with rigorous cross-validation.",
     "contributions": [
       "Designed and formulated the core An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability computational architecture.",
@@ -1164,7 +1286,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE SPICSCON",
     "location": "BAUET, Natore",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -1176,7 +1298,7 @@ export const researchPublications: ResearchPublication[] = [
       "Md. Abdur Rahim"
     ],
     "category": "Biomedical Signal Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Presents an end-to-end deep learning framework for A Region-aware Adaptive ECG Enhancement Framework for Robust Morphology-preserving Signal Reconstruction. Integrates advanced temporal feature extraction and frequency-domain decomposition to capture subtle physiological transitions across multi-channel recording setups with rigorous cross-validation.",
     "contributions": [
       "Designed and formulated the core A Region-aware Adaptive ECG Enhancement Framework for Robust Morphology-preserving Signal Reconstruction computational architecture.",
@@ -1220,7 +1342,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)",
     "location": "RUET, Rajshahi",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "1st Author",
@@ -1235,7 +1357,7 @@ export const researchPublications: ResearchPublication[] = [
       "Nazmul Hasan Shouvo"
     ],
     "category": "Clinical AI & Healthcare",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Formulates an explainable stacking machine learning ensemble for early liver disease prediction, benchmarking gradient boosting and meta-learning pipelines with post-hoc feature attribution.",
     "contributions": [
       "Designed and formulated the core Explainable Stacking Machine Learning Ensemble Model for Liver Disease Prediction computational architecture.",
@@ -1288,7 +1410,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)",
     "location": "RUET, Rajshahi",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "3rd Author",
@@ -1300,7 +1422,7 @@ export const researchPublications: ResearchPublication[] = [
       "Snaholata Mondal"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Conducts a comparative study of classical machine learning models and pre-trained transformer architectures for sentiment classification across public YouTube discourse surrounding the Russia–Ukraine conflict.",
     "contributions": [
       "Designed and formulated the core Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict computational architecture.",
@@ -1350,7 +1472,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)",
     "location": "RUET, Rajshahi",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -1362,7 +1484,7 @@ export const researchPublications: ResearchPublication[] = [
       "A.S.M. Shakil Ahamed"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Addresses low-resource linguistic challenges through Bangla Semantic analysis using Transformer-Based BanglaBERT model. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
       "Designed and formulated the core Bangla Semantic analysis using Transformer-Based BanglaBERT model computational architecture.",
@@ -1412,7 +1534,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE QPAIN",
     "location": "CUET, Chittagong",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -1424,7 +1546,7 @@ export const researchPublications: ResearchPublication[] = [
       "Rajib Khan"
     ],
     "category": "Applied Machine Learning & Analytics",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Presents a hybrid stacking ensemble framework for multiclass road accident severity prediction, pairing predictive classification performance with interpretable SHAP attribution analysis to surface key crash risk factors.",
     "contributions": [
       "Designed and formulated the core A Hybrid Stacking-Based Framework for Multiclass Road Accident Severity Prediction with Interpretable SHAP Analysis computational architecture.",
@@ -1474,7 +1596,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE QPAIN",
     "location": "CUET, Chittagong",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "3rd Author",
@@ -1488,7 +1610,7 @@ export const researchPublications: ResearchPublication[] = [
       "Maksuda Akter"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Addresses low-resource linguistic challenges through Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc interpretability. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
       "Designed and formulated the core Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc interpretability computational architecture.",
@@ -1540,7 +1662,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE QPAIN",
     "location": "CUET, Chittagong",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -1553,7 +1675,7 @@ export const researchPublications: ResearchPublication[] = [
       "Maksuda Akter"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Addresses low-resource linguistic challenges through Emotion-Aware Token Reweighting for Aspect-Based Emotion Detection in Bangla Text. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
       "Designed and formulated the core Emotion-Aware Token Reweighting for Aspect-Based Emotion Detection in Bangla Text computational architecture.",
@@ -1604,7 +1726,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE QPAIN",
     "location": "CUET, Chittagong",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "published",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -1616,7 +1738,7 @@ export const researchPublications: ResearchPublication[] = [
       "Md Nazir Ahmed"
     ],
     "category": "NLP & Speech Processing",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Addresses low-resource linguistic challenges through Transformer-Based Sentence Reconstruction from Jumbled Words. Utilizes specialized pre-trained transformer embeddings, contextual semantic representations, and interpretable attention weights evaluated on novel annotated corpora.",
     "contributions": [
       "Designed and formulated the core Transformer-Based Sentence Reconstruction from Jumbled Words computational architecture.",
@@ -1666,7 +1788,7 @@ export const researchPublications: ResearchPublication[] = [
     "venue": "IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI)",
     "location": "Green University, Dhaka",
     "publisher": "IEEE",
-    "level": "C",
+    "level": "International",
     "status": "presented",
     "year": 2026,
     "authorPosition": "2nd Author",
@@ -1681,7 +1803,7 @@ export const researchPublications: ResearchPublication[] = [
       "Ferdaus Anam Jibon"
     ],
     "category": "Computer Vision & Medical Imaging",
-    "impactBadge": "IEEE C",
+    "impactBadge": "IEEE international conference",
     "abstract": "Proposes an explainable two-stage deep learning pipeline for automated bone region classification and fracture detection with localization on the FracAtlas musculoskeletal radiograph dataset, combining coarse anatomical routing with localized lesion explainability.",
     "contributions": [
       "Designed and formulated the two-stage deep learning architecture for bone region routing and fracture localization on FracAtlas.",
@@ -1724,13 +1846,14 @@ export const researchPublications: ResearchPublication[] = [
 
 export const highlightedPapers: ResearchPublication[] = researchPublications;
 
-/** "Q1 journal" or "Rank B conference", in place of bare codes. */
-export const describeRank = (paper: ResearchPublication) =>
-  paper.level === 'Unranked'
-    ? paper.type
-    : paper.type === 'Journal'
-      ? `${paper.level} journal`
-      : `Rank ${paper.level} conference`;
+/** Where a presented conference paper will be listed once its publisher releases the proceedings. */
+export const upcomingIndexes: Partial<Record<ResearchPublication['publisher'], string[]>> = {
+  IEEE: ['IEEE Xplore', 'Crossref', 'Semantic Scholar', 'OpenAlex'],
+  ACM: ['ACM Digital Library', 'Crossref', 'Semantic Scholar', 'OpenAlex'],
+};
+
+/** "Q1 journal" or "International conference", in place of bare codes. */
+export const describeRank = (paper: ResearchPublication) => `${paper.level} ${paper.type.toLowerCase()}`;
 
 const countWhere = (test: (paper: ResearchPublication) => boolean) =>
   String(researchPublications.filter(test).length);

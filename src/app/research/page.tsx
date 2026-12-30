@@ -223,7 +223,7 @@ export default function ResearchPage() {
           </a>
         ))}
       </PageHeader>
-      <div className="wrap space-y-10 pb-20 pt-4 sm:space-y-12">
+      <div className="wrap !max-w-[115rem] space-y-10 pb-20 pt-4 sm:space-y-12">
       {/* 1. Publication Metrics Overview Banner */}
       <div className="p-6 sm:p-7 rounded-2xl bg-white shadow-card grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         <div className="space-y-1">
@@ -272,7 +272,7 @@ export default function ResearchPage() {
           <p className="text-2xl sm:text-3xl font-bold text-ink-primary">
             {publicationOverviewStats.underReviewCount}
           </p>
-          <p className="text-sm text-ink-muted">Discover Neuroscience (Q2 journal)</p>
+          <p className="text-sm text-ink-muted">Q1 and Q2 journals</p>
         </div>
       </div>
 

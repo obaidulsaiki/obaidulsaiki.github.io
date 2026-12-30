@@ -40,8 +40,8 @@ export default function ResearchFilterToolbar({
     { id: 'published', label: 'Published' },
   ];
 
-  const publishers = ['all', 'IEEE', 'ACM', 'Springer Nature'];
-  const levels = ['all', 'Q1', 'Q2', 'A', 'B', 'C'];
+  const publishers = ['all', 'IEEE', 'ACM', 'Springer Nature', 'Elsevier', 'MDPI'];
+  const levels = ['all', 'Q1', 'Q2', 'International'];
 
   // On phones the detailed filters stay folded, so the papers are close to the top.
   const [showFilters, setShowFilters] = useState(false);
@@ -247,7 +247,7 @@ export default function ResearchFilterToolbar({
               <option value="all">All Ranks</option>
               {levels.slice(1).map((lvl) => (
                 <option key={lvl} value={lvl}>
-                  {lvl.startsWith('Q') ? `${lvl} journal` : `Rank ${lvl} conference`}
+                  {lvl.startsWith('Q') ? `${lvl} journal` : `${lvl} conference`}
                 </option>
               ))}
             </select>

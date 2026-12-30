@@ -33,6 +33,9 @@ function ieeeAuthors(authors: string[]) {
 const endSentence = (text: string) => (/[?!.]$/.test(text) ? text : `${text}.`);
 const endQuote = (text: string) => (/[?!]$/.test(text) ? text : `${text},`);
 
+const manuscriptNote = (paper: ResearchPublication) =>
+  paper.status === 'working' ? 'Manuscript in preparation' : 'Manuscript submitted for publication';
+
 export function apaCitation(paper: ResearchPublication): CitationPart[] {
   const { authors, title, source, pages, place } = paper.cite;
   const start = `${apaAuthors(authors)} (${paper.year}). `;
@@ -40,7 +43,7 @@ export function apaCitation(paper: ResearchPublication): CitationPart[] {
 
   if (paper.status !== 'published') {
     return paper.type === 'Journal'
-      ? [plain(start), italic(title), plain(' [Manuscript submitted for publication].')]
+      ? [plain(start), italic(title), plain(` [${manuscriptNote(paper)}].`)]
       : [plain(start), italic(title), plain(` [Paper presentation]. ${source}${place ? `, ${place}` : ''}.`)];
   }
   if (paper.type === 'Journal') {
@@ -62,7 +65,7 @@ export function ieeeCitation(paper: ResearchPublication): CitationPart[] {
     return [
       plain(
         paper.type === 'Journal'
-          ? `${start}${endQuote(title)}” submitted for publication.`
+          ? `${start}${endQuote(title)}” ${paper.status === 'working' ? 'manuscript in preparation' : 'submitted for publication'}.`
           : `${start}${endQuote(title)}” presented at the ${source}${place ? `, ${place}` : ''}, ${paper.year}.`
       ),
     ];
@@ -101,7 +104,7 @@ export function bibtexCitation(paper: ResearchPublication): string {
       published
         ? null
         : journal
-          ? 'Manuscript submitted for publication'
+          ? manuscriptNote(paper)
           : escape(`Presented at the ${source}${place ? `, ${place}` : ''}`),
     ],
   ];
