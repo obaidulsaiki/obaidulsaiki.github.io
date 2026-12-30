@@ -289,7 +289,7 @@ export default function ResearchPage() {
       </div>
 
       {/* 3. Flattened & Compacted Publication Cards List with Strict 10-per-Page Pagination */}
-      <section id="papers-ledger" className="mx-auto max-w-[58.75rem] space-y-4 scroll-mt-24">
+      <section id="papers-ledger" className="space-y-4 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-border/60 pb-3">
           <div className="flex items-center gap-2">
             <h2 className="title-lg">

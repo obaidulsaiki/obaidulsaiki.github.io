@@ -135,7 +135,7 @@ export default function PublicationCard({ paper, index, isLinked, onAuthorClick 
 
       <p className="mt-2 leading-snug text-ink-muted">{paper.summary}</p>
 
-      <dl className="mt-3.5 space-y-1.5 border-t border-surface-border pt-3.5 text-[0.9375rem] leading-snug">
+      <dl className="mt-3.5 grid gap-x-10 gap-y-1.5 border-t border-surface-border pt-3.5 text-[0.9375rem] leading-snug lg:grid-cols-2">
         <Fact label={!isPublished && paper.indexedIn.length > 0 ? 'Journal indexed in' : 'Indexed in'}>
           {paper.indexedIn.length > 0
             ? paper.indexedIn.join(', ')
