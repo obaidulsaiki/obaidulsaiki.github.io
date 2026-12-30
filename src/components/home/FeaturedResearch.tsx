@@ -13,7 +13,7 @@ export default function FeaturedResearch() {
         <h2 className="title-lg text-white">Selected papers</h2>
 
         <ol className="mt-10 space-y-3 sm:space-y-4">
-          {selectedPapers.map(({ paper, summary }) => (
+          {selectedPapers.map((paper) => (
             <li
               key={paper.id}
               className="rise grid gap-5 rounded-3xl bg-deep-raised p-3 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-7 lg:grid-cols-[9rem_minmax(0,1fr)_13rem]"
@@ -38,7 +38,7 @@ export default function FeaturedResearch() {
                     paper.title
                   )}
                 </h3>
-                <p className="mt-3">{summary}</p>
+                <p className="mt-3">{paper.summary}</p>
               </div>
               <div className="px-2 pb-2 sm:px-4 md:px-0 lg:pr-3 lg:pt-3">
                 <p className="font-display text-xl font-bold text-accent-soft">

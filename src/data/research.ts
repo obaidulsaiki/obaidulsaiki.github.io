@@ -1,6 +1,8 @@
 export interface ResearchPublication {
   id: string;
   title: string;
+  /** One plain line on what the paper does. */
+  summary: string;
   type: 'Journal' | 'Conference';
   venue: string;
   location?: string | null;
@@ -53,6 +55,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "stroke-prediction-using-ensemble-machine-and-2025-1",
     "title": "Stroke Prediction Using Ensemble Machine and Deep Learning Models",
+    "summary": "A comparison of ensemble machine learning and deep learning for early stroke screening.",
     "type": "Journal",
     "venue": "Biomedical Materials and Devices (BMD)",
     "location": null,
@@ -132,6 +135,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "automated-classification-of-alzheimers-diseas-2026-2",
     "title": "Automated Classification of Alzheimer’s Disease Stages from Brain MRI",
+    "summary": "Deep learning that grades the stage of Alzheimer’s disease from brain scans.",
     "type": "Journal",
     "venue": "Discover Neuroscience",
     "location": null,
@@ -197,6 +201,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "a-comprehensive-approach-to-fetal-health-pred-2024-12",
     "title": "A Comprehensive Approach to Fetal Health Prediction Using Machine Learning and Ensemble Models",
+    "summary": "Ensemble machine learning that sorts fetal health risk from cardiotocography features.",
     "type": "Conference",
     "venue": "IEEE International Conference on Computer and Information Technology (ICCIT)",
     "location": "Cox's Bazar, Bangladesh",
@@ -256,6 +261,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "banglabert-bilstm-a-novel-hybrid-architecture-2025-13",
     "title": "BanglaBERT-BiLSTM: A Novel Hybrid Architecture for Multiclass Mental Health Classification in Bengali Social Media Text",
+    "summary": "BanglaBERT joined with a BiLSTM to classify mental health categories in Bengali social media posts.",
     "type": "Conference",
     "venue": "IEEE International Conference on Computer and Information Technology (ICCIT)",
     "location": "Cox's Bazar, Bangladesh",
@@ -319,6 +325,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "a-unified-soft-voting-ensemble-model-for-bang-2025-14",
     "title": "A Unified Soft Voting Ensemble Model for Bangla SMS Spam Detection Using a Novel Annotated Dataset",
+    "summary": "A soft voting ensemble that detects Bangla SMS spam, with a new annotated dataset.",
     "type": "Conference",
     "venue": "IEEE International Conference on Computer and Information Technology (ICCIT)",
     "location": "Cox's Bazar, Bangladesh",
@@ -380,6 +387,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "marinejformer-a-saliency-aware-multi-axis-vis-2026-30",
     "title": "MarineJFormer: A Saliency-Aware Multi-Axis Vision Transformer for Underwater Marine Species Recognition",
+    "summary": "A vision transformer that recognises marine species in murky, colour-shifted underwater images.",
     "type": "Conference",
     "venue": "ACM International Conference on Computing Advancements (ICCA)",
     "location": "AIUB, Dhaka",
@@ -437,6 +445,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "obais-mamba-kernel-invariant-anatomical-state-2026-31",
     "title": "OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction",
+    "summary": "A state-space (Mamba) model that reconstructs low-dose CT scans across dose levels and scanner kernels.",
     "type": "Conference",
     "venue": "ACM International Conference on Computing Advancements (ICCA)",
     "location": "AIUB, Dhaka",
@@ -496,6 +505,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "ag-t5-a-lightweight-memory-hub-transformer-fo-2026-32",
     "title": "AG-T5: A Lightweight Memory Hub Transformer for Efficient Abstractive Summarization",
+    "summary": "A lightweight T5 transformer with a memory hub for abstractive text summarization.",
     "type": "Conference",
     "venue": "IEEE International Conference on Computing, Applications and Systems (COMPAS)",
     "location": "University of Dhaka",
@@ -557,6 +567,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "explainable-multimodal-fusion-of-ecg-signals-2026-33",
     "title": "Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification",
+    "summary": "ECG signals and clinical notes read together to classify heart disease, with explanations.",
     "type": "Conference",
     "venue": "IEEE International Conference on Computing, Applications and Systems (COMPAS)",
     "location": "University of Dhaka",
@@ -620,6 +631,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "efficientmswin-a-yolo-guided-multi-scale-swin-2026-34",
     "title": "EfficientMSwin: A YOLO-Guided Multi-Scale Swin Transformer for Fine-Grained Malaria Cell Stage Classification",
+    "summary": "YOLO guides a multi-scale Swin Transformer that tells malaria cell stages apart.",
     "type": "Conference",
     "venue": "IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)",
     "location": "Pabna, Bangladesh",
@@ -677,6 +689,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "how-much-prosody-is-enough-compact-prosody-bo-2026-35",
     "title": "How Much Prosody Is Enough? Compact Prosody Bottlenecks for Lightweight Text-to-Speech",
+    "summary": "A study of how little prosody information a lightweight text-to-speech model needs to sound natural.",
     "type": "Conference",
     "venue": "IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)",
     "location": "Pabna, Bangladesh",
@@ -734,6 +747,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "vit-dominant-gated-efficient-hybrid-network-f-2026-36",
     "title": "ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification",
+    "summary": "A gated hybrid network, led by a vision transformer, that classifies jute leaf diseases.",
     "type": "Conference",
     "venue": "IEEE International Conference on Electronics, Communications and Information Technology (ICONNECT)",
     "location": "Pabna, Bangladesh",
@@ -791,6 +805,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "from-perception-to-reconstruction-type-aware-2026-37",
     "title": "From Perception to Reconstruction: Type-Aware Semantic Color Priors for Color Vision Deficiency",
+    "summary": "Colour reconstruction that restores contrast for people with each type of colour vision deficiency.",
     "type": "Conference",
     "venue": "IEEE RAAICON",
     "location": "JUST, Jessore",
@@ -850,6 +865,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "gad-net-an-interpretable-deep-learning-framew-2026-38",
     "title": "GAD-Net: An Interpretable Deep Learning Framework for Automated Diabetic Retinopathy Screening in Smart Healthcare",
+    "summary": "An interpretable deep learning framework for diabetic retinopathy screening.",
     "type": "Conference",
     "venue": "IEEE RAAICON",
     "location": "JUST, Jessore",
@@ -909,6 +925,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "adaptive-multimodal-fusion-of-chest-x-ray-ima-2026-39",
     "title": "Adaptive Multimodal Fusion of Chest X-ray Images and Structured Radiology Reports for Pneumonia Classification",
+    "summary": "Chest X-rays and structured radiology reports combined to classify pneumonia.",
     "type": "Conference",
     "venue": "IEEE BECITHCON",
     "location": "IUBAT, Dhaka",
@@ -966,6 +983,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "a-morphology-aware-hybrid-framework-for-cervi-2026-40",
     "title": "A Morphology-Aware Hybrid Framework for Cervical Cell Classification",
+    "summary": "A hybrid framework that uses cell shape and structure to classify cervical cells.",
     "type": "Conference",
     "venue": "IEEE BECITHCON",
     "location": "IUBAT, Dhaka",
@@ -1023,6 +1041,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "attention-enhanced-efficientnet-b3-for-automa-2026-41",
     "title": "Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs",
+    "summary": "EfficientNet-B3 with attention for tuberculosis screening from chest X-rays.",
     "type": "Conference",
     "venue": "IEEE BECITHCON",
     "location": "IUBAT, Dhaka",
@@ -1080,6 +1099,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "an-interpretable-dual-lead-cnn-transformer-hy-2026-42",
     "title": "An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability",
+    "summary": "A CNN and a Transformer read two ECG leads together, and gradients show which beats drove the decision.",
     "type": "Conference",
     "venue": "IEEE SPICSCON",
     "location": "BAUET, Natore",
@@ -1139,6 +1159,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "a-region-aware-adaptive-ecg-enhancement-frame-2026-43",
     "title": "A Region-aware Adaptive ECG Enhancement Framework for Robust Morphology-preserving Signal Reconstruction",
+    "summary": "ECG enhancement that adapts to each region of the signal and preserves the shape of the heartbeat.",
     "type": "Conference",
     "venue": "IEEE SPICSCON",
     "location": "BAUET, Natore",
@@ -1194,6 +1215,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "explainable-stacking-machine-learning-ensembl-2026-44",
     "title": "Explainable Stacking Machine Learning Ensemble Model for Liver Disease Prediction",
+    "summary": "A stacking ensemble for early liver disease prediction that explains which features mattered.",
     "type": "Conference",
     "venue": "IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)",
     "location": "RUET, Rajshahi",
@@ -1261,6 +1283,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "sentiment-analysis-of-youtube-comments-on-the-2026-45",
     "title": "Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict: A Comparative Study of Machine Learning and Transformer-Based Approaches",
+    "summary": "Classical machine learning and transformers compared on the sentiment of YouTube comments about the war.",
     "type": "Conference",
     "venue": "IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)",
     "location": "RUET, Rajshahi",
@@ -1322,6 +1345,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "bangla-semantic-analysis-using-transformer-ba-2026-46",
     "title": "Bangla Semantic analysis using Transformer-Based BanglaBERT model",
+    "summary": "A transformer-based BanglaBERT model for semantic analysis of Bangla text.",
     "type": "Conference",
     "venue": "IEEE International Conference on Electrical, Computer and Telecommunication Engineering (ICECTE)",
     "location": "RUET, Rajshahi",
@@ -1383,6 +1407,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "a-hybrid-stacking-based-framework-for-multicl-2026-47",
     "title": "A Hybrid Stacking-Based Framework for Multiclass Road Accident Severity Prediction with Interpretable SHAP Analysis",
+    "summary": "A stacking ensemble that predicts road accident severity, with SHAP showing the main risk factors.",
     "type": "Conference",
     "venue": "IEEE QPAIN",
     "location": "CUET, Chittagong",
@@ -1444,6 +1469,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "aspect-based-sentiment-analysis-of-bangladesh-2026-48",
     "title": "Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc interpretability",
+    "summary": "Transformers that find the sentiment on each aspect of Bangladeshi IT service reviews, with explanations.",
     "type": "Conference",
     "venue": "IEEE QPAIN",
     "location": "CUET, Chittagong",
@@ -1509,6 +1535,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "emotion-aware-token-reweighting-for-aspect-ba-2026-49",
     "title": "Emotion-Aware Token Reweighting for Aspect-Based Emotion Detection in Bangla Text",
+    "summary": "Token reweighting that helps a model detect the emotion tied to each aspect of a Bangla text.",
     "type": "Conference",
     "venue": "IEEE QPAIN",
     "location": "CUET, Chittagong",
@@ -1572,6 +1599,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "transformer-based-sentence-reconstruction-fro-2026-50",
     "title": "Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models",
+    "summary": "Transformers compared with sequence models at rebuilding a sentence from jumbled words.",
     "type": "Conference",
     "venue": "IEEE QPAIN",
     "location": "CUET, Chittagong",
@@ -1633,6 +1661,7 @@ export const researchPublications: ResearchPublication[] = [
   {
     "id": "an-explainable-two-stage-deep-learning-fram-2026-51",
     "title": "An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset",
+    "summary": "A two-stage pipeline that identifies the bone region, then detects and locates fractures in X-rays.",
     "type": "Conference",
     "venue": "IEEE International Conference on Sustainable Technologies for Industry 5.0 (STI)",
     "location": "Green University, Dhaka",
